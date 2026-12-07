@@ -30,6 +30,17 @@ h1 .par{color:var(--mark);margin-right:.12em}
 .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}
 .wbtn{font:600 14px/1 "Source Sans 3",sans-serif;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.7);border-radius:8px;padding:9px 12px;cursor:pointer}
 .wbtn:hover{background:rgba(255,255,255,.14)}
+header .inner{position:relative}
+.savest{position:absolute;top:-10px;right:0;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 "Source Sans 3",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:7px 14px 7px 8px;cursor:pointer;white-space:nowrap}
+.savest:hover{background:rgba(255,255,255,.2)}
+.savest:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.savest .ic{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2fb36b;color:#fff;flex:none}
+.savest .ic svg{width:14px;height:14px}
+.savest[data-s=err],.savest[data-s=err]:hover{background:#d93025;border-color:#ff8a80;color:#fff}
+.savest[data-s=err] .ic{background:#fff;color:#d93025}
+.savest .sh{display:none}
+@media (max-width:560px){.savest .lg{display:none}.savest .sh{display:inline}}
+@media (max-width:350px){.savest .sh{display:none}.savest{padding:7px}}
 .tmr{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
 .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);flex:none}
 .dot.on{background:var(--mark);box-shadow:0 0 0 3px rgba(255,225,77,.3)}
@@ -138,6 +149,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;c
 
 
 <header class="wrap"><div class="inner">
+  <button class=savest id=savest data-act=savenow hidden></button>
   <div class="top">
     <div>
       <h1><span class=par>§</span>BuS-Trainer</h1>
@@ -686,7 +698,12 @@ const blankP=()=>({v:1,items:{},tests:[],updated:0});
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const keyOf=n=>String(n).toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
 const localProfiles=()=>ls.get("bus-profiles")||[];
+/* Tag/Nacht: von 7 bis 20 Uhr hell, sonst dunkel – wechselt von selbst */
+function autoTheme(){const hr=new Date().getHours(),t=hr>=7&&hr<20?"light":"dark";if(document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t}
+autoTheme();setInterval(autoTheme,60e3);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")autoTheme()});
 let P=blankP(),me=null,db=null,dbOK=false,dbWritable=null,saveTimer=null,writing=false,dirty=false;
+/* Speicher-Anzeige oben rechts: pushedUpd = Stand, der sicher online liegt; syncErr = letzter Versuch fehlgeschlagen */
+let pushedUpd=0,syncErr=false,lastSaved=0,retryT=null;
 /* ---------- Online-Speicher (Supabase) ----------
    Tabelle bus_profiles im eigenen Supabase-Projekt des BuS-Trainers.
    Leer = alles bleibt nur in diesem Browser. */
@@ -727,9 +744,9 @@ async function login(name){
   const lp=localProfiles(),known=lp.find(p=>p.key===key);
   me={key,name:known?known.name:name};ls.set("bus-current",me);
   if(!known){lp.push(me);ls.set("bus-profiles",lp)}
-  P=ls.get("bus-p-"+key)||blankP();dbOK=false;S=null;pend=0;lastAct=0;loginPending=true;location.hash="#start";route();syncFromDb();
+  P=ls.get("bus-p-"+key)||blankP();dbOK=false;syncErr=false;pushedUpd=0;lastSaved=0;S=null;pend=0;lastAct=0;loginPending=true;location.hash="#start";route();syncFromDb();
 }
-function logout(){clearTimeout(saveTimer);loginPending=false;if(me&&P.updated)ls.set("bus-p-"+me.key,P);pend=0;lastAct=0;me=null;P=blankP();S=null;ls.set("bus-current",null);if(location.hash==="#start")route();else location.hash="#start"}
+function logout(){clearTimeout(saveTimer);clearTimeout(retryT);syncErr=false;pushedUpd=0;lastSaved=0;loginPending=false;if(me&&P.updated)ls.set("bus-p-"+me.key,P);pend=0;lastAct=0;me=null;P=blankP();S=null;ls.set("bus-current",null);if(location.hash==="#start")route();else location.hash="#start"}
 /* Letzter Login: P.login = Zeitpunkt des letzten Logins (geräteübergreifend). Beim Öffnen wird der alte Wert als prevLogin angezeigt
    und erst nach dem Abgleich mit der Datenbank durch „jetzt“ ersetzt. */
 let loginPending=false,prevLogin=0;
@@ -742,20 +759,42 @@ async function syncFromDb(){
     if(snap.exists&&snap.data().deleted){if(num(snap.data().updated)<P.updated)pushDb()}
     else if(snap.exists){const r=snap.data();
       if(typeof r.name==="string"&&r.name.trim()){me.name=r.name.slice(0,40);ls.set("bus-current",me)}
+      if(num(r.updated)>=P.updated){pushedUpd=num(r.updated);lastSaved=lastSaved||Date.now()}
       if(num(r.updated)>P.updated){P={v:1,items:JSON.parse(JSON.stringify(r.items||{})),tests:JSON.parse(JSON.stringify(r.tests||[])),time:mergeTime(r.time,P.time),gpt:typeof r.gpt==="string"&&r.gpt?r.gpt:P.gpt,login:Math.max(num(r.login),num(P.login)),updated:num(r.updated)};ls.set("bus-p-"+k,P);if(!(S&&!S.done))route()}
       else if(P.updated>num(r.updated)){P.time=mergeTime(P.time,r.time);pushDb()}}
     else pushDb();
-    dbOK=true;
-  }catch(e){}markLogin();renderWho();foot()}
+    dbOK=true;syncErr=false;
+  }catch(e){syncErr=true;retry()}markLogin();renderWho();foot();saveUI()}
 async function pushDb(){
   if(!db||!me||dbWritable===false)return;if(writing){dirty=true;return}writing=true;
-  try{await db.doc("profiles/"+me.key).set({name:me.name,items:P.items,tests:P.tests,time:P.time||{total:0,days:{}},gpt:P.gpt||"",login:num(P.login),updated:P.updated});dbWritable=true}
-  catch(e){if(e&&e.code==="invalid_argument"&&dbWritable!==true)dbWritable=false}
-  writing=false;foot();if(dirty){dirty=false;pushDb()}}
-function save(){if(!me)return;P.updated=Date.now();ls.set("bus-p-"+me.key,P);clearTimeout(saveTimer);saveTimer=setTimeout(pushDb,1500)}
+  const u=P.updated,k=me.key;saveUI();
+  try{await db.doc("profiles/"+me.key).set({name:me.name,items:P.items,tests:P.tests,time:P.time||{total:0,days:{}},gpt:P.gpt||"",login:num(P.login),updated:P.updated});dbWritable=true;if(me&&me.key===k){pushedUpd=Math.max(pushedUpd,u);lastSaved=Date.now();syncErr=false;dbOK=true}}
+  catch(e){if(e&&e.code==="invalid_argument"&&dbWritable!==true)dbWritable=false;else{syncErr=true;retry()}}
+  writing=false;foot();saveUI();if(dirty){dirty=false;pushDb()}}
+function retry(){clearTimeout(retryT);retryT=setTimeout(()=>{if(me&&syncErr){if(dbOK)pushDb();else syncFromDb()}},15e3)}
+function saveState(){if(!me)return null;if(!db||dbWritable===false)return "local";if(syncErr)return "err";if(!dbOK)return "load";return writing||P.updated>pushedUpd?"busy":"ok"}
+/* Der Button zeigt nur zwei Zustände: grün = erfolgreich gespeichert, rot = Speichern fehlgeschlagen.
+   Während gerade gespeichert wird, bleibt der letzte Zustand stehen (kein Flackern). */
+let shownSave=null;
+const SV_OK='<span class=ic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>',
+  SV_ERR='<span class=ic><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 6v7M12 18h.01"/></svg></span>';
+function saveUI(){const b=$("#savest");if(!b)return;const s=saveState();
+  if(!s){shownSave=null;b.hidden=true;return}
+  if(s==="err")shownSave="err";else if(s==="ok"||s==="local")shownSave=s;
+  if(!shownSave){b.hidden=true;return}
+  b.hidden=false;const when=lastSaved?" Zuletzt gespeichert: "+fmtLogin(lastSaved)+".":"";
+  const T={ok:[SV_OK,"Alles gespeichert","Gespeichert","Alle Fortschritte sind online gespeichert und auf jedem Gerät abrufbar."+when],
+    local:[SV_OK,"Alles gespeichert","Gespeichert","Alle Fortschritte sind in diesem Browser gespeichert."],
+    err:[SV_ERR,"Nicht gespeichert","Fehler","Speichern fehlgeschlagen: Die Online-Speicherung ist gerade nicht erreichbar. Dein Fortschritt ist vorerst in diesem Browser gesichert, es wird automatisch erneut versucht. Klicken, um es sofort zu versuchen."]}[shownSave];
+  b.dataset.s=shownSave;b.innerHTML=T[0]+`<span class=lg>${T[1]}</span><span class=sh>${T[2]}</span>`;b.title=T[3];b.setAttribute("aria-label",T[1]+". "+T[3])}
+function saveNow(){if(!me)return;commit();clearTimeout(saveTimer);
+  if(!db||dbWritable===false){ls.set("bus-p-"+me.key,P);saveUI();return}
+  if(!dbOK){syncFromDb();return}
+  if(syncErr||P.updated>pushedUpd||writing)pushDb();else saveUI()}
+function save(){if(!me)return;P.updated=Date.now();ls.set("bus-p-"+me.key,P);clearTimeout(saveTimer);saveTimer=setTimeout(pushDb,1500);saveUI()}
 function foot(){const src=` Inhalte: deine BuS-Unterlagen aus dem 1. bis 3. Lehrjahr (${TOPICS.length} Themen in ${CH.length} Themengebieten).`;
   $("#foot").textContent=(!me?"":db&&dbOK&&dbWritable!==false?`Fortschritt von ${me.name} wird online gespeichert und ist auf jedem Gerät abrufbar.`:`Fortschritt von ${me.name} wird in diesem Browser gespeichert.`)+src}
-function renderWho(){$("#who").innerHTML=me?`<span class=tmr title="Gezählt wird nur aktive Lernzeit"><i class=dot id=tdot></i><span id=tmr></span></span><span title="Letzter Login vor diesem">Zuletzt eingeloggt: <b>${esc(loginPending?"…":fmtLogin(prevLogin))}</b></span><span>Angemeldet als <b>${esc(me.name)}</b></span><button class=wbtn data-act=logout>Konto wechseln</button>`:"";if(me)drawTimer()}
+function renderWho(){$("#who").innerHTML=me?`<span class=tmr title="Gezählt wird nur aktive Lernzeit"><i class=dot id=tdot></i><span id=tmr></span></span><span title="Letzter Login vor diesem">Zuletzt eingeloggt: <b>${esc(loginPending?"…":fmtLogin(prevLogin))}</b></span><span>Angemeldet als <b>${esc(me.name)}</b></span><button class=wbtn data-act=logout>Konto wechseln</button>`:"";if(me)drawTimer();saveUI()}
 function vLogin(){
   setNav("");
   view(`<div class=q style="max-width:600px"><div class=panel><h2>Wer lernt?</h2><p>Gib deinen Namen ein. Unter diesem Namen werden deine Fortschritte, Wiederholungen und Testergebnisse gespeichert. Ein Passwort brauchst du nicht.</p>
@@ -1137,6 +1176,7 @@ document.addEventListener("click",e=>{
   else if(a==="delno"){delAsk=null;refreshClassViews()}
   else if(a==="delyes"){if(delAsk)deleteProfile(delAsk.key,delAsk.name)}
   else if(a==="logout"){chat=[];logout()}
+  else if(a==="savenow")saveNow()
 });
 
 /* ---------- Lernzeit ---------- */
@@ -1161,6 +1201,7 @@ document.addEventListener("keydown",e=>{if(!["Shift","Control","Alt","Meta","Cap
 document.addEventListener("click",e=>{if(e.target.closest("button,a,input,textarea,select,[data-act],[data-topic]"))act()},true);
 addEventListener("scroll",()=>{if(location.hash.startsWith("#thema-")&&Math.abs(scrollY-lastScrollY)>=200){lastScrollY=scrollY;act()}},{passive:true});
 addEventListener("pagehide",()=>{pend=0});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&me&&saveTimer&&P.updated>pushedUpd){clearTimeout(saveTimer);pushDb()}});
 route();
 }
 </script>
