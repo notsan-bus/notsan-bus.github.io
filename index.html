@@ -148,6 +148,92 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-of
 #expov textarea{font:13px/1.35 ui-monospace,monospace}
 .res{font:700 clamp(64px,12vw,110px)/.9 "Source Serif 4",Georgia,serif}
 footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;color:var(--mute)}
+footer{padding-bottom:84px}
+.rsbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:7px;font:600 14px/1 "Source Sans 3",sans-serif;color:var(--red);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0/.14)}
+.rsbtn svg{width:17px;height:17px;flex:none}
+.rsbtn:hover{border-color:var(--red);background:var(--redbg)}
+.rsbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:440px){.rsbtn span{display:none}.rsbtn{padding:10px 12px}}
+#rsov{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.55);display:grid;place-items:center;padding:16px}
+#rsov .panel{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto}
+.rsl{display:grid;gap:6px;margin-top:6px}
+.rsper{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:460px){.rsper{grid-template-columns:minmax(0,1fr)}}
+.rsopt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer}
+.rsopt span{display:flex;flex-direction:column;gap:1px}
+.rsopt input{margin-top:4px;flex:none;accent-color:var(--red)}
+.rsopt:has(input:checked){border-color:var(--red);background:var(--redbg)}
+.rsopt:has(input:disabled){opacity:.5;cursor:default}
+#rsin{margin-top:6px;font-weight:700;letter-spacing:.04em}
+.btn.danger{background:var(--red);color:#fff}
+.btn.danger:hover{filter:brightness(.92);background:var(--red)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;max-width:calc(100vw - 32px);box-shadow:0 6px 20px rgb(0 0 0/.25)}
+/* Prüfungsmodus */
+.g11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.linkbtn{font:inherit;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-align:left}
+.exseg{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.exseg label{cursor:pointer}
+.exseg input{position:absolute;opacity:0;pointer-events:none}
+.exseg span{display:inline-block;font:600 15px/1 "Source Sans 3",sans-serif;padding:11px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg)}
+.exseg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.exseg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.exfs{border:0;border-top:1px solid var(--line);margin:8px 0 0;padding:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.exfs legend{font-weight:700;padding:0}
+.exck{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:15px;padding:3px 0}
+.exck input,.eh input,.exopt input{width:18px;height:18px;flex:none;accent-color:var(--blue)}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.lvls{grid-template-columns:minmax(0,1fr)}}
+.lvl{display:flex;flex-direction:column;gap:2px;padding:12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg);position:relative}
+.lvl input{position:absolute;opacity:0;pointer-events:none}
+.lvl:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.lvl:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.lvl b{font:700 18px/1.2 "Source Serif 4",Georgia,serif}
+.exst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.exst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exst div{display:flex;flex-direction:column}
+.exst b{font:700 28px/1.1 "Source Serif 4",Georgia,serif}
+.trend{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:8px}
+.trend div{flex:1;max-width:38px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.trend i{display:block;width:100%;border-radius:4px 4px 0 0;min-height:3px}
+.trend span{font-size:13px;font-weight:700;color:var(--mute)}
+.exam{max-width:860px;margin:0 auto}
+.exbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 14px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px}
+.extime{font:700 20px/1 "Source Sans 3",sans-serif;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.extime.low{color:#fff;background:var(--red);border-color:var(--red)}
+.excover{margin-bottom:16px}
+.excov{margin:12px 0}
+.excov th{width:34%;white-space:nowrap}
+.nk{width:auto;min-width:100%}
+.nk th,.nk td{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nk th{text-align:left}
+.nk .hit{background:var(--markbg);font-weight:700}
+.exq{margin-bottom:14px}
+.exqh{display:flex;gap:10px;align-items:baseline}
+.exn{font:700 18px/1 "Source Serif 4",Georgia,serif;color:var(--blue);flex:none}
+.exqt{font-weight:500;line-height:1.45}
+.exq textarea{margin-top:10px;resize:vertical;line-height:1.45}
+.exq input[type=text]{margin-top:4px;max-width:360px}
+.expts{text-align:right;font-size:14px;color:var(--mute);margin-top:6px;font-weight:600}
+b.op{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.gapline{letter-spacing:.05em;color:var(--mute)}
+.exopts{display:grid;gap:8px;margin-top:10px}
+.exopt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;background:var(--bg)}
+.exopt input{margin-top:3px}
+.exopt:has(input:checked){border-color:var(--blue)}
+.exmine{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:4px}
+.ehl{display:grid;gap:6px;margin-top:6px}
+.eh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:15px}
+.eh input{margin-top:3px}
+.eh b{white-space:nowrap;color:var(--mute)}
+.eh:has(input:checked){border-color:var(--grn);background:var(--grnbg)}
+.expin{width:90px!important;padding:8px 10px!important}
+.exbyt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:6px 0}
+.exbyt .bar{grid-column:1/-1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.exbyt .bar i{display:block;height:100%;border-radius:5px}
+details.exq summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;cursor:pointer;align-items:baseline}
+.opl{margin:0 0 14px}
+.opl dt{font-weight:700;margin-top:8px}
+.opl dd{margin:0;color:var(--mute)}
 @media(max-width:860px){.grid2,.chat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a{padding:10px 9px;font-size:16px}td,th{padding:6px 5px;font-size:14px}.m{max-width:96%}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
 </style>
@@ -169,11 +255,12 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:14px;c
     <div class=who id=who></div>
   </div>
   <nav id="nav">
-    <a href="#start">Start</a><a href="#lernen">Lernen</a><a href="#wiederholen">Wiederholen</a><a href="#test">Test</a><a href="#fragen">KI fragen</a><a href="#klasse">Klasse</a>
+    <a href="#start">Start</a><a href="#lernen">Lernen</a><a href="#wiederholen">Wiederholen</a><a href="#test">Test</a><a href="#pruefung">Prüfung</a><a href="#fragen">KI fragen</a><a href="#klasse">Klasse</a>
   </nav>
 </div></header>
 <div class="rauten"></div>
 <main class="wrap"><div class="inner" id="view"></div></main>
+<button class=rsbtn id=rsbtn data-act=reset hidden title="Fortschritt zurücksetzen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Zurücksetzen</span></button>
 <footer class="wrap"><div class="inner" id="foot">Fortschritt wird gespeichert …</div></footer>
 
 <script>
@@ -647,6 +734,25 @@ open:[["Was tust du als NotSan nach erfolgloser Reanimation zu Hause bestattungs
 
 ];
 
+/* Neues Thema (3. LJ): MANV & lebensbedrohliche Einsatzlagen – Stoff zur Schulaufgabe MAN-RL / PAG / BayKSG */
+TOPICS.push({id:"manv",year:"now",lj:"3. LJ",sec:G,title:"MANV & lebensbedrohliche Einsatzlagen",short:"MANV & LbEL",
+notes:[["Grundsatz der MAN-Richtlinie",["Leitsatz der aktuellen MAN-Richtlinie: <b>„Finde die Roten – verhindere vermeidbare Todesfälle.“</b>","Beim MANV gibt es mehr Patienten als Kräfte und Material. Statt Individualmedizin gilt: <b>möglichst viele Menschen retten</b> – die knappen Ressourcen gehen zuerst an die, die ohne sofortige Hilfe sterben würden.","Rot gesichtete Patienten (akute Lebensgefahr) müssen schnell gefunden, versorgt und in eine Klinik gebracht werden. Sie sind nicht immer die Lautesten und liegen oft nicht am Eingang – z. B. bei Unfällen auch weit entfernt von der Schadensstelle.","Grüne und gelbe Patienten können warten. Wer sich zu lange an einem Patienten bindet, riskiert vermeidbare Todesfälle bei anderen."]],
+["Ersteinschätzung, Vorsichtung, ärztliche Sichtung",["<b>Ersteinschätzung</b>: allgemeine Lagebeurteilung durch das <b>erste eintreffende Rettungsmittel</b>, sofort beim Eintreffen. Art des Ereignisses, Zahl der Betroffenen, Gefahren, Kinematik, benötigte Kräfte → erste Lagemeldung an die ILS. Sie ist an <b>keinen Algorithmus</b> gebunden.","<b>Vorsichtung</b>: erste Einteilung der Patienten in Sichtungskategorien durch <b>nichtärztliches Rettungsdienstpersonal</b> (laut Unterricht z. B. die Besatzung des 2. RTW) nach einem festgelegten Vorsichtungsalgorithmus – früh, noch vor der ärztlichen Sichtung. Patienten werden gekennzeichnet; sie ist die Grundlage für den Aufbau geordneter Strukturen wie Patientenablage und Behandlungsplatz.","<b>Ärztliche Sichtung</b>: nur durch einen <b>Arzt</b> (Notarzt), nach der Vorsichtung, z. B. an der Patientenablage oder am Behandlungsplatz, bei Bedarf wiederholt. Ziel: genauere Einschätzung der Verletzungen, verbindliche Sichtungskategorie, Behandlungs- und <b>Transportpriorität</b>."]],
+["Sichtungskategorien",["<b>SK I – rot</b>: akute vitale Bedrohung → Sofortbehandlung.","<b>SK II – gelb</b>: schwer verletzt oder erkrankt → aufgeschobene Behandlungsdringlichkeit.","<b>SK III – grün</b>: leicht verletzt oder erkrankt → spätere (ambulante) Behandlung.","<b>SK IV – blau</b>: ohne Überlebenschance → betreuende Versorgung. Die Entscheidung treffen LNA und OrgL (laut Unterricht). Tote werden gesondert erfasst."]],
+["Strukturen & Führung",["<b>SanEL</b> = Sanitätseinsatzleitung aus <b>LNA</b> (medizinische Leitung) und <b>OrgL</b> (organisatorische Leitung); darunter Abschnitte für Vorsichtung, Behandlung und Transport.","Ordnungsräume: Patientenablage · Behandlungsplatz · Bereitstellungsraum · Rettungsmittelhalteplatz.","Das <b>ersteintreffende Rettungsmittel</b> übernimmt die vorläufige Einsatzleitung bis zum Eintreffen der SanEL, meldet die Lage, fordert nach und bindet sich <b>nicht</b> in die Versorgung eines einzelnen Patienten."]],
+["Lebensbedrohliche Einsatzlagen (LbEL)",["Amok, Terror, Schusswaffen, Sprengstoff: Die <b>Polizei</b> führt und legt die Gefahrenbereiche fest. <b>Eigenschutz</b> geht vor – ein verletzter Retter hilft niemandem.","Ersteintreffender RTW: nicht in den Gefahrenbereich fahren, sofort Abstand und Deckung suchen, <b>Meldung „Lage auf Sicht“</b> an die ILS (Schüsse, Zahl der Verletzten, Täter, Richtung) und erst nach Freigabe durch die Polizei anfahren.","<b>Ringbereitstellung</b>: Die Rettungsmittel stehen nicht gesammelt an einem Punkt, sondern verteilt im Ring um den Einsatzort. So kann ein Täter nicht alle Kräfte gleichzeitig angreifen; die Gefahr eines <b>Second Hit</b> (gezielter zweiter Anschlag auf Retter) sinkt.","Fahrzeuge in <b>Fluchtrichtung</b> abstellen und abfahrbereit halten; die Besatzung bleibt laut Unterricht im verschlossenen Fahrzeug.","Patienten werden von der Polizei aus dem Gefahrenbereich gebracht und an einem <b>Übergabepunkt</b> übergeben. Versorgung erst in sicherem Bereich, meist nach „Load, go and treat“ mit Fokus auf Blutstillung.","Rechtlich: Hilfe ist nur geschuldet, wenn sie <b>zumutbar</b> ist (§ 323c StGB) – niemand muss sich selbst in Lebensgefahr bringen. Die Polizei kann Bereiche sperren und Platzverweise erteilen (Art. 16 PAG)."]]],
+terms:["„Finde die Roten“|Leitsatz der MAN-Richtlinie: lebensbedrohte Patienten zuerst finden – vermeidbare Todesfälle verhindern","MANV|Massenanfall von Verletzten oder Erkrankten – mehr Patienten als Ressourcen","Ersteinschätzung|Allgemeine Lagebeurteilung durch das erste Rettungsmittel, ohne Algorithmus","Vorsichtung|Erste Einteilung in Sichtungskategorien durch nichtärztliches Personal nach Algorithmus","Ärztliche Sichtung|Verbindliche Sichtung durch einen Arzt mit Behandlungs- und Transportpriorität","SK I (rot)|Akute vitale Bedrohung – Sofortbehandlung","SK II (gelb)|Schwer verletzt – aufgeschobene Behandlungsdringlichkeit","SK III (grün)|Leicht verletzt – spätere Behandlung","SK IV (blau)|Ohne Überlebenschance – betreuende Versorgung","LbEL|Lebensbedrohliche Einsatzlage, z. B. Amok oder Terror","Ringbereitstellung|Rettungsmittel verteilt im Ring um den Einsatzort statt an einem Punkt","Second Hit|Gezielter zweiter Anschlag auf Einsatzkräfte","Übergabepunkt|Ort, an dem die Polizei Patienten aus dem Gefahrenbereich an den RD übergibt"],
+gaps:[["Leitsatz der MAN-Richtlinie: „Finde die ___ – verhindere vermeidbare Todesfälle.“","Roten","Farbe"],["Die Ersteinschätzung macht das ___ eintreffende Rettungsmittel.","erste/ersteintreffende","Reihenfolge"],["Die ärztliche Sichtung darf nur ein ___ durchführen.","Arzt/Notarzt","Berufsgruppe"],["SK IV wird mit der Farbe ___ gekennzeichnet.","blau","Farbe"],["Bei einer LbEL stehen die Rettungsmittel verteilt im ___ um den Einsatzort.","Ring","Form"],["Fahrzeuge werden bei einer LbEL in ___ abgestellt.","Fluchtrichtung","Abfahrt"]],
+mc:[["Wer führt bei einem MANV die Vorsichtung durch?",["Nichtärztliches Rettungsdienstpersonal nach Algorithmus","Nur der Leitende Notarzt","Die Polizei","Die Leitstelle"],"Die ärztliche Sichtung folgt danach."],
+["Was bedeutet SK II (gelb)?",["Schwer verletzt – aufgeschobene Behandlungsdringlichkeit","Akute vitale Bedrohung","Leicht verletzt","Ohne Überlebenschance"],""],
+["Warum stellt man Rettungsmittel bei einer LbEL im Ring statt zentral bereit?",["Ein Täter kann nicht alle Kräfte gleichzeitig angreifen","Damit die Wege kürzer sind","Weil es die StVO verlangt","Damit die Presse besser filmen kann"],"Auch die Gefahr eines Second Hit sinkt."],
+["Ihr seid erster RTW an einer Schießerei, die Polizei ist noch nicht da. Was ist richtig?",["Abstand und Deckung, Lagemeldung an die ILS, auf Freigabe der Polizei warten","Sofort zu den Verletzten laufen","Mit Sondersignal bis vor den Eingang fahren","Den Einsatz abbrechen und zur Wache fahren"],"Eigenschutz geht vor."],
+["Was ist das Ziel der ärztlichen Sichtung?",["Verbindliche Kategorie sowie Behandlungs- und Transportpriorität","Lagemeldung an die ILS","Absperren der Einsatzstelle","Feststellen des Katastrophenfalls"],""],
+["Wer entscheidet laut Unterricht über die Kategorie „blau“?",["LNA und OrgL","der erste RTW","die Polizei","die ILS"],""]],
+open:[["Beschreibe den Unterschied zwischen Ersteinschätzung, Vorsichtung und ärztlicher Sichtung (Ziel, Personengruppe, Zeitpunkt).","Ersteinschätzung: allgemeine Lagebeurteilung durch das erste eintreffende Rettungsmittel sofort beim Eintreffen – Art und Umfang des Ereignisses, Gefahren, Kinematik, Kräftebedarf, Lagemeldung; an keinen Algorithmus gebunden. Vorsichtung: nichtärztliches RD-Personal (z. B. 2. RTW) teilt früh nach einem Algorithmus in Sichtungskategorien ein und kennzeichnet – Grundlage für Patientenablage und Behandlungsplatz. Ärztliche Sichtung: nur durch einen Arzt nach der Vorsichtung, genauere Einschätzung, verbindliche Kategorie, Behandlungs- und Transportpriorität."],
+["Warum ist die Bereitstellung bei einer lebensbedrohlichen Einsatzlage anders organisiert als sonst?","Die Gefahr geht weiter von Tätern aus. Deshalb Ringbereitstellung: Fahrzeuge verteilt um den Einsatzort, damit ein Täter nicht alle Kräfte gleichzeitig angreifen kann; geringere Gefahr eines Second Hit. Fahrzeuge in Fluchtrichtung, abfahrbereit, Besatzung geschützt im Fahrzeug, Anfahrt erst nach Freigabe der Polizei."],
+["Erläutere den Leitsatz „Finde die Roten – verhindere vermeidbare Todesfälle“.","Beim MANV reichen die Ressourcen nicht für alle. Wer ohne sofortige Hilfe stirbt (rot), muss zuerst gefunden, behandelt und transportiert werden. Rote liegen nicht unbedingt vorn oder rufen laut – sie können z. B. weit von der Schadensstelle entfernt liegen. Grün und gelb können warten; die Bindung an Einzelne kostet sonst anderen das Leben."]]});
+
 /* ---------- Ordnung nach Themengebieten ----------
    CH: [id, Name, Themen-ids in Reihenfolge]. Neue Themen hier einem Gebiet zuordnen.
    EXTRA: Ergänzungen aus dem 1./2. LJ zu Themen, die es im 3. LJ schon gibt (werden hinten angehängt, damit Fortschritte erhalten bleiben). */
@@ -656,7 +762,7 @@ const CH=[["grund","Staat & Rechtsordnung",["staat","geschichte"]],
 ["kinder","Kinder & Jugendliche",["minder","kind"]],
 ["vorsorge","Vorsorge, Betreuung & Unterbringung",["pv","ehegatte","betreuung","psychkhg"]],
 ["rd","Rettungsdienst- & Berufsrecht",["notsan","bayrdg","btmg","mpg","stvo"]],
-["einsatz","Einsatz, Polizei & Katastrophenschutz",["einsatz","pag","kat"]],
+["einsatz","Einsatz, Polizei & Katastrophenschutz",["einsatz","manv","pag","kat"]],
 ["tod","Tod, Bestattung & Erbe",["tod","bestattung","erbe"]],
 ["arbeit","Arbeit & Soziales",["arbeit","mutterschutz","sozial"]],
 ["gesund","Gesundheitswesen",["gesund","gsystem","ktrl"]]];
@@ -681,6 +787,116 @@ CH.forEach(([cid,name,ids],ci)=>ids.forEach((id,k)=>{const t=TOPICS.find(x=>x.id
 TOPICS.forEach(t=>{if(t.ord==null){t.ord=9999;t.ch="rest";t.sec="Weitere Themen"}});
 TOPICS.sort((a,b)=>a.ord-b.ord);
 const chName=cid=>(CH.find(c=>c[0]===cid)||[0,"Weitere Themen"])[1];
+/* ---------- Prüfungsfragen im Stil einer Schulaufgabe ----------
+   [Thema, Stufe, Operator, Frage, Erwartungshorizont [[Punkt, Punkte], …], Höchstpunkte (optional, wenn nur ein Teil der Punkte verlangt ist)]
+   Stufe 1 = Wissen (Nennen, Definieren) · 2 = Verstehen (Beschreiben, Erklären, Erläutern, Unterscheiden) · 3 = Anwenden (Beurteilen, Bewerten, Begründen am Fall).
+   Neue Fragen immer hinten anhängen – die Nummer ist die Kennung. */
+const XQ=[
+["manv",2,"Beschreiben","Beschreiben Sie den Unterschied zwischen Ersteinschätzung, Vorsichtung und ärztlicher Sichtung. Nennen Sie jeweils Ziel, verantwortliche Personengruppe und Zeitpunkt der Durchführung.",[["Ersteinschätzung – Ziel: allgemeine Lagebeurteilung (Art und Umfang des Ereignisses, Gefahren, Kinematik, Kräftebedarf, Lagemeldung), an keinen Algorithmus gebunden",1],["Ersteinschätzung – Personen: erstes eintreffendes Rettungsmittel",1],["Ersteinschätzung – Zeitpunkt: sofort beim Eintreffen",1],["Vorsichtung – Ziel: erste Einteilung in Sichtungskategorien und Kennzeichnung, Grundlage für geordnete Strukturen (Patientenablage, Behandlungsplatz)",1],["Vorsichtung – Personen: nichtärztliches Rettungsdienstpersonal nach Algorithmus (z. B. Besatzung des 2. RTW)",1],["Vorsichtung – Zeitpunkt: früh, nach der Ersteinschätzung und vor der ärztlichen Sichtung",1],["Ärztliche Sichtung – Ziel: genauere Einschätzung, verbindliche Kategorie, Behandlungs- und Transportpriorität",1],["Ärztliche Sichtung – Personen: nur ein Arzt (Notarzt)",1],["Ärztliche Sichtung – Zeitpunkt: nach der Vorsichtung, z. B. an Patientenablage/Behandlungsplatz, ggf. wiederholt",1]]],
+["manv",2,"Erläutern","Die aktuelle MAN-Richtlinie folgt dem Grundsatz „Finde die Roten – verhindere vermeidbare Todesfälle“. Erläutern Sie die Bedeutung dieses Leitsatzes.",[["Beim MANV reichen Kräfte und Material nicht für alle – Ziel ist, möglichst viele zu retten statt Individualmedizin",1],["Rot gesichtete (akut lebensbedrohte) Patienten müssen zuerst gefunden, versorgt und schnellstmöglich in eine Klinik gebracht werden",1],["Rote sind nicht immer die Lautesten und können z. B. weit von der Schadensstelle entfernt liegen; Grüne und Gelbe können warten",1]]],
+["manv",2,"Erklären","Erklären Sie, warum bei einer lebensbedrohlichen Einsatzlage die Bereitstellung der Rettungsmittel anders strukturiert ist als bei herkömmlichen Einsätzen.",[["Ringbereitstellung: Rettungsmittel verteilt um den Einsatzort, damit ein Täter nicht alle Kräfte gleichzeitig angreifen kann",1],["Fahrzeuge in Fluchtrichtung, abfahrbereit, Besatzung geschützt (laut Unterricht im verschlossenen Fahrzeug)",1],["Geringere Gefahr eines Second Hit; Anfahrt erst nach Freigabe durch die Polizei",1]]],
+["manv",3,"Beurteilen","Sie treffen als ersteintreffender RTW bei einer vermuteten Terrorlage ein: mehrere Schussgeräusche, etwa zehn Verletzte sichtbar, Täter unbekannt, Polizei noch nicht vor Ort. Beurteilen Sie das weitere Vorgehen des RTW-Teams. Gehen Sie darauf ein, ob die Patientenversorgung sofort beginnen darf oder ein Abwarten außerhalb des Gefahrenbereichs erforderlich ist. Begründen Sie taktisch, medizinisch und rechtlich.",[["Taktisch: nicht in den Gefahrenbereich, sofort Abstand und Deckung, Fahrzeug in Fluchtrichtung",1],["Taktisch: Lagemeldung „Lage auf Sicht“ an die ILS (Schüsse, Zahl der Verletzten, Täter unbekannt), Nachforderung",1],["Taktisch: vorläufige Einsatzleitung, Ringbereitstellung / Bereitstellungsräume festlegen",1],["Ergebnis: Abwarten außerhalb des Gefahrenbereichs ist zwingend, bis die Polizei die Lage sichert und freigibt",1],["Medizinisch: Versorgung erst im sicheren Bereich bzw. nach Übergabe durch die Polizei am Übergabepunkt",1],["Medizinisch: dann „Load, go and treat“, Fokus auf lebensrettende Maßnahmen wie Blutstillung, „Finde die Roten“",1],["Rechtlich: Hilfe nur geschuldet, wenn zumutbar (§ 323c StGB) – keine Pflicht zur Selbstgefährdung",1],["Rechtlich: Polizei führt bei LbEL, bestimmt die Gefahrenbereiche und kann Platzverweise erteilen (PAG)",1]]],
+["manv",3,"Bewerten","Nach einer Explosion in einem Einkaufszentrum fordert die Polizei Feuerwehr und Rettungsdienst auf, außerhalb des Gefahrenbereichs zu bleiben, bis das Gebäude durchsucht ist. Ein Bürger kritisiert: „Die Rettungskräfte müssen sofort helfen und dürfen nicht warten.“ Bewerten Sie die Aussage des Bürgers.",[["Es besteht weiter Gefahr durch mögliche Täter oder weitere Sprengsätze (Second Hit)",1],["Eigenschutz: verletzte oder getötete Retter können niemandem mehr helfen – die gesamte Hilfe wäre hinfällig",1],["Rechtlich: Hilfe muss zumutbar sein (§ 323c StGB); die Polizei ist für die Gefahrenabwehr zuständig und darf den Bereich sperren (PAG)",1],["Wertung: Die Aussage ist verständlich, aber falsch – Warten ist hier die richtige Entscheidung; versorgt wird nach Freigabe bzw. über Übergabepunkte",1]]],
+["manv",1,"Nennen","Nennen Sie die vier Sichtungskategorien mit Farbe und Bedeutung.",[["SK I rot – akute vitale Bedrohung, Sofortbehandlung",1],["SK II gelb – schwer verletzt, aufgeschobene Behandlungsdringlichkeit",1],["SK III grün – leicht verletzt, spätere Behandlung",1],["SK IV blau – ohne Überlebenschance, betreuende Versorgung",1]]],
+["manv",2,"Beschreiben","Beschreiben Sie die Aufgaben des ersteintreffenden Rettungsmittels bei einem MANV.",[["Eigenschutz, Lage erkunden – Ersteinschätzung (Ereignis, Zahl der Betroffenen, Gefahren)",1],["Lagemeldung an die ILS mit Stichwort MANV und Nachforderung von Kräften",1],["Vorläufige Einsatzleitung bis zum Eintreffen der SanEL, Zufahrt und Bereitstellung ordnen",1],["Nicht in die Versorgung eines einzelnen Patienten binden",1]]],
+["manv",3,"Beurteilen","Bei einem Busunfall mit vielen Verletzten beginnt der Notfallsanitäter des ersten RTW sofort, einen bewusstlosen Patienten zu reanimieren. Beurteilen Sie dieses Vorgehen.",[["Beim MANV gilt: größtmöglicher Nutzen für möglichst viele, keine Individualmedizin",1],["Die Reanimation bindet Personal und Material, die Chance des Patienten ist in dieser Lage gering (meist SK IV bzw. tot)",1],["Eigentliche Aufgabe: Ersteinschätzung, Lagemeldung, Führung, Vorsichtung – „Finde die Roten“",1],["Folge: andere, rettbare Patienten bleiben unversorgt – vermeidbare Todesfälle; das Vorgehen ist falsch",1]]],
+["manv",1,"Nennen","Nennen Sie die Mitglieder der Sanitätseinsatzleitung und ihre Zuständigkeit.",[["Leitender Notarzt (LNA) – medizinische Leitung",1],["Organisatorischer Leiter Rettungsdienst (OrgL) – organisatorisch-taktische Leitung",1]]],
+["pag",2,"Beschreiben","Beschreiben Sie die Aufgaben der Polizei bei einem MANV aus Sicht des Polizeiaufgabengesetzes.",[["Gefahrenabwehr: Einsatzstelle absichern und absperren, Verkehr lenken, Zufahrten freihalten",1],["Platzverweise (Art. 16) z. B. für Gaffer, Identitätsfeststellung (Art. 13)",1],["Schutz der Einsatzkräfte und störungsfreies Arbeiten ermöglichen, Unterstützung z. B. mit Hubschrauber",1],["Daneben Strafverfolgung nach der StPO (Beweissicherung) – alles verhältnismäßig (Art. 4)",1]]],
+["pag",1,"Nennen","Nennen Sie drei Aufgaben der Polizei nach dem PAG.",[["Gefahren für die öffentliche Sicherheit oder Ordnung abwehren",1],["Private Rechte schützen, wenn gerichtlicher Schutz nicht rechtzeitig zu erlangen ist",1],["Vollzugshilfe für andere Behörden und Gerichte",1]]],
+["pag",2,"Erklären","Erklären Sie den Grundsatz der Verhältnismäßigkeit nach Art. 4 PAG an einem Beispiel aus dem Einsatz.",[["Von mehreren geeigneten Maßnahmen ist die mildeste zu wählen",1],["Die Maßnahme ist nur so lange zulässig, bis ihr Zweck erreicht ist",1],["Der Nachteil darf nicht außer Verhältnis zum angestrebten Erfolg stehen",1],["Passendes Beispiel, z. B. Platzverweis für Gaffer statt Gewahrsam",1]]],
+["pag",3,"Beurteilen","Ein Polizeibeamter fragt Sie am Unfallort nach der Diagnose und den Vorerkrankungen des verletzten Unfallfahrers. Beurteilen Sie, welche Auskünfte Sie geben dürfen.",[["Erlaubt: Personalien wie im Ausweis, Zielkrankenhaus, ob mit dem Ableben zu rechnen ist",1],["Nicht erlaubt: Diagnosen, Verletzungsdetails, Vorerkrankungen",1],["Begründung: Schweigepflicht nach § 203 StGB gilt auch gegenüber Behörden und der Polizei",1],["Ausnahme nur mit Rechtfertigung, z. B. Einwilligung des Patienten oder § 34 StGB",1]]],
+["pag",3,"Beurteilen","Schaulustige filmen an einer Unfallstelle und behindern Ihre Arbeit. Beurteilen Sie, welche Möglichkeiten Rettungsdienst und Polizei haben.",[["Der Rettungsdienst darf keinen unmittelbaren Zwang ausüben – das darf nur die Polizei",1],["Rettungsdienst: Polizei über die ILS anfordern, Sichtschutz, Patienten abschirmen",1],["Polizei: Platzverweis nach Art. 16 PAG, Zwang nur nach Androhung",1],["Gaffer können sich strafbar machen (Behinderung Hilfeleistender, § 323c Abs. 2 StGB; Bildaufnahmen, § 201a StGB)",1]]],
+["kat",1,"Definieren","Definieren Sie den Begriff „Katastrophe“ nach dem Bayerischen Katastrophenschutzgesetz.",[["Geschehen, bei dem Leben oder Gesundheit vieler Menschen, die natürlichen Lebensgrundlagen oder bedeutende Sachwerte in ungewöhnlichem Ausmaß gefährdet oder geschädigt werden",1],["… und die Gefahr nur abgewehrt werden kann, wenn unter Leitung der Katastrophenschutzbehörde die mitwirkenden Behörden, Organisationen und Kräfte zusammenwirken",1]]],
+["kat",2,"Beschreiben","Beschreiben Sie, welche Aufgaben die Katastrophenschutzbehörde übernimmt.",[["Sie stellt Beginn und Ende des Katastrophenfalls fest",1],["Sie leitet den Einsatz und bestellt den Örtlichen Einsatzleiter (meist vorab benannt)",1],["Vorbereitung: Katastrophenschutzpläne, Übungen, Alarmierung",1],["Koordination und Abstimmung mit anderen Behörden, Katastrophenhilfe anfordern, z. B. Warnung der Bevölkerung, Notunterkünfte, Infrastruktur sichern",1]]],
+["kat",2,"Unterscheiden","Unterscheiden Sie Zivilschutz und Katastrophenschutz.",[["Zivilschutz: Aufgabe des Bundes (BBK)",1],["Zivilschutz: 7 Aufgabenbereiche, z. B. Selbstschutz, Warnung, Schutzbau, Aufenthaltsregelung",1],["Katastrophenschutz: Aufgabe der Länder (in Bayern Katastrophenschutzgesetz), lokale Katastrophen",1],["Leitung durch die Kreisverwaltungsbehörde, ÖEL vor Ort; der Bund ergänzt mit Ausstattung, z. B. Christoph 14",1]]],
+["kat",1,"Nennen","Nennen Sie die Ebenen der Katastrophenschutzbehörden in Bayern von oben nach unten.",[["Staatsministerium des Innern",1],["Regierungen",1],["Kreisverwaltungsbehörden (Landratsämter, kreisfreie Städte)",1]]],
+["kat",1,"Nennen","Nennen Sie vier der sieben Aufgabenbereiche des Zivilschutzes.",[["Selbstschutz",1],["Warnung der Bevölkerung",1],["Schutzbau",1],["Aufenthaltsregelung",1],["Katastrophenschutz",1],["Schutz der Gesundheit",1],["Schutz von Kulturgut",1]],4],
+["kat",3,"Beurteilen","Bei einem Hochwasser bestellt die Katastrophenschutzbehörde einen Örtlichen Einsatzleiter. Der Einsatzleiter Rettungsdienst will dessen Anweisung zur Verlegung eines Behandlungsplatzes nicht befolgen. Beurteilen Sie die Situation.",[["Der ÖEL wird von der Katastrophenschutzbehörde bestellt und steht über allen Einsatzleitern",1],["Er hat Weisungsbefugnis gegenüber allen eingesetzten Kräften",1],["Die Anweisung ist zu befolgen; Bedenken werden über die Führungsstruktur (SanEL) eingebracht",1]]],
+["einsatz",1,"Nennen","Nennen Sie die Bestandteile der GAMS-Regel.",[["Gefahr erkennen",0.5],["Absichern und Absperren",0.5],["Menschen retten",0.5],["Spezialkräfte anfordern",0.5]]],
+["einsatz",2,"Erklären","Erklären Sie das Modell von Endsley an einem Beispiel aus dem Einsatz.",[["Stufe 1 Wahrnehmung: relevante Hinweise erfassen (z. B. Rauchgeruch)",1],["Stufe 2 Verstehen: Hinweise deuten (Rauch und Hitze = Brand)",1],["Stufe 3 Antizipation: Entwicklung vorhersagen und danach handeln (Ausbreitung → Rückzug, Feuerwehr)",1]]],
+["einsatz",2,"Beschreiben","Beschreiben Sie typische Gefahren an drei besonderen Einsatzorten.",[["Brauerei: Gärgase sammeln sich am Boden, Reinigungsmittel (Säuren, Laugen, Chlorgeruch)",1],["Landwirtschaft: Gülle, Pflanzenschutzmittel, Dünger, Tiere, wenig Sicherheitsmaßnahmen",1],["Keller/Garage: verschüttete Flüssigkeiten, fallende Regale, Chemikalien",1],["Lagerräume: Staplerverkehr, laut, unübersichtlich",1]],3],
+["einsatz",1,"Nennen","Nennen Sie die vier Punkte des SSSS-Schemas mit kurzer Erklärung.",[["Scene – Einsatzstelle, Zahl der Patienten",0.5],["Safety – Eigen- oder Fremdgefährdung",0.5],["Situation – wie kam es zum Einsatz",0.5],["Support – weitere Kräfte nachfordern",0.5]]],
+["datenschutz",3,"Beurteilen","Im Rahmen einer MAN-Lage veröffentlicht ein Notfallsanitäter Fotos der Einsatzstelle in sozialen Medien. Auf den Bildern sind Patienten erkennbar. Beurteilen Sie das Verhalten.",[["Schwerer Eingriff in das Persönlichkeitsrecht und den höchstpersönlichen Lebensbereich; die Betroffenen sind hilflos und können sich nicht wehren",1],["Strafbar nach § 201a StGB (Bildaufnahmen, die die Hilflosigkeit einer Person zur Schau stellen, und ihre Verbreitung)",1],["Verletzung der Schweigepflicht (§ 203 StGB) und des Datenschutzes (Gesundheitsdaten, DSGVO), Recht am eigenen Bild",1],["Folgen: Strafverfahren, arbeitsrechtlich Abmahnung bis Kündigung, Schadensersatz – das Verhalten ist unzulässig",1]]],
+["datenschutz",1,"Nennen","Nennen Sie vier Gründe, die eine Weitergabe von Patientengeheimnissen rechtfertigen können.",[["Ausdrückliche Einwilligung",1],["Mutmaßliche Einwilligung",1],["Rechtfertigender Notstand (§ 34 StGB)",1],["§ 4 KKG bei Kindeswohlgefährdung",1],["Anzeigepflicht geplanter schwerer Straftaten (§ 138 StGB)",1],["Meldepflichten nach dem Infektionsschutzgesetz",1]],4],
+["datenschutz",2,"Erklären","Erklären Sie, was ein Geheimnis im Sinne des § 203 StGB ist und gegenüber wem die Schweigepflicht gilt.",[["Fremdes Geheimnis: persönliche Daten, Medizinisches, Lebensumstände",1],["Im beruflichen Zusammenhang anvertraut oder bekannt geworden",1],["Gilt gegenüber allen: Familie, Freunde, Kollegen ohne Behandlungsbezug, Behörden",1],["Zeitlich unbegrenzt, auch über den Tod hinaus",1]]],
+["datenschutz",2,"Beschreiben","Beschreiben Sie, wie Sie im Rettungsdienstalltag Datenschutz praktisch umsetzen.",[["Protokolle nie offen liegen lassen, Dokumente schreddern",1],["Diskret telefonieren und sprechen, sichere Passwörter",1],["Keine Fotos oder Videos von Patienten",1],["Dokumentation sicher aufbewahren (mindestens 10 Jahre, § 630f BGB)",1]],3],
+["straf",1,"Nennen","Nennen Sie die Voraussetzungen, unter denen eine unterlassene Hilfeleistung (§ 323c StGB) vorliegt.",[["Unglücksfall, gemeine Gefahr oder Not",1],["Hilfe ist erforderlich",1],["Hilfe ist zumutbar – insbesondere ohne erhebliche eigene Gefahr",1]]],
+["straf",2,"Erklären","Erklären Sie, warum jede medizinische Maßnahme den Tatbestand der Körperverletzung erfüllt und wodurch sie gerechtfertigt wird.",[["§ 223 StGB: körperliche Misshandlung oder Gesundheitsschädigung – erfasst auch Heileingriffe",1],["Rechtfertigung durch wirksame Einwilligung nach Aufklärung",1],["Bei Bewusstlosen: mutmaßliche Einwilligung",1],["Ggf. rechtfertigender Notstand (§ 34 StGB)",1]]],
+["straf",1,"Nennen","Nennen Sie die vier Voraussetzungen, unter denen ein Notfallsanitäter nach § 34 StGB invasive Maßnahmen ergreifen darf.",[["Zur Abwehr unmittelbarer Gefahr für Leben oder Gesundheit dringend erforderlich",1],["Ärztliche Hilfe ist nicht rechtzeitig erreichbar",1],["Weniger eingreifende Maßnahmen kommen nicht in Betracht",1],["Die Maßnahme ist erlernt und wird beherrscht",1]]],
+["straf",3,"Beurteilen","Eine RTW-Besatzung fährt nach Dienstende in Dienstkleidung im Dienstfahrzeug an einem frischen Verkehrsunfall mit Verletzten vorbei, ohne anzuhalten. Beurteilen Sie das Verhalten strafrechtlich.",[["Im Dienst (Dienstkleidung, Dienstfahrzeug) besteht laut Unterricht eine Garantenstellung → Strafbarkeit durch Unterlassen (§ 13 StGB) möglich",1],["Mindestens unterlassene Hilfeleistung (§ 323c StGB): Hilfe erforderlich und zumutbar, keine Eigengefährdung",1],["Je nach Folgen Körperverletzung oder Tötung durch Unterlassen",1],["Ergebnis: Pflicht anzuhalten, Lage zu erkunden, ILS zu informieren und zu helfen",1]]],
+["straf",3,"Beurteilen","Ein Notfallsanitäter legt bei einem bewusstlosen Patienten mit schwerer Unterzuckerung vor Eintreffen des Notarztes einen i.v.-Zugang und gibt Glukose. Beurteilen Sie die strafrechtliche Situation.",[["Tatbestand der Körperverletzung (§ 223 StGB) ist erfüllt",1],["Keine Einwilligung möglich → mutmaßliche Einwilligung",1],["Zusätzlich § 34 StGB bzw. § 2a NotSanG: Lebensgefahr, Arzt nicht rechtzeitig da, kein milderes Mittel, Maßnahme beherrscht",1],["Ergebnis: gerechtfertigt, nicht strafbar – sorgfältig dokumentieren",1]]],
+["strafgrund",1,"Nennen","Nennen Sie die drei Stufen der Prüfung einer Strafbarkeit.",[["Tatbestand (objektiv und subjektiv)",1],["Rechtswidrigkeit",1],["Schuld",1]]],
+["strafgrund",2,"Unterscheiden","Grenzen Sie bedingten Vorsatz und bewusste Fahrlässigkeit voneinander ab.",[["Beide halten den Erfolg für möglich",1],["Bedingter Vorsatz: nimmt den Erfolg billigend in Kauf („wird schon egal sein“)",1],["Bewusste Fahrlässigkeit: vertraut pflichtwidrig darauf, dass er nicht eintritt („wird schon gutgehen“)",1],["Passendes Beispiel aus dem Rettungsdienst",1]]],
+["strafgrund",3,"Beurteilen","Ein alkoholisierter Patient schlägt im RTW unvermittelt nach dem Notfallsanitäter. Dieser hält ihn fest und drückt ihn auf die Trage. Beurteilen Sie das Verhalten des Notfallsanitäters.",[["Tatbestand von Körperverletzung bzw. Freiheitsberaubung ist erfüllt",1],["Notwehr (§ 32 StGB): gegenwärtiger, rechtswidriger Angriff",1],["Verteidigung erforderlich (mildestes wirksames Mittel) und mit Verteidigungswillen",1],["Ergebnis: gerechtfertigt, solange der Angriff andauert; Polizei hinzuziehen, dokumentieren",1]]],
+["strafgrund",2,"Unterscheiden","Unterscheiden Sie Notwehr (§ 32 StGB) und rechtfertigenden Notstand (§ 34 StGB).",[["Notwehr: gegenwärtiger, rechtswidriger Angriff eines Menschen",1],["Notwehr: erforderliche Verteidigung mit Verteidigungswillen",1],["Notstand: gegenwärtige Gefahr für ein Rechtsgut, erforderliche Handlung",1],["Notstand: geschütztes Interesse überwiegt wesentlich, angemessenes Mittel",1]]],
+["zivil",1,"Nennen","Nennen Sie die vier Bausteine der Einwilligungsfähigkeit.",[["Verständnis",0.5],["Verarbeitung",0.5],["Bewertung",0.5],["Bestimmbarkeit des Willens",0.5]]],
+["zivil",2,"Erklären","Erklären Sie den Unterschied zwischen einfacher und grober Fahrlässigkeit und welche Folgen er für Sie als Notfallsanitäter hat.",[["Einfache Fahrlässigkeit: Sorgfaltspflicht verletzt (z. B. Gurt nicht fest genug)",1],["Folge: der Träger haftet (Amtshaftung), kein Regress",1],["Grobe Fahrlässigkeit: elementare Regeln ignoriert (z. B. Patient nicht angeschnallt, kein EKG bei Brustschmerz)",1],["Folge: Träger haftet zunächst, Regress gegen den Notfallsanitäter möglich",1]]],
+["zivil",2,"Beschreiben","Beschreiben Sie, was eine Aufklärung umfassen muss und warum sie Voraussetzung einer wirksamen Einwilligung ist.",[["Art, Zweck und Ablauf der Maßnahme",1],["Risiken",1],["Alternativen",1],["Nur wer aufgeklärt ist, kann die Tragweite erfassen – ohne Aufklärung ist die Einwilligung unwirksam",1]]],
+["zivil",3,"Beurteilen","Ein orientierter 45-jähriger Patient mit Verdacht auf Herzinfarkt lehnt den Transport ins Krankenhaus ab. Beurteilen Sie die Rechtslage und Ihr Vorgehen.",[["Einwilligungsfähigkeit prüfen: Art, Bedeutung und Tragweite erfassen",1],["Ein einwilligungsfähiger Patient darf ablehnen (Selbstbestimmungsrecht); Transport gegen seinen Willen wäre Freiheitsberaubung",1],["Umfassend über Risiken bis zum Tod aufklären, Angehörige, Notarzt oder Hausarzt einbeziehen",1],["Ablehnung mit Zeugen und Unterschrift dokumentieren, Hinweis auf erneuten Notruf",1]]],
+["zivil",2,"Unterscheiden","Unterscheiden Sie Strafrecht, Zivilrecht und öffentliches Recht jeweils mit einem Beispiel aus dem Rettungsdienst.",[["Strafrecht: verbotenes Verhalten unter Strafe, Schutz der Allgemeinheit (z. B. § 223 StGB)",1],["Zivilrecht: Beziehungen zwischen Privatpersonen, Interessenausgleich (z. B. Behandlungsvertrag, Haftung)",1],["Öffentliches Recht: Staat und Bürger (z. B. BayRDG, PAG)",1]]],
+["goa",1,"Nennen","Nennen Sie die drei Stufen der Geschäftsfähigkeit mit Altersgrenzen.",[["Geschäftsunfähig: unter 7 Jahren",1],["Beschränkt geschäftsfähig: 7 bis 17 Jahre",1],["Voll geschäftsfähig: ab 18 Jahren",1]]],
+["goa",2,"Unterscheiden","Unterscheiden Sie Geschäftsfähigkeit und Einwilligungsfähigkeit.",[["Geschäftsfähigkeit: Rechtsgeschäfte wie Verträge wirksam abschließen",1],["Starre Altersgrenzen (§§ 104 ff. BGB)",1],["Einwilligungsfähigkeit: Bedeutung und Tragweite einer Maßnahme erfassen und danach handeln – unabhängig vom Alter",1],["Beispiel: ein 16-Jähriger kann einwilligungsfähig sein, ein stark Betrunkener nicht",1]]],
+["goa",2,"Erklären","Erklären Sie die Geschäftsführung ohne Auftrag am Beispiel eines bewusstlosen Patienten.",[["§§ 677 ff. BGB: Geschäft für einen anderen besorgen, ohne beauftragt zu sein",1],["Fremdgeschäftsführungswille",1],["Im Interesse und mutmaßlichen Willen des Betroffenen",1],["Beispiel: Versorgung eines Bewusstlosen ohne Einwilligung ist dadurch gedeckt",1]]],
+["minder",1,"Nennen","Nennen Sie die Prüfschritte einer wirksamen Einwilligung.",[["Patient einwilligungsfähig",0.5],["Aufgeklärt",0.5],["Eingewilligt",0.5],["Kein Verstoß gegen die guten Sitten",0.5]]],
+["minder",2,"Erläutern","Erläutern Sie die Drei-Stufen-Theorie des BGH zur Einwilligung der Eltern mit je einem Beispiel.",[["Stufe 1 – leichte Eingriffe (Blutabnahme, Impfung): auf den anwesenden Elternteil vertrauen",1],["Stufe 2 – mittlere Eingriffe (Röntgen): anwesenden Elternteil fragen, ob der abwesende zustimmt, dokumentieren",1],["Stufe 3 – schwere Eingriffe (OP): beide Eltern anwesend oder telefonisch erreichen",1]]],
+["minder",3,"Beurteilen","Eine 16-Jährige mit Unterbauchschmerzen möchte nicht, dass ihre Eltern von einer möglichen Schwangerschaft erfahren. Die Mutter ruft an und fragt nach. Beurteilen Sie, was Sie ihr sagen dürfen.",[["Einwilligungsfähigkeit prüfen (geistige und sittliche Reife, Tragweite verstehen)",1],["Ist sie einwilligungsfähig, zählt allein ihre Einwilligung – Schweigepflicht (§ 203 StGB) auch gegenüber den Eltern",1],["Das Transportziel darf mitgeteilt werden",1],["Ist sie nicht einwilligungsfähig, sind die Eltern als Sorgeberechtigte zu informieren",1]]],
+["minder",3,"Beurteilen","Ein 10-Jähriger mit Verdacht auf Unterarmfraktur will nicht ins Krankenhaus, die Mutter besteht darauf. Beurteilen Sie, wer entscheidet.",[["Mit 10 Jahren ist das Kind in der Regel nicht einwilligungsfähig (unter 14 nur ausnahmsweise)",1],["Die sorgeberechtigte Mutter entscheidet – das Sorgerecht ist ein dienendes Recht zum Wohl des Kindes",1],["Das Kind altersgerecht einbeziehen und seine Meinung ernst nehmen",1]]],
+["kind",1,"Nennen","Nennen Sie vier Formen der Kindeswohlgefährdung.",[["Körperliche Misshandlung",0.5],["Psychische/emotionale Misshandlung",0.5],["Sexueller Missbrauch",0.5],["Vernachlässigung",0.5]]],
+["kind",2,"Beschreiben","Beschreiben Sie Verletzungsmuster, die Sie an eine Kindesmisshandlung denken lassen.",[["Thermische Verletzungen mit Muster (Zigarette, Bügeleisen, Herdplatte)",1],["Hämatome unterschiedlichen Alters (Farbverlauf) oder an untypischen Stellen",1],["Schütteltrauma, Bisse, Striemen, Frakturen",1],["Verletzung passt nicht zum geschilderten Hergang (Anzahl, Form, Lokalisation)",1]]],
+["kind",3,"Beurteilen","Sie werden zu einem zweijährigen Kind mit Verbrühungen gerufen. Die Schilderung der Eltern passt nicht zum Verletzungsmuster. Beurteilen Sie Ihr weiteres Vorgehen rechtlich.",[["Gewichtige Anhaltspunkte für eine Kindeswohlgefährdung (§ 1666 BGB)",1],["Kind versorgen und in die Klinik bringen; ruhig, nicht vorwurfsvoll, Kind im Mittelpunkt",1],["§ 4 KKG: Berufsgeheimnisträger dürfen das Jugendamt informieren; bei akuter Gefährdung tritt die Schweigepflicht zurück",1],["Verdacht an die Klinik weitergeben, alle Aussagen und Auffälligkeiten dokumentieren",1],["Verweigern die Eltern den Transport: Kindeswohl vor Elternrecht, Polizei hinzuziehen",1]]],
+["kind",2,"Beschreiben","Beschreiben Sie das Vorgehen bei Verdacht auf Kindeswohlgefährdung in den drei Situationen aus dem Unterricht.",[["Kein Notfall, Gefährdung behebbar: mit Eltern und Kind reden, Hilfsangebote aufzeigen",1],["Kein Notfall, aber Kindeswohl künftig nicht geschützt: pseudonymisiert Jugendamt bzw. Kinderschutzambulanz um Einschätzung bitten",1],["Notfall, akute Gefährdung: Jugendamt sofort informieren, Schweigepflicht tritt zurück; Polizei bei akuter Bedrohung",1]]],
+["pv",2,"Unterscheiden","Unterscheiden Sie Patientenverfügung, Vorsorgevollmacht und Betreuungsverfügung.",[["Patientenverfügung: vorab festgelegter Wille zu medizinischen Maßnahmen, nur medizinischer Bereich",1],["Vorsorgevollmacht: eine bevollmächtigte Person handelt für den Betroffenen, ohne Gericht",1],["Betreuungsverfügung: Wunsch, wer Betreuer wird und wie betreut wird – geht über das Gericht",1]]],
+["pv",3,"Beurteilen","Bei einem Bewohner im Pflegeheim tritt ein Kreislaufstillstand ein. Die Pflegekraft legt eine Patientenverfügung vor, in der eine Wiederbelebung abgelehnt wird. Beurteilen Sie Ihr Vorgehen.",[["Die Patientenverfügung ist bindender Patientenwille (Selbstbestimmungsrecht, § 1827 BGB)",1],["Prüfen: trifft sie auf die Situation zu (Reanimation ausdrücklich geregelt), schriftlich, unterschrieben, eindeutig",1],["Ist sie eindeutig, keine Reanimation – eine Behandlung gegen den Willen wäre Körperverletzung",1],["Bei echten Zweifeln: im Zweifel für das Leben beginnen, Notarzt entscheidet; alles dokumentieren",1]]],
+["ehegatte",1,"Nennen","Nennen Sie je zwei Voraussetzungen und zwei Ausschlussgründe des Ehegattennotvertretungsrechts.",[["Voraussetzung: Ehegatte kann wegen Bewusstlosigkeit oder Krankheit seine Gesundheitsangelegenheiten nicht besorgen",1],["Voraussetzung: eine Entscheidung über Gesundheitsangelegenheiten steht an",1],["Ausschluss: die Ehegatten leben getrennt",1],["Ausschluss: der Erkrankte hat das abgelehnt oder es gibt eine Vorsorgevollmacht/einen Betreuer",1]]],
+["ehegatte",2,"Beschreiben","Beschreiben Sie, was der Ehegatte nach § 1358 BGB darf und wann das Recht endet.",[["In Untersuchungen, Heilbehandlungen und Eingriffe einwilligen oder sie untersagen, Aufklärung entgegennehmen",1],["Krankenunterlagen einsehen – Ärzte sind ihm gegenüber von der Schweigepflicht entbunden",1],["Behandlungs- und Krankenhausverträge abschließen",1],["Ende: Patient kann wieder selbst entscheiden, Betreuer bestellt, spätestens nach 6 Monaten",1]]],
+["betreuung",1,"Definieren","Definieren Sie die rechtliche Betreuung nach § 1814 BGB.",[["Ein Volljähriger kann wegen Krankheit oder Behinderung seine Angelegenheiten ganz oder teilweise nicht besorgen",1],["Das Betreuungsgericht bestellt einen Betreuer – nur soweit erforderlich, Wünsche des Betreuten im Mittelpunkt",1]]],
+["betreuung",2,"Unterscheiden","Unterscheiden Sie zivilrechtliche und öffentlich-rechtliche Unterbringung.",[["Zivilrechtlich (§ 1831 BGB): durch Betreuer oder Bevollmächtigten zum Wohl des Betroffenen",1],["Genehmigung durch das Betreuungsgericht",1],["Öffentlich-rechtlich (BayPsychKHG): Gefahrenabwehr, auch bei Fremdgefährdung",1],["Über Polizei/Kreisverwaltungsbehörde, Entscheidung durch das Gericht",1]]],
+["betreuung",3,"Beurteilen","Eine alkoholisierte, aber orientierte Frau lehnt die Mitnahme ab. Ihr Partner fordert, sie „einweisen zu lassen“. Beurteilen Sie die Situation.",[["„Freiheit zur Krankheit“: wer seinen Willen frei bilden kann, dessen Entscheidung wird respektiert",1],["Unterbringung nur bei psychischer Störung mit erheblicher Selbst- oder Fremdgefährdung, als letztes Mittel, gerichtlich",1],["Der Partner hat ohne Vollmacht kein Bestimmungsrecht",1],["Transport gegen ihren Willen wäre Freiheitsberaubung (§ 239 StGB)",1],["Vorgehen: Einwilligungsfähigkeit prüfen, aufklären, dokumentieren, ggf. Polizei oder Krisendienst",1]]],
+["psychkhg",1,"Nennen","Nennen Sie die Voraussetzungen einer Unterbringung nach Art. 5 BayPsychKHG.",[["Psychische Störung",1],["Erhebliche Selbst- oder Fremdgefährdung",1],["Mildere Mittel reichen nicht (letztes Mittel)",1]]],
+["psychkhg",2,"Beschreiben","Beschreiben Sie Aufgaben und Erreichbarkeit der Krisendienste nach dem BayPsychKHG.",[["Niederschwellig, rund um die Uhr erreichbar, meist telefonisch, regional organisiert",1],["Sofortige Beratung, Einschätzung des Hilfebedarfs, Vermittlung",1],["Zusammenarbeit mit Polizei, Rettungsdienst und Kliniken",1],["Ziel: Unterbringungen und Zwang vermeiden",1]]],
+["notsan",1,"Nennen","Nennen Sie die drei Leitgedanken des Notfallsanitätergesetzes.",[["Professionalisierung des Rettungsdienstes",1],["Verbesserung der präklinischen Versorgung",1],["Stärkung von Handlungskompetenz und Eigenverantwortung",1]]],
+["notsan",2,"Unterscheiden","Unterscheiden Sie eigenverantwortliches Handeln nach § 2a NotSanG und die ÄLRD-Delegation nach § 4 Abs. 2 Nr. 2c NotSanG.",[["§ 2a: heilkundliche, auch invasive Maßnahmen in eigener Verantwortung bis zum Eintreffen des Arztes",1],["Voraussetzung: erlernt und beherrscht, nötig zur Abwendung von Lebensgefahr oder wesentlichen Folgeschäden",1],["Delegation: der ÄLRD gibt feste Abläufe für beschriebene Situationen vor, ohne Interpretationsspielraum",1],["Regelmäßige Überprüfung durch den ÄLRD, auch für nicht lebensbedrohliche Fälle",1]]],
+["notsan",3,"Beurteilen","Ein gestürzter Radfahrer ist stabil (A frei, SpO2 99 %, RR 120/90, GCS 15) und hat eine Radiusfraktur mit Schmerz NRS 4/10. Beurteilen Sie, ob eine invasive Schmerztherapie nach § 2a NotSanG zulässig ist.",[["Der Patient ist stabil, es besteht keine Lebensgefahr",1],["§ 2a erlaubt invasive Maßnahmen nur, wenn sie zur Abwendung von Lebensgefahr oder wesentlichen Folgeschäden erforderlich sind",1],["Bei NRS 4 meist nicht erforderlich → Schienung, Kühlung, Lagerung, Überwachung, Transport",1],["Medikamente sonst nur nach den Vorgaben des ÄLRD (Delegation)",1]]],
+["bayrdg",1,"Nennen","Nennen Sie drei Bereiche, die das BayRDG nach Art. 1 regelt.",[["Notfallrettung",1],["Arztbegleiteter Patiententransport",1],["Krankentransport",1],["Berg- und Höhlenrettung",1],["Wasserrettung",1]],3],
+["bayrdg",2,"Beschreiben","Beschreiben Sie, wie der Rettungsdienst in Bayern organisiert ist.",[["Rettungsdienst ist Ländersache – Grundlage ist das BayRDG",1],["Aufgabenträger: Landkreise und kreisfreie Gemeinden, zusammengeschlossen im ZRF",1],["Der ZRF vergibt Notfallrettung und Krankentransport an Durchführende (z. B. BRK, ASB, MHD, JUH)",1],["In jedem Rettungsdienstbereich ein ÄLRD, der die Patientenversorgung überwacht",1]]],
+["btmg",1,"Nennen","Nennen Sie die drei Anlagen des BtMG mit je einem Beispiel.",[["Anlage I: nicht verkehrsfähig (z. B. Heroin, LSD)",1],["Anlage II: verkehrsfähig, aber nicht verschreibungsfähig (z. B. Grundstoffe)",1],["Anlage III: verkehrs- und verschreibungsfähig (z. B. Morphin, Fentanyl)",1]]],
+["btmg",2,"Erklären","Erklären Sie, wann ein Notfallsanitäter nach § 13 Abs. 1b BtMG Betäubungsmittel ohne ärztliche Anordnung geben darf.",[["Handeln nach standardisierten ärztlichen Vorgaben in Textform (Art der Verabreichung, Fälle)",1],["Das Eintreffen eines Arztes kann nicht abgewartet werden",1],["Die Gabe ist zur Abwendung von Gefahren oder Linderung erheblicher Beschwerden erforderlich",1]]],
+["btmg",2,"Beschreiben","Beschreiben Sie die Pflichten beim Umgang mit Betäubungsmitteln auf der Rettungswache.",[["Gesondert aufbewahren und gegen unbefugte Entnahme sichern (§ 15)",1],["Jeden Zu- und Abgang aufzeichnen, 3 Jahre aufbewahren (§ 17)",1],["Vernichtung nur vor zwei Zeugen mit Niederschrift (§ 16)",1]]],
+["mpg",2,"Beschreiben","Beschreiben Sie Ihre Pflichten als Anwender vor dem Einsatz eines Medizinprodukts.",[["Nur gemäß Zweckbestimmung anwenden",1],["Nur mit Qualifikation und Einweisung",1],["Vor Gebrauch Betriebsbereitschaft und Zustand prüfen",1]]],
+["mpg",3,"Beurteilen","Während einer Reanimation fällt der Defibrillator aus, der Patient verstirbt. Beurteilen Sie Ihr Vorgehen nach dem Einsatz.",[["Es handelt sich um ein meldepflichtiges Vorkommnis (Funktionsstörung mit möglicher schwerer Folge)",1],["Meldung an das BfArM, Betreiber informieren",1],["Gerät nicht verändern oder reparieren, außer Betrieb nehmen",1],["Bei Personenschaden Polizei zur Spurensicherung, Gerät wird sichergestellt; dokumentieren",1]]],
+["stvo",2,"Unterscheiden","Unterscheiden Sie Sonderrechte und Wegerecht.",[["Sonderrechte (§ 35 Abs. 5a StVO): Befreiung von StVO-Vorschriften, wenn höchste Eile geboten ist, um Leben zu retten oder schwere Schäden abzuwenden",1],["Nur unter gebührender Berücksichtigung der öffentlichen Sicherheit und Ordnung",1],["Wegerecht (§ 38 StVO): Blaulicht und Martinshorn zusammen – alle anderen müssen sofort freie Bahn schaffen",1],["Blaulicht allein warnt nur; Wegerecht ist kein Freibrief",1]]],
+["stvo",3,"Beurteilen","Ein RTW fährt mit Blaulicht und Martinshorn bei Rot in eine Kreuzung ein und stößt mit einem Pkw zusammen. Beurteilen Sie die Rechtslage.",[["Sonderrechte erlauben das Überfahren der roten Ampel – aber nur unter gebührender Berücksichtigung der Sicherheit",1],["Der Fahrer muss sich vergewissern, dass ihn alle wahrgenommen haben (langsam, Sichtkontakt)",1],["Das Wegerecht ist kein Freibrief – Mithaftung bzw. Halterhaftung (§ 7 StVG) möglich",1],["Strafrechtlich ggf. fahrlässige Körperverletzung",1]]],
+["tod",1,"Nennen","Nennen Sie die Kriterien, die Notfallsanitäter laut bayerischer Handlungsempfehlung gemeinsam feststellen müssen, um von einer Reanimation abzusehen.",[["Totenflecke",1],["Totenstarre",1],["Asystolie im EKG",1]]],
+["tod",2,"Beschreiben","Beschreiben Sie das Vorgehen beim Auffinden einer leblosen Person nach der bayerischen Handlungsempfehlung.",[["Ersteinschätzung: fortgeschrittene Fäulnis oder nicht mit dem Leben vereinbare Verletzungen → keine Behandlung",1],["Sonst ausreichend Zugang schaffen, komplette ABCDE-Beurteilung und EKG",1],["Alle drei Kriterien gemeinsam (Totenflecke, Totenstarre, Asystolie), sonst Reanimation",1],["Rückmeldung „Patient verstorben“ – keine Todesfeststellung und keine Todesbescheinigung durch NotSan",1]]],
+["tod",3,"Beurteilen","Sie finden in einer Wohnung eine leblose Person mit Würgemalen am Hals. Beurteilen Sie Ihr Vorgehen.",[["Anhalt für einen nicht-natürlichen Tod → Polizei verständigen und abwarten",1],["Möglicher Tatort: wenig Spuren – ein Weg hinein und hinaus, Handschuhe, nichts unnötig bewegen, Müll mitnehmen",1],["Tubus und Zugänge belassen, Veränderungen notieren, der Polizei Besatzung und Fahrzeug nennen",1],["Zeitnah ein Gedächtnisprotokoll schreiben",1]]],
+["tod",2,"Erläutern","Erläutern Sie, wann eine Wohnungsöffnung erlaubt ist und wie Sie dabei vorgehen.",[["Erlaubt, wenn Leib und Leben gefährdet sind",1],["Immer das mildeste Mittel (Schlüssel, Nachbarn, offenes Fenster)",1],["Polizei geht am besten zuerst hinein; RD und Feuerwehr leisten Amtshilfe",1],["Eigenschutz: Fluchtweg freihalten, mit aggressiven Personen rechnen",1]]],
+["tod",1,"Nennen","Nennen Sie vier Situationen, in denen Sie bei einem Todesfall die Polizei verständigen müssen.",[["Fortgeschrittene Fäulnis",1],["Verstorbener allein aufgefunden",1],["Nicht sicher identifiziert",1],["Im öffentlichen Raum",1],["Anhalt für einen nicht-natürlichen Tod",1],["Bei „Dritten“ oder Angehörigen ohne Zugangsrecht",1]],4],
+["bestattung",2,"Beschreiben","Beschreiben Sie Ihr bestattungsrechtliches Vorgehen nach einer erfolglosen Reanimation in einer Wohnung.",[["Leichenschau durch einen Arzt vor jeder Bestattung (Art. 2 BestG) – keine Todesbescheinigung durch NotSan",1],["Den Verstorbenen nicht mit dem RTW transportieren (§ 13 BestV)",1],["Leichenschau über Hausarzt bzw. 116 117, bei Anhalt für nicht-natürlichen Tod Polizei",1],["Angehörige betreuen, Zugänge belassen, dokumentieren",1]]],
+["bestattung",1,"Nennen","Nennen Sie die ersten drei Bestattungspflichtigen nach dem Bayerischen Bestattungsgesetz in der richtigen Reihenfolge.",[["Ehegatte oder Lebenspartner",1],["Volljährige Kinder",1],["Eltern",1]]],
+["erbe",3,"Beurteilen","Ein sterbender Patient will während des Transports mündlich sein Testament ändern. Beurteilen Sie die Rechtslage.",[["Nottestament (§ 2250 BGB) bei naher Todesgefahr, wenn weder Notar noch Bürgermeister erreichbar sind",1],["Mündlich vor drei Zeugen, muss schriftlich niedergeschrieben werden",1],["Als Zeugen ausgeschlossen: z. B. Ehegatte, Verwandte in gerader Linie, Bedachte",1],["Überlebt er 3 Monate, gilt es als nicht errichtet (§ 2252 BGB); die Patientenversorgung hat Vorrang",1]]],
+["erbe",2,"Erklären","Erklären Sie die gesetzliche Erbfolge mit Ordnungs-, Stammes- und Repräsentationsprinzip.",[["Ordnungsprinzip: Verwandte näherer Ordnung schließen fernere aus (1. Kinder/Enkel, 2. Eltern/Geschwister …)",1],["Stammesprinzip: jedes Kind bildet einen Stamm – 3 Kinder erben je ein Drittel",1],["Repräsentationsprinzip: der Lebende eines Stammes schließt seine Abkömmlinge aus; ist ein Kind tot, treten dessen Kinder an seine Stelle",1]]],
+["erbe",1,"Nennen","Nennen Sie die Formvorschriften für ein eigenhändiges Testament.",[["Vollständig handschriftlich",1],["Unterschrift",1],["Als Testament erkennbar, mit Datum",1]]],
+["arbeit",1,"Nennen","Nennen Sie je zwei Pflichten von Arbeitgeber und Arbeitnehmer.",[["Arbeitgeber: Gehalt zahlen",0.5],["Arbeitgeber: Urlaub gewähren / Fürsorgepflicht",0.5],["Arbeitnehmer: Arbeitspflicht",0.5],["Arbeitnehmer: Treuepflicht (z. B. Wettbewerbsverbot)",0.5]]],
+["arbeit",2,"Erklären","Erklären Sie die drei Gründe für eine ordentliche Kündigung durch den Arbeitgeber mit je einem Beispiel.",[["Personenbedingt: Leistung dauerhaft nicht möglich, oft Krankheit",1],["Verhaltensbedingt: Pflichtverletzung, z. B. wiederholtes Zuspätkommen",1],["Betriebsbedingt: Arbeitsplatz fällt weg",1]]],
+["arbeit",3,"Beurteilen","Eine Kollegin überzieht regelmäßig ihre Pausen und erledigt im Dienst private Dinge. Beurteilen Sie das Verhalten arbeitsrechtlich.",[["Verletzung der Arbeitspflicht in Form der Nichtleistung",1],["Möglich ist eine verhaltensbedingte Kündigung",1],["Gegen eine Kündigung kann innerhalb von 3 Wochen Kündigungsschutzklage erhoben werden",1]]],
+["mutterschutz",1,"Nennen","Nennen Sie die Schutzfristen nach dem Mutterschutzgesetz.",[["6 Wochen vor der Entbindung (Einsatz nur auf ausdrücklichen Wunsch)",1],["8 Wochen nach der Entbindung absolutes Beschäftigungsverbot",1],["12 Wochen bei Früh- oder Mehrlingsgeburt",1]]],
+["mutterschutz",2,"Begründen","Begründen Sie, warum eine schwangere Notfallsanitäterin in der Regel nicht mehr im Einsatzdienst arbeiten darf.",[["Verbotene Tätigkeiten: schweres Heben und Tragen",1],["Infektionsgefahr und Gefahrstoffe",1],["Gewaltrisiko, Nacht- und lange Dienste",1],["Rangfolge nach § 13: Arbeitsplatz umgestalten → Wechsel → Beschäftigungsverbot; im RD meist kein Einsatzdienst",1]]],
+["sozial",1,"Nennen","Nennen Sie die fünf Säulen der Sozialversicherung mit dem jeweiligen SGB-Buch.",[["Krankenversicherung – SGB V",1],["Pflegeversicherung – SGB XI",1],["Rentenversicherung – SGB VI",1],["Arbeitslosenversicherung – SGB III",1],["Unfallversicherung – SGB VII",1]]],
+["sozial",2,"Erklären","Erklären Sie das Wirtschaftlichkeitsgebot nach § 12 SGB V.",[["Leistungen müssen ausreichend, zweckmäßig und wirtschaftlich sein",1],["Sie dürfen das Maß des Notwendigen nicht überschreiten",1],["Unnötige Leistungen können Versicherte nicht beanspruchen und Leistungserbringer nicht bewirken",1]]],
+["sozial",2,"Erklären","Ein Notfallsanitäter verunglückt auf dem Heimweg vom Dienst mit dem Fahrrad. Erklären Sie, welche Versicherung zuständig ist.",[["Es ist ein Wegeunfall",1],["Zuständig ist die gesetzliche Unfallversicherung (SGB VII)",1],["Träger sind Berufsgenossenschaften bzw. Unfallkassen",1]]],
+["gesund",2,"Erklären","Erklären Sie Solidaritätsprinzip und Sachleistungsprinzip der gesetzlichen Krankenversicherung.",[["Solidaritätsprinzip: Beiträge nach Leistungsfähigkeit",1],["… Leistungen nach Bedarf, unabhängig vom individuellen Risiko",1],["Sachleistungsprinzip: Leistungen ohne Vorkasse",1],["… abgerechnet wird direkt zwischen Leistungserbringer und Kasse",1]]],
+["gesund",3,"Beurteilen","Das nächstgelegene Krankenhaus hat sich bei der ILS abgemeldet. Sie haben einen Patienten mit akuter Lebensgefahr. Beurteilen Sie, ob Sie ihn dort hinbringen dürfen.",[["Ein Krankenhaus muss Notfälle immer aufnehmen, auch wenn es abgemeldet ist",1],["Bei akuter Lebensgefahr zählt die schnellste geeignete Versorgung",1],["Klinik vorab informieren, Entscheidung und Gründe dokumentieren",1]]],
+["gsystem",2,"Unterscheiden","Unterscheiden Sie gesetzliche und private Krankenversicherung.",[["GKV: Beitrag abhängig vom Einkommen",1],["GKV: Sachleistungsprinzip, Leistungen nach G-BA-Richtlinien",1],["PKV: Beitrag nach Eintrittsalter, Gesundheitszustand und Leistungsumfang",1],["PKV: Leistungen nach Vertrag, Kostenerstattungsprinzip",1]]],
+["gsystem",2,"Erläutern","Erläutern Sie die Folgen des demografischen Wandels für den Rettungsdienst.",[["„Älter, weniger, bunter“: Lebenserwartung steigt, Geburtenrate sinkt",1],["Mehr ältere, multimorbide Patienten und mehr Einsätze",1],["Fachkräftemangel, weil es weniger Junge gibt",1]]],
+["ktrl",1,"Nennen","Nennen Sie die drei Beförderungsarten der Krankentransport-Richtlinie mit dem jeweiligen Fahrzeug.",[["Rettungsfahrt: RTW, NEF/NAW oder RTH",1],["Krankentransport: KTW",1],["Krankenfahrt: Taxi, Mietwagen, ÖPNV, Privat-Pkw",1]]],
+["ktrl",3,"Beurteilen","Eine gehfähige Patientin möchte mit dem KTW zu ihrem Termin, um einen Befund abzuholen. Beurteilen Sie, ob die Krankenkasse die Fahrt übernimmt.",[["Krankenfahrten zahlt die Kasse nur, wenn sie zwingend medizinisch notwendig sind und mit einer Kassenleistung zusammenhängen",1],["Fahrten zum Befundabholen oder Termin abstimmen werden nicht verordnet",1],["Ein KTW ist nur nötig, wenn fachliche Betreuung oder seine Einrichtung gebraucht wird – hier nicht",1]]],
+["staat",1,"Nennen","Nennen Sie die drei Elemente eines Staates nach der Drei-Elemente-Lehre.",[["Staatsgebiet",1],["Staatsvolk",1],["Staatsgewalt",1]]],
+["staat",2,"Erläutern","Erläutern Sie das Prinzip der Gewaltenteilung und nennen Sie jeweils die zuständigen Organe.",[["Legislative: Gesetzgebung – Bundestag, Bundesrat",1],["Exekutive: Ausführung – Bundesregierung, Verwaltung",1],["Judikative: Rechtsprechung – Gerichte, Bundesverfassungsgericht",1],["Zweck: gegenseitige Kontrolle, Schutz vor Machtmissbrauch",1]]],
+["staat",1,"Nennen","Nennen Sie die vier Staatsstrukturprinzipien nach Art. 20 GG.",[["Bundesstaat",0.5],["Demokratie",0.5],["Rechtsstaat",0.5],["Sozialstaat",0.5]]],
+["geschichte",1,"Nennen","Nennen Sie drei Meilensteine der Professionalisierung des Rettungsdienstes seit 1970 mit Jahreszahl.",[["1973 einheitliche Notrufnummern 110/112",1],["1977 Rettungssanitäter-Ausbildung (520 Std.)",1],["1989 Rettungsassistentengesetz",1],["1990 Einführung des ÄLRD",1],["2014 Notfallsanitätergesetz",1]],3],
+["geschichte",2,"Beschreiben","Beschreiben Sie das Rendezvous-System.",[["RTW und Notarzt fahren getrennt zum Einsatzort",1],["Eingeführt 1964 in Heidelberg",1],["Der Notarzt ist dadurch flexibler und schneller wieder einsatzbereit",1]]]
+];
+
 
 /* ---------- Hilfen ---------- */
 const $=s=>document.querySelector(s);
@@ -705,7 +921,7 @@ const itemsOf=tid=>ITEMS.filter(i=>i.t===tid);
 const isNow=it=>T(it.t).year==="now";
 
 /* ---------- Konten & Speicher ---------- */
-const blankP=()=>({v:1,items:{},tests:[],updated:0});
+const blankP=()=>({v:1,items:{},tests:[],exams:[],updated:0});
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const keyOf=n=>String(n).toLowerCase().replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
 const localProfiles=()=>ls.get("bus-profiles")||[];
@@ -759,9 +975,9 @@ async function login(name){
   const lp=localProfiles(),known=lp.find(p=>p.key===key);
   me={key,name:known?known.name:name};ls.set("bus-current",me);
   if(!known){lp.push(me);ls.set("bus-profiles",lp)}
-  P=ls.get("bus-p-"+key)||blankP();dbOK=false;syncErr=false;pushedUpd=0;lastSaved=0;S=null;pend=0;lastAct=0;loginPending=true;location.hash="#start";route();syncFromDb();
+  P=ls.get("bus-p-"+key)||blankP();dbOK=false;syncErr=false;pushedUpd=0;lastSaved=0;S=null;pend=0;lastAct=0;loginPending=true;exShow=null;exLoad();location.hash="#start";route();syncFromDb();
 }
-function logout(){clearTimeout(saveTimer);clearTimeout(retryT);syncErr=false;pushedUpd=0;lastSaved=0;loginPending=false;if(me&&P.updated)ls.set("bus-p-"+me.key,P);pend=0;lastAct=0;me=null;P=blankP();S=null;ls.set("bus-current",null);if(location.hash==="#start")route();else location.hash="#start"}
+function logout(){clearTimeout(saveTimer);clearTimeout(retryT);syncErr=false;pushedUpd=0;lastSaved=0;loginPending=false;if(me&&P.updated)ls.set("bus-p-"+me.key,P);pend=0;lastAct=0;me=null;P=blankP();S=null;EX=null;exShow=null;document.getElementById("rsov")?.remove();ls.set("bus-current",null);if(location.hash==="#start")route();else location.hash="#start"}
 /* Letzter Login: P.login = Zeitpunkt des letzten Logins (geräteübergreifend). Beim Öffnen wird der alte Wert als prevLogin angezeigt
    und erst nach dem Abgleich mit der Datenbank durch „jetzt“ ersetzt. */
 let loginPending=false,prevLogin=0;
@@ -775,7 +991,7 @@ async function syncFromDb(){
     else if(snap.exists){const r=snap.data();
       if(typeof r.name==="string"&&r.name.trim()){me.name=r.name.slice(0,40);ls.set("bus-current",me)}
       if(num(r.updated)>=P.updated){pushedUpd=num(r.updated);lastSaved=lastSaved||Date.now()}
-      if(num(r.updated)>P.updated){P={v:1,items:JSON.parse(JSON.stringify(r.items||{})),tests:JSON.parse(JSON.stringify(r.tests||[])),time:mergeTime(r.time,P.time),gpt:typeof r.gpt==="string"&&r.gpt?r.gpt:P.gpt,login:Math.max(num(r.login),num(P.login)),updated:num(r.updated)};ls.set("bus-p-"+k,P);if(!(S&&!S.done))route()}
+      if(num(r.updated)>P.updated){P={v:1,items:JSON.parse(JSON.stringify(r.items||{})),tests:JSON.parse(JSON.stringify(r.tests||[])),exams:JSON.parse(JSON.stringify(Array.isArray(r.exams)?r.exams:[])),time:mergeTime(r.time,P.time),gpt:typeof r.gpt==="string"&&r.gpt?r.gpt:P.gpt,login:Math.max(num(r.login),num(P.login)),updated:num(r.updated)};ls.set("bus-p-"+k,P);if(!(S&&!S.done))route()}
       else if(P.updated>num(r.updated)){P.time=mergeTime(P.time,r.time);pushDb()}}
     else pushDb();
     dbOK=true;syncErr=false;
@@ -783,7 +999,7 @@ async function syncFromDb(){
 async function pushDb(){
   if(!db||!me||dbWritable===false)return;if(writing){dirty=true;return}writing=true;
   const u=P.updated,k=me.key;saveUI();
-  try{await db.doc("profiles/"+me.key).set({name:me.name,items:P.items,tests:P.tests,time:P.time||{total:0,days:{}},gpt:P.gpt||"",login:num(P.login),updated:P.updated});dbWritable=true;if(me&&me.key===k){pushedUpd=Math.max(pushedUpd,u);lastSaved=Date.now();syncErr=false;dbOK=true}}
+  try{await db.doc("profiles/"+me.key).set({name:me.name,items:P.items,tests:P.tests,exams:P.exams||[],time:P.time||{total:0,days:{}},gpt:P.gpt||"",login:num(P.login),updated:P.updated});dbWritable=true;if(me&&me.key===k){pushedUpd=Math.max(pushedUpd,u);lastSaved=Date.now();syncErr=false;dbOK=true}}
   catch(e){if(e&&e.code==="invalid_argument"&&dbWritable!==true)dbWritable=false;else{syncErr=true;retry()}}
   writing=false;foot();saveUI();if(dirty){dirty=false;pushDb()}}
 function retry(){clearTimeout(retryT);retryT=setTimeout(()=>{if(me&&syncErr){if(dbOK)pushDb();else syncFromDb()}},15e3)}
@@ -813,7 +1029,7 @@ function saveNow(){if(!me)return;commit();clearTimeout(saveTimer);
 function save(){if(!me)return;P.updated=Date.now();ls.set("bus-p-"+me.key,P);clearTimeout(saveTimer);saveTimer=setTimeout(pushDb,1500);saveUI()}
 function foot(){const src=` Inhalte: deine BuS-Unterlagen aus dem 1. bis 3. Lehrjahr (${TOPICS.length} Themen in ${CH.length} Themengebieten).`;
   $("#foot").textContent=(!me?"":db&&dbOK&&dbWritable!==false?`Fortschritt von ${me.name} wird online gespeichert und ist auf jedem Gerät abrufbar.`:`Fortschritt von ${me.name} wird in diesem Browser gespeichert.`)+src}
-function renderWho(){$("#who").innerHTML=me?`<span class=tmr title="Gezählt wird nur aktive Lernzeit"><i class=dot id=tdot></i><span id=tmr></span></span><span title="Letzter Login vor diesem">Zuletzt eingeloggt: <b>${esc(loginPending?"…":fmtLogin(prevLogin))}</b></span><span>Angemeldet als <b>${esc(me.name)}</b></span><button class=wbtn data-act=logout>Konto wechseln</button>`:"";if(me)drawTimer();saveUI()}
+function renderWho(){{const r=$("#rsbtn");if(r)r.hidden=!me}$("#who").innerHTML=me?`<span class=tmr title="Gezählt wird nur aktive Lernzeit"><i class=dot id=tdot></i><span id=tmr></span></span><span title="Letzter Login vor diesem">Zuletzt eingeloggt: <b>${esc(loginPending?"…":fmtLogin(prevLogin))}</b></span><span>Angemeldet als <b>${esc(me.name)}</b></span><button class=wbtn data-act=logout>Konto wechseln</button>`:"";if(me)drawTimer();saveUI()}
 function vLogin(){
   setNav("");
   view(`<div class=q style="max-width:600px"><div class=panel><h2>Wer lernt?</h2><p>Gib deinen Namen ein. Unter diesem Namen werden deine Fortschritte, Wiederholungen und Testergebnisse gespeichert. Ein Passwort brauchst du nicht.</p>
@@ -823,7 +1039,9 @@ function vLogin(){
 /* ---------- gemeinsame Kontenliste (Klasse) ---------- */
 let canWrite=null,classDocs=null,delAsk=null,delMsg="",delMsgT=0;
 const num=x=>Math.max(0,Number(x)||0);
-function mergeTime(a,b){const out={total:Math.max(num(a&&a.total),num(b&&b.total)),days:{}};
+function mergeTime(a,b){const ca=num(a&&a.clr),cb=num(b&&b.clr);
+  if(ca!==cb){const w=ca>cb?a:b;return {total:num(w.total),days:{...(w.days&&typeof w.days==="object"?w.days:{})},clr:Math.max(ca,cb)}}
+  const out={total:Math.max(num(a&&a.total),num(b&&b.total)),days:{}};if(ca)out.clr=ca;
   [a,b].forEach(t=>{const d=t&&typeof t.days==="object"&&t.days?t.days:{};Object.keys(d).forEach(k=>{out.days[k]=Math.max(out.days[k]||0,num(d[k]))})});return out}
 (async()=>{const d=await dbReady;if(!d)return;
   if(canWrite===false)dbWritable=false;
@@ -834,7 +1052,7 @@ function mergeTime(a,b){const out={total:Math.max(num(a&&a.total),num(b&&b.total
 async function mergeLocal(){for(const p of localProfiles()){
   if(me&&p.key===me.key)continue;const l=ls.get("bus-p-"+p.key);if(!l||!l.updated)continue;const r=classDocs.get(p.key);
   if(r&&num(r.updated)>=l.updated)continue;
-  try{await db.doc("profiles/"+p.key).set({name:p.name,items:l.items||{},tests:l.tests||[],time:mergeTime(l.time,r&&!r.deleted?r.time:null),gpt:l.gpt||"",login:num(l.login),updated:l.updated})}catch(e){}}}
+  try{await db.doc("profiles/"+p.key).set({name:p.name,items:l.items||{},tests:l.tests||[],exams:l.exams||[],time:mergeTime(l.time,r&&!r.deleted?r.time:null),gpt:l.gpt||"",login:num(l.login),updated:l.updated})}catch(e){}}}
 /* Ein Konto, das woanders gelöscht wurde, verschwindet auch hier – außer hier wurde seitdem weitergelernt. */
 function dropDeletedLocal(){if(!classDocs)return;let ch=false;
   const lp=localProfiles().filter(p=>{const r=classDocs.get(p.key);if(!r||!r.deleted)return true;
@@ -878,7 +1096,7 @@ foot();
 const rec=id=>P.items[id];
 function grade(id,ok){const r=P.items[id]||{b:0,due:0,r:0,w:0};
   if(ok){r.b=Math.min(r.b+1,6);r.r++;r.due=Date.now()+IV[r.b]*DAY}else{r.b=1;r.w++;r.due=Date.now()+6e5}
-  r.last=ok?1:0;P.items[id]=r;save()}
+  r.last=ok?1:0;r.at=Date.now();P.items[id]=r;save()}
 function mastery(tid){const its=itemsOf(tid);let s=0;its.forEach(i=>{const r=rec(i.id);if(r)s+=Math.min(r.b,4)/4});return Math.round(100*s/its.length)}
 const dueItems=()=>ITEMS.filter(i=>{const r=rec(i.id);return r&&r.due<=Date.now()});
 const wrongItems=()=>ITEMS.filter(i=>{const r=rec(i.id);return r&&r.last===0});
@@ -1016,7 +1234,7 @@ function vWiederholen(){
   </div>`)}
 function vTest(){
   const o=hasOld();
-  view(`<h2>Lernerfolgskontrolle</h2><p class=muted style="margin-top:-6px">15 Fragen, automatisch ausgewertet. Erst am Ende siehst du Ergebnis, Richtwert-Note und deine Fehler.</p>
+  view(`<h2>Schnelltest</h2><p class=muted style="margin-top:-6px">15 Fragen, automatisch ausgewertet. Erst am Ende siehst du Ergebnis, Richtwert-Note und deine Fehler.</p>
   <div class=cards style="margin-top:16px">
    <div class="panel"><h3>Aktuelle Themen</h3><p class=muted>Alle ${TOPICS.filter(t=>t.year==="now").length} Themen aus dem 3. LJ gemischt.</p><button class=btn data-act=test data-s=now>Start</button></div>
    <div class="panel"><h3>Gemischt 70 / 30</h3><p class=muted>${o?"11 Fragen aus dem 3. LJ, 4 aus dem 1. und 2. LJ.":"Nur Fragen aus dem 3. LJ."}</p><button class="btn y" data-act=test data-s=mix>Start</button></div>
@@ -1031,6 +1249,255 @@ function buildTest(scope,tid){
   if(scope==="now"||!hasOld())return {title:"Test: 3. LJ",items:pool(isNow).slice(0,15)};
   return {title:"Test: gemischt 70/30 (alle Lehrjahre)",items:shuf([...pool(isNow).slice(0,11),...pool(i=>!isNow(i)).slice(0,4)])};
 }
+
+
+/* ---------- Prüfungsmodus ----------
+   Aufbau wie eine Schulaufgabe: Operator-Fragen mit Punkten und Bearbeitungszeit, danach Korrektur mit dem Erwartungshorizont,
+   Note nach dem Notenschlüssel der Schule (1 ab 92,5 %, 2 ab 82,5 %, 3 ab 68,75 %, 4 ab 50 %, 5 ab 30 %). */
+const OPS={Nennen:"Begriffe, Fakten oder Merkmale ohne Erläuterung aufzählen.",Definieren:"Einen Begriff genau bestimmen: Oberbegriff und kennzeichnende Merkmale.",Beschreiben:"Einen Sachverhalt strukturiert und fachsprachlich in eigenen Worten wiedergeben.",Erklären:"Einen Sachverhalt nachvollziehbar machen: Ursachen, Gründe und Zusammenhänge darstellen.",Erläutern:"Erklären und zusätzlich mit Beispielen oder weiteren Informationen veranschaulichen.",Unterscheiden:"Unterschiede (und ggf. Gemeinsamkeiten) nach Kriterien gegenüberstellen.",Vergleichen:"Gemeinsamkeiten und Unterschiede nach Kriterien darstellen.",Begründen:"Eine Aussage mit Argumenten, Gesetzen oder Fakten stützen.",Beurteilen:"Einen Sachverhalt an Kriterien (z. B. Gesetzen) prüfen und zu einem begründeten Urteil kommen.",Bewerten:"Wie beurteilen, zusätzlich mit eigener, begründeter Stellungnahme.",Ankreuzen:"Die eine richtige Antwort auswählen.",Ergänzen:"Das fehlende Fachwort einsetzen."};
+const LV={1:{name:"Leicht",max:20,auto:8,mix:[0,.75,.25,0],desc:"Wissensfragen, Ankreuzen und Lückentext"},2:{name:"Mittel",max:30,auto:0,mix:[0,.3,.5,.2],desc:"Beschreiben, Erklären und ein Fall"},3:{name:"Schwer",max:40,auto:0,mix:[0,.1,.45,.45],desc:"Wie eine Schulaufgabe: Fälle beurteilen und begründen"}};
+const NOTE_PCT=[.925,.825,.6875,.5,.3];
+const noteKey=max=>NOTE_PCT.map(p=>Math.round(p*max*2)/2);
+const noteOf=(got,max)=>{const k=noteKey(max);for(let i=0;i<5;i++)if(got>=k[i])return i+1;return 6};
+const fmtP=n=>String(Math.round(n*2)/2).replace(".",",");
+const noteCol=n=>n<=2?"var(--grn)":n<=4?"var(--blue)":"var(--red)";
+const XB=XQ.map(([t,l,op,q,eh,cap],i)=>({id:"x"+i,t,l,op,q,eh,cap:cap||0,p:cap||eh.reduce((s,e)=>s+e[1],0)}));
+const OPV={Erkläre:"Erklären",Nenne:"Nennen",Beschreibe:"Beschreiben",Vergleiche:"Vergleichen",Grenze:"Unterscheiden",Erläutere:"Erläutern",Begründe:"Begründen"};
+/* Ersatzfragen aus den Übungen, falls die Fragensammlung für die gewählten Themen nicht reicht */
+function derivedQ(tids){const out=[];tids.forEach(tid=>{const t=T(tid);if(!t)return;
+  t.open.forEach((o,i)=>{const w=o[0].split(" ")[0],op=OPV[w]||"Erklären";
+    let parts=o[1].split(/(?<=[.;:])\s+(?=[A-ZÄÖÜ0-9„(])/).map(s=>s.trim()).filter(s=>s.length>3).slice(0,5);if(!parts.length)parts=[o[1]];
+    const eh=parts.length===1?[[parts[0],2]]:parts.map(s=>[s,1]);
+    out.push({id:"d:"+tid+":o:"+i,t:tid,l:2,op,q:o[0],eh,cap:0,p:eh.reduce((s,e)=>s+e[1],0)})});
+  t.terms.forEach((v,i)=>{const [term,def]=v.split("|");out.push({id:"d:"+tid+":v:"+i,t:tid,l:1,op:"Definieren",q:`Definieren Sie den Begriff „${term}“.`,eh:[[def,1]],cap:0,p:1})})});
+  return out}
+function qById(id){if(/^x\d+$/.test(id))return XB[+id.slice(1)];if(id.startsWith("d:")){const tid=id.split(":")[1];return derivedQ([tid]).find(x=>x.id===id)}
+  const it=ITEMS.find(i=>i.id===id);return it?{id,t:it.t,l:1,op:it.k==="mc"?"Ankreuzen":"Ergänzen",q:it.q,eh:[],p:1}:null}
+function buildExam(lvl,tids){const L=LV[lvl];
+  const auto=L.auto?shuf(ITEMS.filter(i=>tids.includes(i.t)&&(i.k==="mc"||i.k==="gap"))).slice(0,L.auto).map(i=>i.k==="mc"?{id:i.id,t:i.t,k:"mc",l:1,op:"Ankreuzen",q:i.q,opts:shuf(i.opts),right:i.opts[0],ex:i.ex,p:1}:{id:i.id,t:i.t,k:"gap",l:1,op:"Ergänzen",q:i.q,a:i.a,hint:i.hint,p:1}):[];
+  const target=L.max-auto.length,pool=[...shuf(XB.filter(x=>tids.includes(x.t))),...shuf(derivedQ(tids))],used=new Set(),pick=[];let sum=0;
+  const take=x=>{pick.push({...x,k:"open"});used.add(x.id);sum+=x.p};
+  for(const lev of [3,2,1]){const goal=Math.round(target*L.mix[lev]);let got=0;const byT={};
+    pool.filter(x=>x.l===lev&&!used.has(x.id)).forEach(x=>(byT[x.t]=byT[x.t]||[]).push(x));
+    let ks=shuf(Object.keys(byT));
+    while(got<goal&&ks.length){for(const k of ks){if(got>=goal)break;const x=byT[k].shift();if(!x)continue;if(got>0&&got+x.p>goal+2)continue;take(x);got+=x.p}ks=ks.filter(k=>byT[k].length)}}
+  const order=lvl===1?[1,2,3]:lvl===2?[2,1,3]:[3,2,1];
+  for(const lev of order)for(const x of pool){if(sum>=target)break;if(x.l!==lev||used.has(x.id)||sum+x.p>target+2)continue;take(x)}
+  pick.sort((a,b)=>a.l-b.l);
+  const qs=[...auto,...pick];
+  return {v:1,lvl,tids,start:Date.now(),dur:L.max*60,qs,ans:{},marks:{},phase:"run",max:qs.reduce((s,q)=>s+q.p,0)}}
+function exLabel(x){const n=x.tids.length;if(x.scope==="all")return "Querbeet: alle Themen gemischt";if(x.scope==="now")return "Querbeet: alle Themen aus dem 3. LJ";
+  return n<=3?x.tids.map(t=>(T(t)||{}).short).join(", "):`${n} ausgewählte Themen`}
+
+let EX=null,exScope="all",exLvl=2,exPick=new Set(),exShow=null,exTimer=null,exConfirm=false,exNote="";
+{const s=ls.get("bus-exset");if(s){if(["all","now","pick"].includes(s.scope))exScope=s.scope;if(LV[s.lvl])exLvl=s.lvl;if(Array.isArray(s.pick))exPick=new Set(s.pick.filter(T))}}
+const exKey=()=>me?"bus-exam-"+me.key:"";
+let exDraftT=null;
+function exSave(){if(!me||!EX)return;clearTimeout(exDraftT);exDraftT=setTimeout(()=>ls.set(exKey(),EX),400)}
+function exLoad(){EX=null;if(!me)return;const d=ls.get(exKey());if(d&&d.v===1&&Array.isArray(d.qs)&&d.phase!=="done")EX=d}
+function exDrop(){EX=null;if(me)try{localStorage.removeItem(exKey())}catch(e){}}
+const exEnds=()=>EX.start+EX.dur*1e3;
+function exLeft(){return Math.round((exEnds()-Date.now())/1000)}
+function mmss(s){const a=Math.abs(s);return (s<0?"+":"")+Math.floor(a/60)+":"+String(a%60).padStart(2,"0")}
+
+function vPruefung(){
+  if(EX&&EX.phase==="run"){if(EX.lvl>1&&exLeft()<=0){exNote="Die Bearbeitungszeit ist abgelaufen. Die Prüfung wurde automatisch abgegeben.";exToCheck()}else{vExam();return}}
+  if(EX&&EX.phase==="check"){vExCheck();return}
+  if(exShow!=null&&P.exams&&P.exams[exShow]){vExResult(P.exams[exShow]);return}
+  const ex=P.exams||[],sel=v=>v===exScope?"checked":"";
+  const topicsHtml=CH.map(([cid,name])=>{const ts=TOPICS.filter(t=>t.ch===cid);return `<fieldset class=exfs><legend><label class=exck><input type=checkbox data-exch="${cid}" ${ts.every(t=>exPick.has(t.id))?"checked":""}> ${esc(name)}</label></legend>${ts.map(t=>`<label class=exck><input type=checkbox data-ext="${t.id}" ${exPick.has(t.id)?"checked":""}> ${esc(t.short)} <span class=lj>${esc(t.lj)}</span></label>`).join("")}</fieldset>`}).join("");
+  view(`<h2>Prüfungsmodus</h2><p class=muted style="margin-top:-6px;max-width:760px">Übe wie in einer Schulaufgabe: Fragen mit Operatoren, Punkten und Bearbeitungszeit. Danach korrigierst du mit dem Erwartungshorizont und bekommst eine Note nach dem Notenschlüssel der Schule.</p>
+  ${EX?"":""}
+  <div class=grid2 style="margin-top:18px">
+  <div class=panel>
+   <h3>1. Themen</h3>
+   <div class=exseg role=radiogroup aria-label="Themenauswahl">
+    <label><input type=radio name=exscope value=all ${sel("all")}><span>Querbeet: alles gemischt</span></label>
+    <label><input type=radio name=exscope value=now ${sel("now")}><span>Nur 3. LJ</span></label>
+    <label><input type=radio name=exscope value=pick ${sel("pick")}><span>Themen wählen</span></label></div>
+   <div id=extopics ${exScope==="pick"?"":"hidden"}><p class="small muted" style="margin:10px 0 4px"><span id=expickn>${exPick.size}</span> Themen gewählt</p>${topicsHtml}</div>
+   <h3 style="margin-top:20px">2. Schwierigkeit</h3>
+   <div class=lvls>${[1,2,3].map(l=>`<label class=lvl><input type=radio name=exlvl value=${l} ${l===exLvl?"checked":""}><b>${LV[l].name}</b><span class=small>ca. ${LV[l].max} Punkte · ${LV[l].max} Min.</span><span class="small muted">${LV[l].desc}</span></label>`).join("")}</div>
+   <div class=row style="margin-top:18px"><button class="btn y" data-act=exstart>Prüfung starten</button><button class="btn alt" data-act=exops>Operatorenliste</button></div>
+   <p class=small id=exmsg style="color:var(--red)"></p>
+  </div>
+  <div>${exStats(ex)}</div></div>
+  <h3 style="margin-top:28px">Letzte Prüfungen</h3>
+  ${ex.length?`<div class=scroll><table class="hist stack"><thead><tr><th>Datum</th><th>Stufe</th><th>Themen</th><th>Punkte</th><th>Note</th><th>Zeit</th><th></th></tr></thead><tbody>${ex.map((x,i)=>`<tr><td data-l="Datum">${new Date(x.d).toLocaleDateString("de-DE")}</td><td data-l="Stufe">${esc(LV[x.lvl]?.name||"")}</td><td data-l="Themen">${esc(x.label||"")}</td><td data-l="Punkte">${fmtP(x.got)} / ${fmtP(x.max)}</td><td data-l="Note"><b style="color:${noteCol(x.note)}">${x.note}</b></td><td data-l="Zeit">${Math.max(1,Math.round((x.secs||0)/60))} min</td><td data-l=""><button class="btn alt" style="min-height:36px;padding:8px 12px" data-act=exview data-i=${i}>Ansehen</button></td></tr>`).join("")}</tbody></table></div>`:`<p class=muted>Noch keine Prüfung abgelegt.</p>`}`);
+  if(EX&&EX.phase==="run")$("#view").insertAdjacentHTML("afterbegin",`<div class="fb info" style="margin:0 0 16px">Du hast eine Prüfung begonnen.<div class=row style="margin-top:8px"><button class=btn data-act=excont>Weiter schreiben</button><button class="btn alt" data-act=exabort>Verwerfen</button></div></div>`);
+}
+function exStats(ex){
+  if(!ex.length)return `<div class=panel><h3>Lernerfolgskontrolle</h3><p class=muted>Nach deiner ersten Prüfung siehst du hier deine Noten, deinen Verlauf und welche Themen du noch üben solltest.</p></div>`;
+  const last=ex.slice(0,5),avg=last.reduce((s,x)=>s+x.note,0)/last.length,best=Math.min(...ex.map(x=>x.note));
+  const by={};ex.slice(0,10).forEach(x=>Object.entries(x.by||{}).forEach(([t,[g,m]])=>{if(!T(t))return;by[t]=by[t]||[0,0];by[t][0]+=g;by[t][1]+=m}));
+  const rows=Object.entries(by).filter(([,v])=>v[1]>0).map(([t,v])=>[t,Math.round(100*v[0]/v[1])]).sort((a,b)=>a[1]-b[1]);
+  const weak=rows.filter(r=>r[1]<60),strong=rows.filter(r=>r[1]>=80).reverse();
+  const trend=ex.slice(0,10).reverse();
+  return `<div class=panel><h3>Lernerfolgskontrolle</h3>
+   <div class=exst><div><span class=small>Prüfungen</span><b>${ex.length}</b></div><div><span class=small>Ø Note (letzte ${last.length})</span><b>${avg.toFixed(1).replace(".",",")}</b></div><div><span class=small>Beste Note</span><b style="color:${noteCol(best)}">${best}</b></div><div><span class=small>Letzte Note</span><b style="color:${noteCol(ex[0].note)}">${ex[0].note}</b></div></div>
+   <div class=kind style="margin-top:16px">Verlauf (Prozent der Punkte, Note darunter)</div>
+   <div class=trend>${trend.map(x=>{const p=Math.round(100*x.got/x.max);return `<div title="${new Date(x.d).toLocaleDateString("de-DE")}: ${p} %, Note ${x.note}"><i style="height:${Math.max(p,3)}%;background:${noteCol(x.note)}"></i><span>${x.note}</span></div>`}).join("")}</div>
+   ${weak.length?`<div class=kind style="margin-top:16px">Noch üben (unter 60 %)</div><div class=chips>${weak.slice(0,8).map(([t,p])=>`<button class=chip data-topic="${t}">${esc(T(t).short)} · ${p} %</button>`).join("")}</div><button class="btn alt" style="margin-top:10px" data-act=exweak>Prüfung nur zu diesen Themen</button>`:""}
+   ${strong.length?`<div class=kind style="margin-top:16px">Sicher (ab 80 %)</div><div class=chips>${strong.slice(0,8).map(([t,p])=>`<button class=chip data-topic="${t}">${esc(T(t).short)} · ${p} %</button>`).join("")}</div>`:""}
+  </div>`}
+const opHtml=(q,op)=>{const e=esc(q);if(!op||!OPS[op])return e;const re=new RegExp("(^|[\\s.])("+op+")(\\s+Sie)","");return re.test(e)?e.replace(re,(m,a,b,c)=>`${a}<b class=op>${b}</b>${c}`):e};
+function nkTable(max,note){const k=noteKey(max);return `<div class=scroll><table class=nk><tr><th>Note</th>${[1,2,3,4,5,6].map(n=>`<td class="${n===note?"hit":""}">${n}</td>`).join("")}</tr><tr><th>ab Punkte</th>${[...k,0].map((v,i)=>`<td class="${i+1===note?"hit":""}">${fmtP(v)}</td>`).join("")}</tr></table></div>`}
+function exCover(){const L=LV[EX.lvl];return `<div class="panel excover"><div class=row style="justify-content:space-between"><h2 style="margin:0">Prüfung</h2><span class=tag>${esc(L.name)}</span></div>
+  <table class=excov><tr><th>Fach</th><td>BuS – Recht und Gesetze im Rettungsdienst</td></tr><tr><th>Thema</th><td>${esc(EX.label||exLabel(EX))}</td></tr><tr><th>Bearbeitungszeit</th><td>${L.max} Minuten${EX.lvl===1?" (Richtwert, kein Abbruch)":" – danach wird automatisch abgegeben"}</td></tr><tr><th>Hilfsmittel</th><td>keine</td></tr><tr><th>Punkte</th><td>${fmtP(EX.max)}</td></tr></table>
+  <p class=small style="margin:0 0 10px">Beachten Sie: Antworten Sie entsprechend der <button class=linkbtn data-act=exops>Operatorenliste</button> und in ganzen Sätzen mit Fachbegriffen.</p>${nkTable(EX.max)}</div>`}
+function vExam(){setNav("#pruefung");
+  view(`<div class=exam><div class=exbar><div><b>Prüfung · ${esc(LV[EX.lvl].name)}</b> <span class="muted small">${EX.qs.length} Aufgaben · ${fmtP(EX.max)} Punkte</span></div><div class=row><span class=extime id=extime></span><button class=btn data-act=exsubmit>Abgeben</button></div></div>
+  ${exCover()}
+  ${EX.qs.map((q,i)=>{const a=EX.ans[i];let body="";
+    if(q.k==="mc")body=`<div class=exopts>${q.opts.map((o,j)=>`<label class=exopt><input type=radio name="exq${i}" value="${j}" data-exa=${i} ${a===String(j)?"checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+    else if(q.k==="gap")body=`<p class="small muted" style="margin:6px 0">Hinweis: ${esc(q.hint)}</p><input type=text data-exa=${i} value="${esc(a||"")}" autocomplete=off spellcheck=false placeholder="Fehlendes Wort" aria-label="Lücke ${i+1}">`;
+    else body=`<textarea data-exa=${i} rows=${q.p>=6?9:q.p>=4?7:5} placeholder="Ihre Antwort" aria-label="Antwort auf Aufgabe ${i+1}">${esc(a||"")}</textarea>`;
+    const qt=q.k==="gap"?esc(q.q).replace("___","<span class=gapline>________</span>"):opHtml(q.q,q.op);
+    return `<div class="panel exq"><div class=exqh><span class=exn>${i+1}.</span><div class=exqt>${q.k==="mc"?"<b class=op>Kreuzen</b> Sie die richtige Antwort an: ":q.k==="gap"?"<b class=op>Ergänzen</b> Sie die Lücke: ":""}${qt}</div></div>${body}<div class=expts>Punkte: ${fmtP(q.p)}</div></div>`}).join("")}
+  <div class=row style="margin:20px 0 8px"><button class=btn data-act=exsubmit>Prüfung abgeben</button><button class="btn alt" data-act=exabort>Prüfung verwerfen</button></div></div>`);
+  exTick();
+}
+function exTick(){const el=$("#extime");if(!el||!EX||EX.phase!=="run")return;const s=exLeft();
+  if(s<=0&&EX.lvl>1){exNote="Die Bearbeitungszeit ist abgelaufen. Die Prüfung wurde automatisch abgegeben.";exToCheck();route();return}
+  el.textContent=(s<0?"Überzogen ":"")+mmss(s);el.classList.toggle("low",s<120)}
+setInterval(()=>{if(EX&&EX.phase==="run"&&location.hash==="#pruefung")exTick()},1000);
+function exAutoPts(q,a){if(q.k==="mc")return a!=null&&q.opts[+a]===q.right?1:0;if(q.k==="gap")return a&&q.a.split("/").map(norm).includes(norm(a))?1:0;return null}
+function exToCheck(){EX.phase="check";EX.end=Date.now();EX.qs.forEach((q,i)=>{if(q.k!=="open")EX.marks[i]={pts:exAutoPts(q,EX.ans[i])};else if(!EX.marks[i])EX.marks[i]={ticks:q.eh.map(()=>false),pts:0,ov:false}});exSave();exConfirm=false}
+const exGot=()=>EX.qs.reduce((s,q,i)=>s+(+(EX.marks[i]||{}).pts||0),0);
+function vExCheck(){setNav("#pruefung");const got=exGot();
+  view(`<div class=exam><div class=exbar><div><b>Korrektur</b> <span class="muted small" id=extot>${fmtP(got)} / ${fmtP(EX.max)} Punkte · vorläufige Note ${noteOf(got,EX.max)}</span></div><div class=row><button class=btn data-act=exfinish>Auswertung abschließen</button></div></div>
+  ${exNote?`<div class="fb info" style="margin-bottom:14px">${esc(exNote)}</div>`:""}
+  <div class=panel><h3>So korrigierst du</h3><p class=small style="margin:0">Ankreuz- und Lückenaufgaben sind schon ausgewertet. Bei den offenen Aufgaben hakst du im Erwartungshorizont ab, was in deiner Antwort <b>sinngemäß und fachlich richtig</b> vorkommt – andere Formulierungen zählen auch. Die Punkte kannst du in halben Schritten anpassen.${sampleFn?" Oder lass Claude einen Vorschlag machen und prüf ihn.":""}${gptOn()?" Mit „ChatGPT“ bekommst du eine zweite Meinung in deinem ChatGPT-Konto.":""}</p>
+  ${sampleFn?`<button class="btn alt" style="margin-top:12px" data-act=exaiall>Alle offenen Aufgaben mit Claude vorkorrigieren</button>`:""}</div>
+  ${EX.qs.map((q,i)=>exCheckQ(q,i)).join("")}
+  <div class=row style="margin:20px 0 8px"><button class=btn data-act=exfinish>Auswertung abschließen</button></div></div>`)}
+function exCheckQ(q,i){const a=EX.ans[i]||"",m=EX.marks[i]||{};
+  const head=`<div class=exqh><span class=exn>${i+1}.</span><div class=exqt>${q.k==="gap"?esc(q.q).replace("___","____"):opHtml(q.q,q.op)}</div></div>`;
+  if(q.k!=="open"){const ok=m.pts===1,given=q.k==="mc"?(a!==undefined&&a!==""?q.opts[+a]:""):a,right=q.k==="mc"?q.right:q.a.split("/")[0];
+    return `<div class="panel exq">${head}<div class="fb ${ok?"ok":"bad"}" style="margin-top:10px"><b>${ok?"Richtig":"Falsch"}</b> · Deine Antwort: ${esc(given||"–")}${ok?"":` · Richtig: <b>${esc(right)}</b>`}${q.ex?`<div class=small>${esc(q.ex)}</div>`:""}</div><div class=expts>Punkte: ${fmtP(m.pts)} / 1</div></div>`}
+  return `<div class="panel exq">${head}
+   <div class=kind style="margin-top:12px">Deine Antwort</div><div class=exmine>${a.trim()?esc(a):"<i class=muted>keine Antwort</i>"}</div>
+   <div class=kind style="margin-top:14px">Erwartungshorizont${q.cap?` – es zählen höchstens ${fmtP(q.cap)} Punkte`:""}</div>
+   <div class=ehl>${q.eh.map((e,j)=>`<label class=eh><input type=checkbox data-ehq=${i} data-ehj=${j} ${m.ticks&&m.ticks[j]?"checked":""}><span>${esc(e[0])}</span><b>${fmtP(e[1])} P</b></label>`).join("")}</div>
+   <div class=row style="margin-top:12px;justify-content:space-between"><label class=row style="gap:8px">Punkte <input type=number class=expin min=0 max=${q.p} step=0.5 data-exp=${i} value="${m.pts||0}" aria-label="Punkte für Aufgabe ${i+1}"> von ${fmtP(q.p)}</label>
+   <div class=row>${sampleFn&&a.trim()?`<button class="btn alt" data-act=exai data-i=${i}>Claude korrigieren lassen</button>`:""}${gptOn()&&a.trim()?gptBtn(gptExam(q,a),"ChatGPT fragen"):""}</div></div>
+   <div id="exfb${i}">${m.fb?`<div class="fb info">${fmt(m.fb)}</div>`:""}</div></div>`}
+function gptExam(q,a){return BUS+` Bitte korrigiere meine Antwort auf eine Prüfungsfrage wie eine faire Lehrkraft.\n\nFrage (${fmtP(q.p)} Punkte, Operator „${q.op}“): ${q.q}\n\nErwartungshorizont:\n`+q.eh.map(e=>`- ${e[0]} (${fmtP(e[1])} P)`).join("\n")+(q.cap?`\nEs zählen höchstens ${fmtP(q.cap)} Punkte.`:"")+`\n\nMeine Antwort: ${a.slice(0,1500)}\n\nWie viele Punkte bekomme ich? Sag kurz, was richtig ist und was fehlt. Andere richtige Formulierungen zählen.`}
+function exUpdTot(){const el=$("#extot");if(el){const g=exGot();el.textContent=`${fmtP(g)} / ${fmtP(EX.max)} Punkte · vorläufige Note ${noteOf(g,EX.max)}`}}
+function exTickSum(q,m){const s=q.eh.reduce((s,e,j)=>s+(m.ticks[j]?e[1]:0),0);return Math.min(q.cap||q.p,s)}
+async function exAI(i){const q=EX.qs[i],a=(EX.ans[i]||"").trim(),box=$("#exfb"+i);if(!sampleFn||!a)return;
+  if(box)box.innerHTML=`<div class="fb info">Claude korrigiert …</div>`;
+  const prompt=`Du korrigierst eine Prüfungsantwort im Fach BuS (Recht und Gesetze im Rettungsdienst, Bayern) wie eine faire Lehrkraft.\nFrage (${q.p} Punkte, Operator „${q.op}“): ${q.q}\nErwartungshorizont (Nummer: Punkt – Punkte):\n`+q.eh.map((e,j)=>`${j}: ${e[0]} – ${e[1]} P`).join("\n")+(q.cap?`\nEs zählen höchstens ${q.cap} Punkte.`:"")+`\nAntwort des Prüflings:\n"""${a.slice(0,3000)}"""\nEin Punkt ist erfüllt, wenn er sinngemäß und fachlich richtig in der Antwort steht; andere korrekte Formulierungen zählen, falsche Aussagen nicht. Achte darauf, ob der Operator erfüllt ist (z. B. bei „Beurteilen“ ein begründetes Ergebnis).\nAntworte NUR mit JSON: {"erfuellt":[Nummern],"punkte":Zahl,"rueckmeldung":"2 bis 3 kurze Sätze auf Deutsch: was gut ist und was fehlt"}`;
+  try{let r;if(typeof sampleFn.json==="function")r=await sampleFn.json(prompt,{modelTier:"quick"});else{const t=(await sampleFn(prompt,{modelTier:"quick"})).text;r=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}
+    if(!EX||EX.phase!=="check"||EX.qs[i]!==q)return;
+    const m=EX.marks[i],hit=new Set((r.erfuellt||[]).map(Number));m.ticks=q.eh.map((e,j)=>hit.has(j));const ts=exTickSum(q,m);
+    let p=Math.round((+r.punkte)*2)/2;if(!(p>=0))p=ts;m.pts=Math.max(0,Math.min(q.p,p));m.ov=m.pts!==ts;m.fb="**Claude:** "+String(r.rueckmeldung||"").slice(0,600);exSave();
+    const panel=box&&box.closest(".exq");if(panel)panel.outerHTML=exCheckQ(q,i);exUpdTot()}
+  catch(e){const b=$("#exfb"+i);if(b)b.innerHTML=`<div class="fb info">${esc(e&&e.code?errText(e.code):"Die Korrektur hat nicht geklappt. Bitte selbst abhaken.")}</div>`}}
+function exFinish(){const by={};EX.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][0]+=+(EX.marks[i]||{}).pts||0;by[q.t][1]+=q.p});
+  const got=exGot(),rec={d:EX.start,lvl:EX.lvl,label:EX.label||exLabel(EX),tids:EX.tids,max:EX.max,got,note:noteOf(got,EX.max),secs:Math.round(((EX.end||Date.now())-EX.start)/1000),by,
+    qs:EX.qs.map((q,i)=>({id:q.id,t:q.t,k:q.k,p:q.p,g:+(EX.marks[i]||{}).pts||0,a:String(EX.ans[i]==null?"":q.k==="mc"?(q.opts[+EX.ans[i]]||""):EX.ans[i]).slice(0,800)}))};
+  P.exams=[rec,...(P.exams||[])].slice(0,30);P.exams.forEach((x,k)=>{if(k>=5&&x.qs)x.qs=x.qs.map(({a,...r})=>r)});
+  save();exDrop();exNote="";exShow=0;vPruefung();window.scrollTo(0,0)}
+function vExResult(x){setNav("#pruefung");const pct=Math.round(100*x.got/x.max);
+  view(`<div class=exam><button class="btn alt" data-act=exback style="margin-bottom:14px">← Zur Übersicht</button>
+  <div class="grid2 g11">
+   <div class=panel><div class=kind>${new Date(x.d).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})} · ${esc(LV[x.lvl]?.name||"")}</div><div class=row style="align-items:flex-end;gap:18px;margin-top:6px"><div><span class=small>Note</span><div class=res style="color:${noteCol(x.note)}">${x.note}</div></div><div><b style="font-size:24px">${fmtP(x.got)} / ${fmtP(x.max)}</b> Punkte<br><span class=muted>${pct} % · ${Math.max(1,Math.round(x.secs/60))} min</span></div></div>
+    <p class=small style="margin:10px 0">${esc(x.label)}</p>${nkTable(x.max,x.note)}
+    <div class=row style="margin-top:14px"><button class=btn data-act=exagain>Neue Prüfung, gleiche Einstellungen</button></div></div>
+   <div class=panel><h3>Nach Thema</h3>${Object.entries(x.by||{}).filter(([t])=>T(t)).map(([t,[g,m]])=>{const p=m?Math.round(100*g/m):0;return `<div class=exbyt><button class=linkbtn data-topic="${t}">${esc(T(t).short)}</button><span>${fmtP(g)} / ${fmtP(m)}</span><div class=bar><i style="width:${Math.max(p,2)}%;background:${p>=80?"var(--grn)":p>=50?"var(--blue)":"var(--red)"}"></i></div></div>`}).join("")}</div></div>
+  <h3 style="margin-top:24px">Aufgaben</h3>
+  ${(x.qs||[]).map((r,i)=>{const q=qById(r.id);if(!q)return "";const ok=r.g>=r.p;return `<details class="panel exq"><summary><span class=exn>${i+1}.</span> <span>${esc(q.q)}</span> <b style="color:${ok?"var(--grn)":r.g>0?"var(--blue)":"var(--red)"};white-space:nowrap">${fmtP(r.g)} / ${fmtP(r.p)} P</b></summary>
+    ${r.a!=null&&r.a!==undefined&&"a" in r?`<div class=kind style="margin-top:10px">Deine Antwort</div><div class=exmine>${r.a?esc(r.a):"<i class=muted>keine Antwort</i>"}</div>`:""}
+    ${q.eh&&q.eh.length?`<div class=kind style="margin-top:10px">Erwartungshorizont</div><ul class=small>${q.eh.map(e=>`<li>${esc(e[0])} <span class=muted>(${fmtP(e[1])} P)</span></li>`).join("")}</ul>`:""}
+    ${r.k==="mc"||r.k==="gap"?`<p class=small>Richtig: <b>${esc(r.k==="mc"?(T(r.t).mc[+r.id.split(":")[2]]||[,[""]])[1][0]:(ITEMS.find(z=>z.id===r.id)||{a:""}).a.split("/")[0])}</b></p>`:""}</details>`}).join("")}</div>`)}
+function exOpsDlg(){document.getElementById("expov")?.remove();const ov=document.createElement("div");ov.id="expov";
+  ov.innerHTML=`<div class=panel role=dialog aria-label="Operatorenliste"><h3>Operatorenliste</h3><p class=small>Der Operator am Anfang der Aufgabe sagt, was verlangt ist.</p><dl class=opl>${Object.entries(OPS).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl><button class=btn id=opclose>Schließen</button></div>`;
+  document.body.appendChild(ov);ov.querySelector("#opclose").onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()}}
+function exAskSubmit(){const empty=EX.qs.filter((q,i)=>!String(EX.ans[i]??"").trim()).length;
+  document.getElementById("expov")?.remove();const ov=document.createElement("div");ov.id="expov";
+  ov.innerHTML=`<div class=panel role=dialog aria-label="Prüfung abgeben"><h3>Prüfung abgeben?</h3><p>${empty?`<b>${empty} Aufgabe${empty>1?"n sind":" ist"} noch leer.</b> `:""}Danach kannst du nichts mehr ändern und korrigierst mit dem Erwartungshorizont.</p><div class=row><button class=btn id=exyes>Ja, abgeben</button><button class="btn alt" id=exno>Weiter schreiben</button></div></div>`;
+  document.body.appendChild(ov);ov.querySelector("#exno").onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};
+  ov.querySelector("#exyes").onclick=()=>{ov.remove();exNote="";exToCheck();vExCheck();window.scrollTo(0,0)}}
+function exStart(lvl){let tids;
+  if(exScope==="pick"){tids=[...exPick].filter(T);if(!tids.length){const m=$("#exmsg");if(m)m.textContent="Bitte wähle mindestens ein Thema aus.";return}}
+  else tids=TOPICS.filter(t=>exScope==="all"||t.year==="now").map(t=>t.id);
+  EX=buildExam(lvl,tids);EX.scope=exScope;EX.label=exLabel(EX);exShow=null;exNote="";
+  if(!EX.qs.length){EX=null;const m=$("#exmsg");if(m)m.textContent="Zu diesen Themen gibt es noch keine Prüfungsfragen.";return}
+  exSave();vExam();window.scrollTo(0,0)}
+document.addEventListener("input",e=>{const el=e.target;
+  if(el.dataset&&el.dataset.exa!=null&&EX&&EX.phase==="run"){EX.ans[+el.dataset.exa]=el.type==="radio"?el.value:el.value;exSave();act();return}
+  if(el.dataset&&el.dataset.exp!=null&&EX&&EX.phase==="check"){const i=+el.dataset.exp,q=EX.qs[i],m=EX.marks[i];let v=Math.round(parseFloat(String(el.value).replace(",","."))*2)/2;if(!(v>=0))v=0;m.pts=Math.min(q.p,v);m.ov=true;exSave();exUpdTot()}});
+document.addEventListener("change",e=>{const el=e.target;
+  if(el.name==="exscope"){exScope=el.value;ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});const b=$("#extopics");if(b)b.hidden=exScope!=="pick";return}
+  if(el.name==="exlvl"){exLvl=+el.value;ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});return}
+  if(el.dataset.ext||el.dataset.exch){if(el.dataset.exch)TOPICS.filter(t=>t.ch===el.dataset.exch).forEach(t=>{el.checked?exPick.add(t.id):exPick.delete(t.id);const c=document.querySelector(`[data-ext="${t.id}"]`);if(c)c.checked=el.checked});
+    else{el.checked?exPick.add(el.dataset.ext):exPick.delete(el.dataset.ext);const t=T(el.dataset.ext),c=document.querySelector(`[data-exch="${t.ch}"]`);if(c)c.checked=TOPICS.filter(x=>x.ch===t.ch).every(x=>exPick.has(x.id))}
+    const n=$("#expickn");if(n)n.textContent=exPick.size;ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});return}
+  if(el.dataset.ehq!=null&&EX&&EX.phase==="check"){const i=+el.dataset.ehq,q=EX.qs[i],m=EX.marks[i];m.ticks[+el.dataset.ehj]=el.checked;m.ov=false;m.pts=exTickSum(q,m);exSave();const inp=document.querySelector(`[data-exp="${i}"]`);if(inp)inp.value=m.pts;exUpdTot()}});
+function exClick(a,b){
+  if(a==="exstart"){exStart(exLvl);return true}
+  if(a==="excont"){vExam();return true}
+  if(a==="exabort"){document.getElementById("expov")?.remove();const ov=document.createElement("div");ov.id="expov";
+    ov.innerHTML=`<div class=panel role=dialog aria-label="Prüfung verwerfen"><h3>Prüfung verwerfen?</h3><p>Deine Antworten werden gelöscht und die Prüfung zählt nicht.</p><div class=row><button class=btn id=exyes>Verwerfen</button><button class="btn alt" id=exno>Abbrechen</button></div></div>`;
+    document.body.appendChild(ov);ov.querySelector("#exno").onclick=()=>ov.remove();ov.querySelector("#exyes").onclick=()=>{ov.remove();exDrop();vPruefung()};return true}
+  if(a==="exsubmit"){exAskSubmit();return true}
+  if(a==="exops"){exOpsDlg();return true}
+  if(a==="exai"){b.disabled=true;exAI(+b.dataset.i);return true}
+  if(a==="exaiall"){b.disabled=true;(async()=>{for(let i=0;i<EX.qs.length;i++){if(!EX||EX.phase!=="check")return;if(EX.qs[i].k==="open"&&(EX.ans[i]||"").trim())await exAI(i)}b.textContent="Fertig – bitte kurz prüfen"})();return true}
+  if(a==="exfinish"){exFinish();return true}
+  if(a==="exview"){exShow=+b.dataset.i;vPruefung();window.scrollTo(0,0);return true}
+  if(a==="exback"){exShow=null;vPruefung();window.scrollTo(0,0);return true}
+  if(a==="exagain"){const x=P.exams[exShow??0];if(x){exLvl=x.lvl;exScope=x.tids.length===TOPICS.length?"all":x.tids.every(t=>(T(t)||{}).year==="now")&&x.tids.length===TOPICS.filter(t=>t.year==="now").length?"now":"pick";if(exScope==="pick")exPick=new Set(x.tids)}exStart(exLvl);return true}
+  if(a==="exweak"){const ex=P.exams||[],by={};ex.slice(0,10).forEach(x=>Object.entries(x.by||{}).forEach(([t,[g,m]])=>{if(!T(t))return;by[t]=by[t]||[0,0];by[t][0]+=g;by[t][1]+=m}));
+    exPick=new Set(Object.entries(by).filter(([,v])=>v[1]&&v[0]/v[1]<.6).map(([t])=>t));exScope="pick";ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});vPruefung();return true}
+  return false}
+
+exLoad();
+
+/* ---------- Zurücksetzen (Knopf unten rechts) ----------
+   Bereich → Zeitraum → „LÖSCHEN“ eintippen. Gelöscht wird im eigenen Konto, auch online (der neue Stand wird gespeichert). */
+const RS_AREAS=[["learn","Lernen","Karteikarten und Übungen (Lernstand der Karten)"],["tests","Schnelltests","Ergebnisse unter „Test“"],["exams","Prüfungsmodus","Abgelegte Prüfungen und eine begonnene Prüfung"],["time","Lernzeit","Gezählte Lernzeit"],["all","Alles","Alle Bereiche zusammen"]];
+const RS_PER=[["today","Heute"],["yday","Gestern"],["week","Letzte Woche (7 Tage)"],["month","Letzter Monat (30 Tage)"],["year","Letztes Jahr (365 Tage)"],["all","Gesamt"]];
+function rsRange(p){const s=new Date();s.setHours(0,0,0,0);const t0=s.getTime();
+  return p==="today"?[t0,Infinity]:p==="yday"?[t0-DAY,t0]:p==="week"?[t0-6*DAY,Infinity]:p==="month"?[t0-29*DAY,Infinity]:p==="year"?[t0-364*DAY,Infinity]:[-Infinity,Infinity]}
+const itemAt=r=>num(r.at)||(r.last?num(r.due)-IV[Math.min(6,Math.max(0,r.b|0))]*DAY:num(r.due)-6e5);
+const dayTs=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d).getTime()};
+/* plan(…, true) löscht wirklich, sonst wird nur gezählt */
+function rsPlan(area,per,doIt){const [a,b]=rsRange(per),inR=t=>t>=a&&t<b,all=area==="all",n={learn:0,tests:0,exams:0,time:0};
+  if(all||area==="learn"){for(const [id,r] of Object.entries(P.items||{}))if(per==="all"||inR(itemAt(r))){n.learn++;if(doIt)delete P.items[id]}}
+  if(all||area==="tests"){const keep=(P.tests||[]).filter(x=>!(per==="all"||inR(num(x.d))));n.tests=(P.tests||[]).length-keep.length;if(doIt)P.tests=keep}
+  if(all||area==="exams"){const keep=(P.exams||[]).filter(x=>!(per==="all"||inR(num(x.d))));n.exams=(P.exams||[]).length-keep.length;
+    if(EX&&(per==="all"||inR(num(EX.start)))){n.exams++;if(doIt)exDrop()}if(doIt){P.exams=keep;exShow=null}}
+  if(all||area==="time"){const t=tdata();for(const [k,s] of Object.entries(t.days||{}))if(per==="all"||inR(dayTs(k))){n.time+=num(s);if(doIt){t.total=Math.max(0,num(t.total)-num(s));delete t.days[k]}}
+    if(doIt&&per==="all")t.total=0;if(doIt){pend=0;t.clr=Date.now()}}
+  return n}
+function rsText(n,area){const p=[];const all=area==="all";
+  if(all||area==="learn")p.push(`${n.learn} Karte${n.learn===1?"":"n"}`);
+  if(all||area==="tests")p.push(`${n.tests} Schnelltest${n.tests===1?"":"s"}`);
+  if(all||area==="exams")p.push(`${n.exams} Prüfung${n.exams===1?"":"en"}`);
+  if(all||area==="time")p.push(`${fmtDur(n.time)} Lernzeit`);
+  return p.join(" · ")}
+function rsOpen(){if(!me)return;document.getElementById("rsov")?.remove();let area="",per="";
+  const ov=document.createElement("div");ov.id="rsov";ov.className="ovl";
+  ov.innerHTML=`<div class=panel role=dialog aria-modal=true aria-labelledby=rsh><h3 id=rsh>Fortschritt zurücksetzen</h3>
+   <p class="small muted" style="margin-top:0">Konto: <b>${esc(me.name)}</b>. Gelöscht wird nur dein eigener Fortschritt – auf allen Geräten.</p>
+   <div class=kind>1. Welcher Bereich?</div><div class=rsl>${RS_AREAS.map(([v,l,d])=>`<label class=rsopt><input type=radio name=rsarea value=${v}><span><b>${l}</b><span class="small muted">${d}</span></span></label>`).join("")}</div>
+   <div class=kind style="margin-top:14px">2. Welcher Zeitraum?</div><div class="rsl rsper">${RS_PER.map(([v,l])=>`<label class=rsopt><input type=radio name=rsper value=${v} disabled><span><b>${l}</b></span></label>`).join("")}</div>
+   <div id=rssum class="fb info" hidden></div>
+   <div id=rsconf hidden><div class=kind style="margin-top:14px">3. Zum Bestätigen <b>LÖSCHEN</b> eingeben</div><input type=text id=rsin autocomplete=off autocapitalize=characters spellcheck=false placeholder="LÖSCHEN" aria-label="LÖSCHEN eingeben"><p class=small style="color:var(--red);margin:8px 0 0">Das ist endgültig und kann nicht rückgängig gemacht werden.</p></div>
+   <div class=row style="margin-top:16px"><button class="btn danger" id=rsgo disabled>Endgültig löschen</button><button class="btn alt" id=rsno>Abbrechen</button></div><p class=small id=rsmsg></p></div>`;
+  document.body.appendChild(ov);const q=s=>ov.querySelector(s);
+  const upd=()=>{const ok=area&&per;q("#rssum").hidden=!ok;q("#rsconf").hidden=!ok;
+    if(ok){const n=rsPlan(area,per,false),lbl=RS_PER.find(x=>x[0]===per)[1],al=RS_AREAS.find(x=>x[0]===area)[1];q("#rssum").innerHTML=`<b>${esc(al)} · ${esc(lbl)}</b><div class=small>Wird gelöscht: ${esc(rsText(n,area))}</div>`}
+    q("#rsgo").disabled=!(ok&&q("#rsin").value.trim()==="LÖSCHEN")};
+  ov.addEventListener("change",e=>{if(e.target.name==="rsarea"){area=e.target.value;ov.querySelectorAll("[name=rsper]").forEach(x=>x.disabled=false)}if(e.target.name==="rsper")per=e.target.value;upd()});
+  q("#rsin").addEventListener("input",upd);
+  const close=()=>ov.remove();q("#rsno").onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  ov.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  q("#rsgo").onclick=()=>{if(q("#rsin").value.trim()!=="LÖSCHEN"||!area||!per)return;const n=rsPlan(area,per,true);save();close();route();
+    const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent="Gelöscht: "+rsText(n,area);document.body.appendChild(t);setTimeout(()=>t.remove(),4000)};
+  q("input[name=rsarea]").focus()}
 
 /* ---------- Claude ---------- */
 let sampleFn=null,sampleReady=false,chat=[],chatTopic="now",ctl=null,prefill="";
@@ -1117,8 +1584,8 @@ async function checkOpen(it,mine,box){
 
 /* ---------- Sicherung: Export ---------- */
 function exportAll(){const out=[];
-  localProfiles().forEach(p=>{const l=me&&me.key===p.key?P:ls.get("bus-p-"+p.key);if(l)out.push({key:p.key,name:p.name,items:l.items||{},tests:l.tests||[],time:l.time||{total:0,days:{}},gpt:l.gpt||"",login:num(l.login),updated:num(l.updated)})});
-  if(classDocs)classDocs.forEach((d,k)=>{if(d&&!d.deleted)out.push({key:k,name:d.name||k,items:d.items||{},tests:d.tests||[],time:d.time||{total:0,days:{}},gpt:d.gpt||"",login:num(d.login),updated:num(d.updated)})});
+  localProfiles().forEach(p=>{const l=me&&me.key===p.key?P:ls.get("bus-p-"+p.key);if(l)out.push({key:p.key,name:p.name,items:l.items||{},tests:l.tests||[],exams:l.exams||[],time:l.time||{total:0,days:{}},gpt:l.gpt||"",login:num(l.login),updated:num(l.updated)})});
+  if(classDocs)classDocs.forEach((d,k)=>{if(d&&!d.deleted)out.push({key:k,name:d.name||k,items:d.items||{},tests:d.tests||[],exams:d.exams||[],time:d.time||{total:0,days:{}},gpt:d.gpt||"",login:num(d.login),updated:num(d.updated)})});
   return {format:"bus-trainer",v:1,exported:Date.now(),profiles:out}}
 function showExport(){const data=exportAll(),txt=JSON.stringify(data),n=new Set(data.profiles.map(p=>p.key)).size;
   document.getElementById("expov")?.remove();const ov=document.createElement("div");ov.id="expov";
@@ -1140,7 +1607,7 @@ function route(){
   if(h==="#session"){location.hash="#start";return}
   if(h.startsWith("#thema-")){setNav("#lernen");vTopic(h.slice(7));return}
   setNav(h);
-  ({"#lernen":vLernen,"#wiederholen":vWiederholen,"#test":vTest,"#fragen":vFragen,"#klasse":vKlasse}[h]||vStart)();
+  ({"#lernen":vLernen,"#wiederholen":vWiederholen,"#test":vTest,"#fragen":vFragen,"#klasse":vKlasse,"#pruefung":vPruefung}[h]||vStart)();
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);
@@ -1156,7 +1623,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act],[data-go],[data-topic]");if(!b)return;
   if(b.dataset.go){location.hash=b.dataset.go;return}
   if(b.dataset.topic&&!b.dataset.act){location.hash="#thema-"+b.dataset.topic;return}
-  const a=b.dataset.act,it=S&&!S.done?cur():null;
+  const a=b.dataset.act,it=S&&!S.done?cur():null;if(a&&exClick(a,b))return;
   if(a==="flip"){$("#back").hidden=false;$("#showrow").hidden=true}
   else if(a==="card"){answer(b.dataset.ok==="1");next()}
   else if(a==="pick"){if(document.querySelector(".opt[disabled]"))return;const pick=it.opts[+b.dataset.j],ok=pick===it.right;
@@ -1195,7 +1662,8 @@ document.addEventListener("click",e=>{
   else if(a==="delno"){delAsk=null;refreshClassViews()}
   else if(a==="delyes"){if(delAsk)deleteProfile(delAsk.key,delAsk.name)}
   else if(a==="logout"){chat=[];logout()}
-  else if(a==="savenow")saveNow()
+  else if(a==="savenow")saveNow();
+  else if(a==="reset")rsOpen()
 });
 
 /* ---------- Lernzeit ---------- */
@@ -1205,7 +1673,7 @@ const IDLE=120;let pend=0,lastAct=0,lastScrollY=0,timing=false,wasLearning=false
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
 const fmtDur=s=>{const m=Math.floor(s/60);return m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"};
 const tdata=()=>P.time||(P.time={total:0,days:{}});
-function learningView(){const h=location.hash;return !!me&&((h==="#session"&&!!S&&!S.done)||h.startsWith("#thema-")||h==="#fragen")}
+function learningView(){const h=location.hash;return !!me&&((h==="#session"&&!!S&&!S.done)||h.startsWith("#thema-")||h==="#fragen"||(h==="#pruefung"&&!!EX&&EX.phase!=="done"))}
 function commit(){if(!me||pend<1){pend=0;return}const t=tdata(),k=dayKey(Date.now());t.total+=pend;t.days[k]=(t.days[k]||0)+pend;pend=0;
   const ks=Object.keys(t.days).sort();while(ks.length>120)delete t.days[ks.shift()];save()}
 function act(){if(!learningView())return;const now=Date.now();if(lastAct&&now-lastAct<=IDLE*1e3)commit();else pend=0;lastAct=now}
