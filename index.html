@@ -287,6 +287,23 @@ details.exq summary::-webkit-details-marker{display:none}
 .opl dt{font-weight:600;margin-top:10px}
 .opl dd{margin:0;color:var(--mute)}
 
+.btn.sm{min-height:36px;padding:9px 13px;font-size:14px}
+details.panel>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;margin:-4px 0}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary>span{display:flex;flex-direction:column;gap:2px}
+details.panel>summary>span b{font:600 17px/1.3 "Geist",sans-serif;letter-spacing:-.01em}
+details.panel>summary::after{content:"";width:9px;height:9px;flex:none;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px);transition:transform 200ms var(--ease-out)}
+details.panel[open]>summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+details.panel>summary:focus-visible{outline:2px solid var(--blue);outline-offset:6px;border-radius:6px}
+.mix{margin-top:14px}
+#impfile{font:15px "Geist",sans-serif;max-width:100%}
+.lvlpick{display:grid;gap:8px;margin-top:6px}
+.lvlbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:11px;padding:13px 14px;cursor:pointer;box-shadow:0 0 0 1px var(--line2);transition:transform 160ms var(--ease-out),box-shadow 150ms ease,background-color 150ms ease}
+.lvlbtn b{font:600 16px/1.2 "Geist",sans-serif}
+.lvlbtn:active{transform:scale(.98)}
+.lvlbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.lvlbtn:hover{box-shadow:0 0 0 1px var(--ink)}details.panel>summary:hover>span b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}}
+#exdur{margin-top:4px;max-width:420px}
 /* Hover nur mit Maus, damit am Handy nichts hängen bleibt */
 @media (hover:hover) and (pointer:fine){
 .btn:not(:disabled):hover{background:var(--btnh)}
@@ -1159,7 +1176,36 @@ async function deleteProfile(key,name){delAsk=null;
     else{try{await db.doc("profiles/"+key).set({name,deleted:true,updated:Date.now()})}catch(e){ok=false;delMsg=`„${name}“ konnte gerade nicht gelöscht werden. Versuch es noch einmal.`}}}
   if(ok){ls.set("bus-profiles",localProfiles().filter(p=>p.key!==key));try{localStorage.removeItem("bus-p-"+key)}catch(e){}delMsg=`Konto „${name}“ wurde gelöscht.`;if(me&&me.key===key){delMsgT=Date.now()+1e4;logout();return}}
   delMsgT=Date.now()+1e4;refreshClassViews()}
-function backupPanel(){return `<div class="panel" style="margin-top:22px"><h3>Sicherung</h3><p class=small>Exportiert alle Konten dieses Browsers und alle Online-Konten mit allen Fortschritten als Text. Hier wird dabei nichts verändert.</p><button class=btn data-act=export>Sicherung exportieren</button></div>`}
+function backupPanel(){const file=!window.claude;return `<details class="panel move" style="margin-top:22px"><summary><span><b>Sicherung &amp; Wiederherstellen</b><span class="muted small">Alle Fortschritte sichern oder eine Sicherung übernehmen</span></span></summary>
+  <h3 style="margin-top:14px">Sicherung</h3><p class=small>Sichert alle Konten dieses Browsers und alle Online-Konten mit allen Fortschritten${file?" als Datei oder":""} als Text. Hier wird dabei nichts verändert.</p>
+  <div class=row>${file?`<button class=btn data-act=backupfile>Sicherung herunterladen</button>`:""}<button class="btn ${file?"alt":""}" data-act=export>Als Text kopieren</button></div>
+  <h3 style="margin-top:20px">Sicherung übernehmen</h3><p class=small>Wähle eine Sicherungsdatei oder füge den kopierten Text ein. Es wird nichts überschrieben: vorhandene und übernommene Fortschritte werden zusammengeführt.</p>
+  <input type=file id=impfile accept=".json,application/json,text/plain" aria-label="Sicherungsdatei wählen">
+  <textarea id=imptxt rows=3 placeholder="… oder den kopierten Text hier einfügen" style="margin-top:8px" aria-label="Sicherungstext"></textarea>
+  <div class=row style="margin-top:10px"><button class=btn data-act=import>Übernehmen</button></div><div id=impmsg></div></details>`}
+function doBackup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(exportAll())],{type:"application/json"}));a.download="bus-trainer-sicherung-"+dayKey(Date.now())+".json";
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2e3)}
+/* Zusammenführen: pro Karte gilt der neuere Lernstand; Tests und Prüfungen werden vereinigt; Lernzeit wie beim Abgleich zwischen Geräten */
+function mergeProg(a,b){a=a||{};b=b||{};const items={...(a.items&&typeof a.items==="object"?a.items:{})},when=r=>num(r&&r.at)||num(r&&r.due);
+  Object.entries(b.items&&typeof b.items==="object"?b.items:{}).forEach(([id,r])=>{if(r&&typeof r==="object"&&(!items[id]||when(r)>when(items[id])))items[id]=r});
+  const uni=(x,y,n)=>{const m=new Map();[...(Array.isArray(x)?x:[]),...(Array.isArray(y)?y:[])].forEach(e=>{if(e&&num(e.d)){const k=e.d+"|"+(e.title||e.label||"");if(!m.has(k))m.set(k,e)}});return [...m.values()].sort((p,q)=>q.d-p.d).slice(0,n)};
+  return {v:1,items,tests:uni(a.tests,b.tests,30),exams:uni(a.exams,b.exams,30),time:mergeTime(a.time,b.time),gpt:typeof a.gpt==="string"&&a.gpt?a.gpt:typeof b.gpt==="string"?b.gpt:"",login:Math.max(num(a.login),num(b.login)),updated:Date.now()}}
+async function doImport(){const msg=$("#impmsg"),f=$("#impfile")?.files?.[0];let txt="";
+  const say=(ok,t)=>{if(msg)msg.innerHTML=`<div class="fb ${ok?"ok":"bad"}" style="margin-top:10px">${esc(t)}</div>`};
+  try{txt=f?await f.text():$("#imptxt").value}catch(e){}
+  let o;try{o=JSON.parse(String(txt).trim())}catch(e){say(false,"Das ist keine gültige Sicherung. Bitte die Datei oder den kompletten Text verwenden.");return}
+  const list=Array.isArray(o)?o:o&&Array.isArray(o.profiles)?o.profiles:o&&o.items?[o]:null;
+  if(!list||!list.length){say(false,"In der Sicherung wurden keine Konten gefunden.");return}
+  say(true,"Wird übernommen …");const names=[],seen=new Set();
+  for(const x of list){if(!x||typeof x!=="object")continue;
+    const name=String(x.name||x.key||"").trim().replace(/\s+/g," ").slice(0,40),key=keyOf(x.key||name);if(!key||!name)continue;
+    const lp=localProfiles(),known=lp.find(p=>p.key===key);if(!known){lp.push({key,name});ls.set("bus-profiles",lp)}
+    if(me&&me.key===key){commit();const m=mergeProg(P,x);P=m;save()}
+    else{const r=classDocs&&classDocs.get(key),remote=r&&!r.deleted?r:null,m=mergeProg(mergeProg(ls.get("bus-p-"+key),remote),x);ls.set("bus-p-"+key,m);
+      if(db&&dbWritable!==false&&canWrite!==false){try{await db.doc("profiles/"+key).set({name:remote&&remote.name||(known&&known.name)||name,items:m.items,tests:m.tests,exams:m.exams,time:m.time,gpt:m.gpt,login:m.login,updated:m.updated})}catch(e){}}}
+    if(!seen.has(key)){seen.add(key);names.push(name)}}
+  if(!names.length){say(false,"In der Sicherung wurden keine gültigen Konten gefunden.");return}
+  delMsg=`Übernommen und zusammengeführt: ${names.slice(0,8).join(", ")}${names.length>8?` und ${names.length-8} weitere`:""}.`;delMsgT=Date.now()+12e3;refreshClassViews();window.scrollTo(0,0)}
 function vKlasse(){
   const list=allProfiles();
   const note=!db?"Die gemeinsame Liste ist hier nicht erreichbar. Du siehst nur die Konten dieses Browsers.":canWrite===false?"Du siehst alle Konten. Dein eigener Fortschritt wird aber nur in deinem Browser gespeichert und erscheint hier für die anderen erst, wenn dich die Besitzerin oder der Besitzer der Seite als Bearbeiter einlädt.":"Alle Konten sind zusammengeführt und für jeden sichtbar, der die Seite öffnet.";
@@ -1180,9 +1226,15 @@ const wrongItems=()=>ITEMS.filter(i=>{const r=rec(i.id);return r&&r.last===0});
 
 /* ---------- Fragen bauen ---------- */
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-function prep(it,mode){
+function prep(it,mode,lvl){
+  if(it.k==="gap"&&mode==="test"&&lvl===1){const c=it.a.split("/")[0].trim().charAt(0);return /[a-zäöüß]/i.test(c)?{...it,first:c}:{...it}}
+  if(it.k==="gap"&&mode==="test"&&lvl===3)return {...it,nohint:true};
+  if(it.k==="vocab"&&mode==="test"&&lvl===3){/* Schwer: zur Bedeutung den Begriff wählen, 5 Möglichkeiten aus dem ganzen Themengebiet */
+    const ch=T(it.t).ch,pool=shuf(ITEMS.filter(x=>x.k==="vocab"&&x.id!==it.id&&x.term!==it.term&&T(x.t).ch===ch)).slice(0,4);
+    const more=pool.length<4?shuf(ITEMS.filter(x=>x.k==="vocab"&&x.id!==it.id&&!pool.includes(x))).slice(0,4-pool.length):[];
+    return {...it,k:"vmc",dir:"d",q:it.def,right:it.term,opts:shuf([it.term,...[...pool,...more].map(x=>x.term)])}}
   if(it.k==="vocab"){
-    if(mode==="test"||Math.random()<.5){const dir=Math.random()<.6?"t":"d";
+    if(mode==="test"||Math.random()<.5){const dir=mode==="test"&&lvl===1?"t":Math.random()<.6?"t":"d";
       const pool=shuf(itemsOf(it.t).filter(x=>x.k==="vocab"&&x.id!==it.id)).slice(0,3);
       const right=dir==="t"?it.def:it.term;
       return {...it,k:"vmc",dir,q:dir==="t"?it.term:it.def,right,opts:shuf([right,...pool.map(x=>dir==="t"?x.def:x.term)])}}
@@ -1199,21 +1251,38 @@ const autoGradable=it=>it.k!=="open";
 
 /* ---------- Sitzung ---------- */
 let S=null;
-function startSession(title,items,mode){
+function startSession(title,items,mode,lvl){
   if(!items.length){S=null;view(`<div class=panel><h2>Nichts zu tun</h2><p>Hier gibt es gerade keine Aufgaben. Lern zuerst ein Thema oder starte einen Test.</p><button class=btn data-go="#lernen">Zu den Themen</button></div>`);return}
-  S={title,mode,queue:items.map(i=>prep(i,mode)),i:0,done:false,res:[],again:new Set()};
+  S={title,mode,lvl,queue:items.map(i=>prep(i,mode,lvl)),i:0,done:false,res:[],again:new Set()};
   location.hash="#session";renderQ()}
+/* Endlos lernen: läuft, bis man auf „Beenden“ tippt. Falsche, fällige und neue Aufgaben kommen zuerst, gerade gestellte nicht gleich wieder. */
+function endlessBatch(){const recent=new Set(S.queue.slice(-8).map(q=>q.id)),now=Date.now();
+  let src=S.pool.filter(i=>!recent.has(i.id));if(!src.length)src=S.pool;
+  const score=i=>{const r=rec(i.id);if(!r)return 2+Math.random();if(r.last===0)return 3+Math.random();if(r.due<=now)return 2.5+Math.random();return Math.random()*1.5+(4-Math.min(r.b,4))*.3};
+  return src.map(i=>[score(i),i]).sort((a,b)=>b[0]-a[0]).slice(0,Math.min(8,Math.max(1,Math.ceil(src.length/2)))).map(x=>prep(x[1],"practice"))}
+function startEndless(title,pool){
+  if(!pool.length){startSession(title,[],"practice");return}
+  S={title,mode:"practice",endless:true,pool,queue:[],i:0,done:false,res:[],again:new Set()};S.queue=endlessBatch();
+  location.hash="#session";renderQ()}
+/* Vor jedem Test den Schwierigkeitsgrad wählen */
+const TLV=[["Leicht","Begriffe als Auswahl, Lückentexte mit Hinweis und Anfangsbuchstabe."],["Mittel","Begriffe als Auswahl in beide Richtungen, Lückentexte mit Hinweis."],["Schwer","Zur Bedeutung den Begriff finden (5 Möglichkeiten), Lückentexte ohne Hinweis."]];
+function askLevel(go){document.getElementById("expov")?.remove();const ov=document.createElement("div");ov.id="expov";
+  ov.innerHTML=`<div class=panel role=dialog aria-modal=true aria-labelledby=lvlh style="width:min(480px,100%)"><h3 id=lvlh>Schwierigkeitsgrad wählen</h3><div class=lvlpick>${TLV.map(([n,d],i)=>`<button class=lvlbtn data-l=${i+1}><b>${n}</b><span class="muted small">${d}</span></button>`).join("")}</div><button class="btn alt" id=lvlno style="margin-top:12px">Abbrechen</button></div>`;
+  document.body.appendChild(ov);const close=()=>ov.remove();
+  ov.querySelectorAll(".lvlbtn").forEach(b=>b.onclick=()=>{close();go(+b.dataset.l)});
+  ov.querySelector("#lvlno").onclick=close;ov.onclick=e=>{if(e.target===ov)close()};ov.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  ov.querySelector(".lvlbtn").focus()}
 function cur(){return S.queue[S.i]}
 function renderQ(){
   const it=cur(),t=T(it.t),n=S.queue.length;
-  const head=`<div class=qhead><div><h3 style="margin:0">${esc(S.title)}</h3><span class="muted small">${esc(t.short)} · ${esc(t.lj)}</span></div><div class=row><span class=muted>${S.i+1} / ${n}</span><button class="btn alt" data-act=quit>Beenden</button></div></div><div class=prog><i style="width:${100*S.i/n}%"></i></div>`;
+  const head=`<div class=qhead><div><h3 style="margin:0">${esc(S.title)}</h3><span class="muted small">${esc(t.short)} · ${esc(t.lj)}</span></div><div class=row>${S.endless?`<span class=muted>∞ · ${S.res.length} beantwortet</span><button class="btn y" data-act=quit>Beenden</button>`:`<span class=muted>${S.i+1} / ${n}</span><button class="btn alt" data-act=quit>Beenden</button>`}</div></div>${S.endless?"":`<div class=prog><i style="width:${100*S.i/n}%"></i></div>`}`;
   let body="";
   if(it.k==="card"){const front=it.dir==="t"?it.term:it.def,back=it.dir==="t"?it.def:it.term;
     body=`<div class=kind>Karteikarte · ${it.dir==="t"?"Was bedeutet dieser Begriff?":"Welcher Begriff ist gemeint?"}</div><div class=qtext>${esc(front)}</div><div id=back hidden><div class=flip>${esc(back)}</div><p class=muted>Warst du richtig?</p><div class=row><button class=btn data-act=card data-ok=1>Gewusst</button><button class="btn alt" data-act=card data-ok=0>Nicht gewusst</button></div></div><div class=row id=showrow><button class="btn y" data-act=flip>Umdrehen</button></div>`}
   else if(it.k==="vmc"||it.k==="mc"||it.k==="gen"){
     body=`<div class=kind>${it.k==="vmc"?(it.dir==="t"?"Was bedeutet …":"Welcher Begriff passt?"):it.k==="gen"?esc(it.kind)+" · Fall":"Auswahl"}</div><div class=qtext>${esc(it.q)}</div><div class=opts>${it.opts.map((o,j)=>`<button class=opt data-act=pick data-j=${j}>${esc(o)}</button>`).join("")}</div>`}
   else if(it.k==="gap"){
-    body=`<div class=kind>Lückentext · Hinweis: ${esc(it.hint)}</div><div class=qtext>${esc(it.q).replace("___","<span style='color:var(--blue)'>_____</span>")}</div><form id=gapf class=row><input type=text id=gapin autocomplete=off autocapitalize=off spellcheck=false placeholder="Fehlendes Wort" style="flex:1 1 220px"><button class=btn>Prüfen</button></form>`}
+    body=`<div class=kind>${it.nohint?"Lückentext · ohne Hinweis":`Lückentext · Hinweis: ${esc(it.hint)}${it.first?` · Anfangsbuchstabe: <b>${esc(it.first.toUpperCase())}</b>`:""}`}</div><div class=qtext>${esc(it.q).replace("___","<span style='color:var(--blue)'>_____</span>")}</div><form id=gapf class=row><input type=text id=gapin autocomplete=off autocapitalize=off spellcheck=false placeholder="Fehlendes Wort" style="flex:1 1 220px"><button class=btn>Prüfen</button></form>`}
   else if(it.k==="open"){
     body=`<div class=kind>In eigenen Worten erklären</div><div class=qtext>${esc(it.q)}</div><textarea id=trin rows=4 placeholder="Deine Antwort"></textarea><div class=row style="margin-top:10px"><button class=btn data-act=trshow>Lösung zeigen</button></div><div id=trres></div>`}
   view(`<div class=q>${head}<div class=qcard>${body}<div id=fb></div></div></div>`);
@@ -1228,9 +1297,9 @@ function feedback(ok,extra){
 }
 function answer(ok,given){
   const it=cur();S.res.push({it,ok,given});grade(it.id,ok);
-  if(!ok&&S.mode!=="test"&&!S.again.has(it.id)){S.again.add(it.id);S.queue.push(prep(ITEMS.find(x=>x.id===it.id),S.mode))}
+  if(!ok&&S.mode!=="test"&&!S.endless&&!S.again.has(it.id)){S.again.add(it.id);S.queue.push(prep(ITEMS.find(x=>x.id===it.id),S.mode))}
 }
-function next(){S.i++;if(S.i>=S.queue.length)finish();else renderQ()}
+function next(){S.i++;if(S.endless&&S.i>=S.queue.length-1)S.queue.push(...endlessBatch());if(S.i>=S.queue.length)finish();else renderQ()}
 function finish(){
   const res=S.res.filter(r=>autoGradable(r.it)),ok=res.filter(r=>r.ok).length,tot=res.length;
   const pct=tot?Math.round(100*ok/tot):0;
@@ -1259,7 +1328,7 @@ function vStart(){
       <h3>Heute fällig</h3>
       <div class=big>${due.length}</div>
       <p class=muted>${due.length?`Karten zum Wiederholen${hasOld()?`, davon ${dn} aus den aktuellen Themen`:""}.`:seen?"Alles wiederholt. Lern neue Karten oder mach einen Test.":"Du startest frisch. Fang mit einem Thema an."}</p>
-      <div class=row>${due.length?`<button class=btn data-act=review>Wiederholen</button>`:`<button class=btn data-act=newcards>Neue Karten lernen</button>`}<button class="btn y" data-act=quicktest>Test starten</button></div>
+      <div class=row>${due.length?`<button class=btn data-act=review>Wiederholen</button>`:`<button class=btn data-act=newcards>Neue Karten lernen</button>`}<button class="btn y" data-act=quicktest>Test starten</button><button class="btn alt" data-act=endlessnow>Endlos lernen</button></div>
     </div>
     ${timePanel()}
     <div class=panel style="margin-top:16px">
@@ -1281,6 +1350,25 @@ function timePanel(){
   <div class=week>${days.map((d,i)=>`<div class=wd title="${d.l}: ${fmtDur(d.s)}"><div class=wcol><i style="height:${Math.max(d.s?4:0,Math.round(100*d.s/max))}%" class="${i===6?"today":""}"></i></div><span>${d.l}</span></div>`).join("")}</div>
   <p class="muted small" style="margin:10px 0 0">Gezählt wird nur aktives Lernen: Antworten, Tippen, Umdrehen von Karten, Lesen der Themen mit Scrollen und Fragen an Claude. Kommt 2 Minuten lang keine Lernaktion, wird die Zeit seit der letzten Aktion nicht gezählt. Mausbewegungen zählen nicht.</p></div>`}
 let ljf="all";
+/* Eigene Auswahl: Themen ankreuzen und gemischt lernen (Runde mit 25 Aufgaben oder endlos) */
+function mixGet(){const v=ls.get("bus-mix");return {sel:new Set(v&&Array.isArray(v.sel)?v.sel.filter(T):[]),m:v&&["all","cards","quiz","open"].includes(v.m)?v.m:"all"}}
+function mixSave(){const sel=[...document.querySelectorAll("input[name=mixt]:checked")].map(x=>x.value),m=$("#mixmode")?.value||"all";ls.set("bus-mix",{sel,m});
+  const o=$("#mixmsg");if(o)o.textContent=(sel.length?sel.length+(sel.length===1?" Thema":" Themen")+" ausgewählt, "+mixItems().its.length+" Aufgaben.":"Noch keine Themen ausgewählt.");
+  document.querySelectorAll("[data-mixch]").forEach(c=>{const ts=TOPICS.filter(t=>t.ch===c.dataset.mixch);const n=ts.filter(t=>sel.includes(t.id)).length;c.checked=n===ts.length;c.indeterminate=n>0&&n<ts.length})}
+function mixItems(){const sel=[...document.querySelectorAll("input[name=mixt]:checked")].map(x=>x.value),m=$("#mixmode")?.value||"all";
+  let its=ITEMS.filter(i=>sel.includes(i.t));if(m==="cards")its=its.filter(i=>i.k==="vocab");if(m==="quiz")its=its.filter(i=>i.k==="gap"||i.k==="mc"||i.k==="gen");if(m==="open")its=its.filter(i=>i.k==="open");
+  return {sel,its,m,label:sel.length===1?T(sel[0]).short:sel.length+" Themen"}}
+function mixPanel(){const {sel,m}=mixGet(),opt=(v,l)=>`<option value=${v} ${m===v?"selected":""}>${l}</option>`;
+  const groups=CH.map(([cid,name])=>{const ts=TOPICS.filter(t=>t.ch===cid);if(!ts.length)return "";const n=ts.filter(t=>sel.has(t.id)).length;
+    return `<fieldset class=exfs><legend><label class=exck><input type=checkbox data-mixch="${cid}" ${n===ts.length?"checked":""}> ${esc(name)}</label></legend>${ts.map(t=>`<label class=exck><input type=checkbox name=mixt value="${t.id}" ${sel.has(t.id)?"checked":""}> ${esc(t.short)} <span class=lj>${esc(t.lj)}</span></label>`).join("")}</fieldset>`}).join("");
+  return `<details class="panel mix" ${sel.size?"open":""}><summary><span><b>Eigene Auswahl</b><span class="muted small">Themen ankreuzen und gemischt lernen, als Runde oder endlos</span></span></summary>
+  <div class=row style="margin-top:12px"><button class="btn alt sm" data-act=mixall data-y=now>Alle 3. LJ</button><button class="btn alt sm" data-act=mixall data-y=old>Alle 1. und 2. LJ</button><button class="btn alt sm" data-act=mixnone>Keine</button></div>
+  ${groups}
+  <div class=row style="margin-top:14px"><select id=mixmode aria-label="Aufgabentyp" style="width:auto;flex:0 1 auto">${opt("all","Alle Aufgabentypen")+opt("cards","Nur Begriffe")+opt("quiz","Nur Lückentexte und Auswahl")+opt("open","Nur Erklären")}</select><button class=btn data-act=mixgo>Runde starten (25)</button><button class="btn y" data-act=mixendless>Endlos lernen</button></div>
+  <p class="muted small" id=mixmsg style="margin:8px 0 0"></p></details>`}
+document.addEventListener("change",e=>{const el=e.target;
+  if(el.dataset&&el.dataset.mixch){TOPICS.filter(t=>t.ch===el.dataset.mixch).forEach(t=>{const c=document.querySelector(`input[name=mixt][value="${t.id}"]`);if(c)c.checked=el.checked});mixSave();return}
+  if(el.name==="mixt"||el.id==="mixmode")mixSave()});
 function vLernen(){
   const card=t=>`<button class="tc ${t.year==="now"?"now":""}" data-topic="${t.id}"><b>${esc(t.title)}</b><span class="muted small"><span class=lj style="margin:0 6px 0 0">${esc(t.lj)}</span>${itemsOf(t.id).length} Aufgaben · ${mastery(t.id)} % sicher</span></button>`;
   const show=t=>ljf==="all"||t.lj.includes(ljf+".");
@@ -1288,13 +1376,13 @@ function vLernen(){
   const groups=[...CH.map(c=>[c[0],c[1]]),["rest","Weitere Themen"]].map(([cid,name])=>{const ts=TOPICS.filter(t=>t.ch===cid&&show(t));if(!ts.length)return "";
     const avg=Math.round(ts.reduce((s,t)=>s+mastery(t.id),0)/ts.length);
     return `<section style="margin-top:28px"><h2 style="margin-bottom:2px">${esc(name)}</h2><p class="muted small" style="margin:0 0 10px">${ts.length} ${ts.length===1?"Thema":"Themen"} · im Schnitt ${avg} % sicher</p><div class=cards>${ts.map(card).join("")}</div></section>`}).join("");
-  view(`<h2>Themen</h2><p class=muted style="margin-top:-6px">Nach Themengebieten sortiert. Nach Lehrjahr filtern:</p><div class=chips>${chips}</div>${groups||`<p class=muted style="margin-top:20px">Keine Themen für diesen Filter.</p>`}`)}
+  view(`<h2>Themen</h2>${mixPanel()}<p class=muted style="margin-top:22px">Nach Themengebieten sortiert. Nach Lehrjahr filtern:</p><div class=chips>${chips}</div>${groups||`<p class=muted style="margin-top:20px">Keine Themen für diesen Filter.</p>`}`);mixSave()}
 function vTopic(id){
   const t=T(id);if(!t)return vLernen();
   const v=t.terms.map(x=>x.split("|"));
   view(`<p><a href="#lernen" style="color:var(--blue)">← Alle Themen</a></p>
   <div class=row style="justify-content:space-between;align-items:flex-end"><div><span class="tag ${t.year==="now"?"":"g"}">${esc(t.lj)} · ${t.year==="now"?"aktuell":"Wiederholung"}</span> <span class="muted small">${esc(t.sec)}</span><h2 style="margin-top:8px">${esc(t.title)}</h2></div>
-  <div class=row><button class=btn data-act=practice data-t="${id}" data-m=all>Alles üben</button><button class="btn alt" data-act=practice data-t="${id}" data-m=cards>Nur Begriffe</button>${t.open.length?`<button class="btn alt" data-act=practice data-t="${id}" data-m=open>Erklären</button>`:""}<button class="btn y" data-act=topictest data-t="${id}">Thementest</button><button class="btn alt" data-act=asktopic data-t="${id}">KI fragen</button></div></div>
+  <div class=row><button class=btn data-act=practice data-t="${id}" data-m=all>Alles üben</button><button class="btn alt" data-act=practice data-t="${id}" data-m=cards>Nur Begriffe</button>${t.open.length?`<button class="btn alt" data-act=practice data-t="${id}" data-m=open>Erklären</button>`:""}<button class="btn y" data-act=topictest data-t="${id}">Thementest</button><button class="btn alt" data-act=endlesstopic data-t="${id}">Endlos üben</button><button class="btn alt" data-act=asktopic data-t="${id}">KI fragen</button></div></div>
   <div class=grid2 style="margin-top:18px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
    <div class=notes>${t.notes.map(([h,l])=>`<section><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></section>`).join("")}</div>
    <div><h3>Begriffe (${v.length})</h3><input type=search id=vs placeholder="Begriff suchen"><div class=scroll style="margin-top:8px"><table id=vt><thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead><tbody>${v.map(([e,d])=>`<tr><td><b>${esc(e)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>
@@ -1308,11 +1396,12 @@ function vWiederholen(){
    <div class=panel><h3>Fällig</h3><div class=big>${due.length}</div><p class=muted>3. LJ ${due.filter(isNow).length} · 1./2. LJ ${due.filter(i=>!isNow(i)).length}</p><button class=btn data-act=review ${due.length?"":"disabled"}>Fällige wiederholen</button></div>
    <div class=panel><h3>Zuletzt falsch</h3><div class=big>${wr.length}</div><p class=muted>Aufgaben, die du beim letzten Mal nicht wusstest.</p><button class=btn data-act=wrong ${wr.length?"":"disabled"}>Fehler üben</button></div>
    <div class=panel><h3>Neu aus dem 3. LJ</h3><div class=big>${nowNew.length}</div><p class=muted>Noch nie geübte Aufgaben.</p><button class=btn data-act=newcards ${nowNew.length?"":"disabled"}>12 neue lernen</button></div>
+   <div class=panel><h3>Endlos lernen</h3><p class=muted>Läuft, bis du auf „Beenden“ tippst. Falsche, fällige und neue Aufgaben kommen zuerst.</p><div class=row><button class="btn y" data-act=endlessnow>3. LJ</button><button class="btn alt" data-act=endlessall>Alles</button></div></div>
    <div class=panel><h3>Nebenbei: 1. und 2. LJ</h3><p class=muted>${old.length?"Gemischte Runde mit 12 Aufgaben aus dem 1. und 2. Lehrjahr.":"Noch keine Themen aus dem 1. und 2. LJ eingebaut."}</p><button class="btn alt" data-act=oldmix ${old.length?"":"disabled"}>Runde starten</button></div>
   </div>`)}
 function vTest(){
   const o=hasOld();
-  view(`<h2>Schnelltest</h2><p class=muted style="margin-top:-6px">15 Fragen, automatisch ausgewertet. Erst am Ende siehst du Ergebnis, Richtwert-Note und deine Fehler.</p>
+  view(`<h2>Schnelltest</h2><p class=muted style="margin-top:-6px">15 Fragen, automatisch ausgewertet. Vor dem Start wählst du den Schwierigkeitsgrad (leicht, mittel, schwer). Erst am Ende siehst du Ergebnis, Richtwert-Note und deine Fehler. Für eine Probe-Schulaufgabe mit offenen Fragen geh zur <a href="#pruefung">Prüfung</a>.</p>
   <div class=cards style="margin-top:16px">
    <div class="panel"><h3>Aktuelle Themen</h3><p class=muted>Alle ${TOPICS.filter(t=>t.year==="now").length} Themen aus dem 3. LJ gemischt.</p><button class=btn data-act=test data-s=now>Start</button></div>
    <div class="panel"><h3>Gemischt 70 / 30</h3><p class=muted>${o?"11 Fragen aus dem 3. LJ, 4 aus dem 1. und 2. LJ.":"Nur Fragen aus dem 3. LJ."}</p><button class="btn y" data-act=test data-s=mix>Start</button></div>
@@ -1368,7 +1457,10 @@ function exLabel(x){const n=x.tids.length;if(x.scope==="all")return "Querbeet: a
   return n<=3?x.tids.map(t=>(T(t)||{}).short).join(", "):`${n} ausgewählte Themen`}
 
 let EX=null,exScope="all",exLvl=2,exPick=new Set(),exShow=null,exTimer=null,exConfirm=false,exNote="";
-{const s=ls.get("bus-exset");if(s){if(["all","now","pick"].includes(s.scope))exScope=s.scope;if(LV[s.lvl])exLvl=s.lvl;if(Array.isArray(s.pick))exPick=new Set(s.pick.filter(T))}}
+let exDur="auto";const EXDUR=[["auto","Wie Schulaufgabe (1 Minute pro Punkt)"],["20","20 Minuten"],["30","30 Minuten"],["45","45 Minuten"],["60","60 Minuten"],["0","Ohne Zeitlimit"]];
+{const s=ls.get("bus-exset");if(s){if(["all","now","pick"].includes(s.scope))exScope=s.scope;if(LV[s.lvl])exLvl=s.lvl;if(Array.isArray(s.pick))exPick=new Set(s.pick.filter(T));if(EXDUR.some(d=>d[0]===s.dur))exDur=s.dur}}
+const exPrefs=()=>ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick],dur:exDur});
+const exHard=()=>!EX.nolim&&(EX.lvl>1||EX.fixed);
 const exKey=()=>me?"bus-exam-"+me.key:"";
 let exDraftT=null;
 function exSave(){if(!me||!EX)return;clearTimeout(exDraftT);exDraftT=setTimeout(()=>ls.set(exKey(),EX),400)}
@@ -1379,7 +1471,7 @@ function exLeft(){return Math.round((exEnds()-Date.now())/1000)}
 function mmss(s){const a=Math.abs(s);return (s<0?"+":"")+Math.floor(a/60)+":"+String(a%60).padStart(2,"0")}
 
 function vPruefung(){
-  if(EX&&EX.phase==="run"){if(EX.lvl>1&&exLeft()<=0){exNote="Die Bearbeitungszeit ist abgelaufen. Die Prüfung wurde automatisch abgegeben.";exToCheck()}else{vExam();return}}
+  if(EX&&EX.phase==="run"){if(exHard()&&exLeft()<=0){exNote="Die Bearbeitungszeit ist abgelaufen. Die Prüfung wurde automatisch abgegeben.";exToCheck()}else{vExam();return}}
   if(EX&&EX.phase==="check"){vExCheck();return}
   if(exShow!=null&&P.exams&&P.exams[exShow]){vExResult(P.exams[exShow]);return}
   const ex=P.exams||[],sel=v=>v===exScope?"checked":"";
@@ -1396,6 +1488,7 @@ function vPruefung(){
    <div id=extopics ${exScope==="pick"?"":"hidden"}><p class="small muted" style="margin:10px 0 4px"><span id=expickn>${exPick.size}</span> Themen gewählt</p>${topicsHtml}</div>
    <h3 style="margin-top:20px">2. Schwierigkeit</h3>
    <div class=lvls>${[1,2,3].map(l=>`<label class=lvl><input type=radio name=exlvl value=${l} ${l===exLvl?"checked":""}><b>${LV[l].name}</b><span class=small>ca. ${LV[l].max} Punkte · ${LV[l].max} Min.</span><span class="small muted">${LV[l].desc}</span></label>`).join("")}</div>
+   <h3 style="margin-top:20px">3. Bearbeitungszeit</h3><select id=exdur aria-label="Bearbeitungszeit">${EXDUR.map(([v,l])=>`<option value="${v}" ${v===exDur?"selected":""}>${l}</option>`).join("")}</select><p class="small muted" style="margin:6px 0 0">Bei „Leicht“ ist die Zeit der Schulaufgabe nur ein Richtwert. Eine gewählte feste Zeit gilt für alle Stufen: danach wird automatisch abgegeben.</p>
    <div class=row style="margin-top:18px"><button class="btn y" data-act=exstart>Prüfung starten</button><button class="btn alt" data-act=exops>Operatorenliste</button></div>
    <p class=small id=exmsg style="color:var(--red)"></p>
   </div>
@@ -1421,7 +1514,7 @@ function exStats(ex){
 const opHtml=(q,op)=>{const e=esc(q);if(!op||!OPS[op])return e;const re=new RegExp("(^|[\\s.])("+op+")(\\s+Sie)","");return re.test(e)?e.replace(re,(m,a,b,c)=>`${a}<b class=op>${b}</b>${c}`):e};
 function nkTable(max,note){const k=noteKey(max);return `<div class=scroll><table class=nk><tr><th>Note</th>${[1,2,3,4,5,6].map(n=>`<td class="${n===note?"hit":""}">${n}</td>`).join("")}</tr><tr><th>ab Punkte</th>${[...k,0].map((v,i)=>`<td class="${i+1===note?"hit":""}">${fmtP(v)}</td>`).join("")}</tr></table></div>`}
 function exCover(){const L=LV[EX.lvl];return `<div class="panel excover"><div class=row style="justify-content:space-between"><h2 style="margin:0">Prüfung</h2><span class=tag>${esc(L.name)}</span></div>
-  <table class=excov><tr><th>Fach</th><td>BuS – Recht und Gesetze im Rettungsdienst</td></tr><tr><th>Thema</th><td>${esc(EX.label||exLabel(EX))}</td></tr><tr><th>Bearbeitungszeit</th><td>${L.max} Minuten${EX.lvl===1?" (Richtwert, kein Abbruch)":" – danach wird automatisch abgegeben"}</td></tr><tr><th>Hilfsmittel</th><td>keine</td></tr><tr><th>Punkte</th><td>${fmtP(EX.max)}</td></tr></table>
+  <table class=excov><tr><th>Fach</th><td>BuS – Recht und Gesetze im Rettungsdienst</td></tr><tr><th>Thema</th><td>${esc(EX.label||exLabel(EX))}</td></tr><tr><th>Bearbeitungszeit</th><td>${EX.nolim?"ohne Zeitlimit":Math.round(EX.dur/60)+" Minuten"+(exHard()?" – danach wird automatisch abgegeben":" (Richtwert, kein Abbruch)")}</td></tr><tr><th>Hilfsmittel</th><td>keine</td></tr><tr><th>Punkte</th><td>${fmtP(EX.max)}</td></tr></table>
   <p class=small style="margin:0 0 10px">Beachten Sie: Antworten Sie entsprechend der <button class=linkbtn data-act=exops>Operatorenliste</button> und in ganzen Sätzen mit Fachbegriffen.</p>${nkTable(EX.max)}</div>`}
 function vExam(){setNav("#pruefung");
   view(`<div class=exam><div class=exbar><div><b>Prüfung · ${esc(LV[EX.lvl].name)}</b> <span class="muted small">${EX.qs.length} Aufgaben · ${fmtP(EX.max)} Punkte</span></div><div class=row><span class=extime id=extime></span><button class=btn data-act=exsubmit>Abgeben</button></div></div>
@@ -1436,7 +1529,8 @@ function vExam(){setNav("#pruefung");
   exTick();
 }
 function exTick(){const el=$("#extime");if(!el||!EX||EX.phase!=="run")return;const s=exLeft();
-  if(s<=0&&EX.lvl>1){exNote="Die Bearbeitungszeit ist abgelaufen. Die Prüfung wurde automatisch abgegeben.";exToCheck();route();return}
+  if(s<=0&&exHard()){exNote="Die Bearbeitungszeit ist abgelaufen. Die Prüfung wurde automatisch abgegeben.";exToCheck();route();return}
+  if(EX.nolim){el.textContent=mmss(Math.round((Date.now()-EX.start)/1000));el.title="Bearbeitungszeit bisher (ohne Zeitlimit)";return}
   el.textContent=(s<0?"Überzogen ":"")+mmss(s);el.classList.toggle("low",s<120)}
 setInterval(()=>{if(EX&&EX.phase==="run"&&location.hash==="#pruefung")exTick()},1000);
 function exAutoPts(q,a){if(q.k==="mc")return a!=null&&q.opts[+a]===q.right?1:0;if(q.k==="gap")return a&&q.a.split("/").map(norm).includes(norm(a))?1:0;return null}
@@ -1500,18 +1594,19 @@ function exAskSubmit(){const empty=EX.qs.filter((q,i)=>!String(EX.ans[i]??"").tr
 function exStart(lvl){let tids;
   if(exScope==="pick"){tids=[...exPick].filter(T);if(!tids.length){const m=$("#exmsg");if(m)m.textContent="Bitte wähle mindestens ein Thema aus.";return}}
   else tids=TOPICS.filter(t=>exScope==="all"||t.year==="now").map(t=>t.id);
-  EX=buildExam(lvl,tids);EX.scope=exScope;EX.label=exLabel(EX);exShow=null;exNote="";
+  EX=buildExam(lvl,tids);EX.scope=exScope;if(exDur==="0")EX.nolim=true;else if(exDur!=="auto"){EX.dur=+exDur*60;EX.fixed=true}EX.label=exLabel(EX);exShow=null;exNote="";
   if(!EX.qs.length){EX=null;const m=$("#exmsg");if(m)m.textContent="Zu diesen Themen gibt es noch keine Prüfungsfragen.";return}
   exSave();vExam();window.scrollTo(0,0)}
 document.addEventListener("input",e=>{const el=e.target;
   if(el.dataset&&el.dataset.exa!=null&&EX&&EX.phase==="run"){EX.ans[+el.dataset.exa]=el.type==="radio"?el.value:el.value;exSave();act();return}
   if(el.dataset&&el.dataset.exp!=null&&EX&&EX.phase==="check"){const i=+el.dataset.exp,q=EX.qs[i],m=EX.marks[i];let v=Math.round(parseFloat(String(el.value).replace(",","."))*2)/2;if(!(v>=0))v=0;m.pts=Math.min(q.p,v);m.ov=true;exSave();exUpdTot()}});
 document.addEventListener("change",e=>{const el=e.target;
-  if(el.name==="exscope"){exScope=el.value;ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});const b=$("#extopics");if(b)b.hidden=exScope!=="pick";return}
-  if(el.name==="exlvl"){exLvl=+el.value;ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});return}
+  if(el.name==="exscope"){exScope=el.value;exPrefs();const b=$("#extopics");if(b)b.hidden=exScope!=="pick";return}
+  if(el.name==="exlvl"){exLvl=+el.value;exPrefs();return}
+  if(el.id==="exdur"){exDur=el.value;exPrefs();return}
   if(el.dataset.ext||el.dataset.exch){if(el.dataset.exch)TOPICS.filter(t=>t.ch===el.dataset.exch).forEach(t=>{el.checked?exPick.add(t.id):exPick.delete(t.id);const c=document.querySelector(`[data-ext="${t.id}"]`);if(c)c.checked=el.checked});
     else{el.checked?exPick.add(el.dataset.ext):exPick.delete(el.dataset.ext);const t=T(el.dataset.ext),c=document.querySelector(`[data-exch="${t.ch}"]`);if(c)c.checked=TOPICS.filter(x=>x.ch===t.ch).every(x=>exPick.has(x.id))}
-    const n=$("#expickn");if(n)n.textContent=exPick.size;ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});return}
+    const n=$("#expickn");if(n)n.textContent=exPick.size;exPrefs();return}
   if(el.dataset.ehq!=null&&EX&&EX.phase==="check"){const i=+el.dataset.ehq,q=EX.qs[i],m=EX.marks[i];m.ticks[+el.dataset.ehj]=el.checked;m.ov=false;m.pts=exTickSum(q,m);exSave();const inp=document.querySelector(`[data-exp="${i}"]`);if(inp)inp.value=m.pts;exUpdTot()}});
 function exClick(a,b){
   if(a==="exstart"){exStart(exLvl);return true}
@@ -1528,7 +1623,7 @@ function exClick(a,b){
   if(a==="exback"){exShow=null;vPruefung();window.scrollTo(0,0);return true}
   if(a==="exagain"){const x=P.exams[exShow??0];if(x){exLvl=x.lvl;exScope=x.tids.length===TOPICS.length?"all":x.tids.every(t=>(T(t)||{}).year==="now")&&x.tids.length===TOPICS.filter(t=>t.year==="now").length?"now":"pick";if(exScope==="pick")exPick=new Set(x.tids)}exStart(exLvl);return true}
   if(a==="exweak"){const ex=P.exams||[],by={};ex.slice(0,10).forEach(x=>Object.entries(x.by||{}).forEach(([t,[g,m]])=>{if(!T(t))return;by[t]=by[t]||[0,0];by[t][0]+=g;by[t][1]+=m}));
-    exPick=new Set(Object.entries(by).filter(([,v])=>v[1]&&v[0]/v[1]<.6).map(([t])=>t));exScope="pick";ls.set("bus-exset",{scope:exScope,lvl:exLvl,pick:[...exPick]});vPruefung();return true}
+    exPick=new Set(Object.entries(by).filter(([,v])=>v[1]&&v[0]/v[1]<.6).map(([t])=>t));exScope="pick";exPrefs();vPruefung();return true}
   return false}
 
 exLoad();
@@ -1677,6 +1772,7 @@ function showExport(){const data=exportAll(),txt=JSON.stringify(data),n=new Set(
 }
 /* ---------- Routing & Ereignisse ---------- */
 function route(){
+  document.getElementById("expov")?.remove();
   renderWho();foot();
   if(!me){vLogin();return}
   {const was=wasLearning;wasLearning=learningView();if(wasLearning&&!was){lastAct=Date.now();pend=0}if(!wasLearning)pend=0}
@@ -1713,7 +1809,7 @@ document.addEventListener("click",e=>{
   else if(a==="next")next();
   else if(a==="why"){
     prefill="Erklär mir bitte, warum das so richtig ist, mit einem Beispiel aus dem Rettungsdienst: "+whyText(it);chatTopic=it.t;S.done=true;location.hash="#fragen"}
-  else if(a==="quit"){S.done=true;location.hash="#start"}
+  else if(a==="quit"){if(S.endless&&S.res.length){finish();return}S.done=true;location.hash="#start"}
   else if(a==="review"){const d=dueItems().sort((x,y)=>rec(x.id).due-rec(y.id).due);const n=d.filter(isNow).slice(0,18),o=d.filter(i=>!isNow(i)).slice(0,7);startSession("Wiederholung",shuf([...n,...o]),"review")}
   else if(a==="wrong")startSession("Fehler üben",shuf(wrongItems()).slice(0,20),"review");
   else if(a==="newcards")startSession("Neue Karten",shuf(ITEMS.filter(i=>isNow(i)&&!rec(i.id))).slice(0,12),"practice");
@@ -1721,13 +1817,23 @@ document.addEventListener("click",e=>{
   else if(a==="practice"){const t=b.dataset.t,m=b.dataset.m;let its=itemsOf(t);
     if(m==="cards")its=its.filter(i=>i.k==="vocab");if(m==="open")its=its.filter(i=>i.k==="open");
     startSession((m==="cards"?"Begriffe: ":m==="open"?"Erklären: ":"Üben: ")+T(t).short,shuf(its).slice(0,25),"practice")}
-  else if(a==="topictest"){const x=buildTest("topic",b.dataset.t);startSession(x.title,x.items,"test")}
-  else if(a==="test"){const s=b.dataset.s,x=buildTest(s,s==="chap"?$("#csel")?.value:$("#tsel")?.value);startSession(x.title,x.items,"test")}
-  else if(a==="quicktest"){const x=buildTest("mix");startSession(x.title,x.items,"test")}
+  else if(a==="topictest"){const t=b.dataset.t;askLevel(l=>{const x=buildTest("topic",t);startSession(x.title+" · "+TLV[l-1][0],x.items,"test",l)})}
+  else if(a==="test"){const s=b.dataset.s,v=s==="chap"?$("#csel")?.value:$("#tsel")?.value;askLevel(l=>{const x=buildTest(s,v);startSession(x.title+" · "+TLV[l-1][0],x.items,"test",l)})}
+  else if(a==="quicktest"){askLevel(l=>{const x=buildTest("mix");startSession(x.title+" · "+TLV[l-1][0],x.items,"test",l)})}
   else if(a==="retest"){location.hash="#test"}
   else if(a==="asktopic"){chatTopic=b.dataset.t;location.hash="#fragen"}
   else if(a==="sugg"){$("#gptin").value=b.textContent;gptUpd();if($("#chatin"))$("#chatin").value=b.textContent;($("#gptgo")||{}).focus?.()}
   else if(a==="ljf"){ljf=b.dataset.v;vLernen()}
+  else if(a==="endlessnow")startEndless("Endlos: 3. LJ",ITEMS.filter(isNow));
+  else if(a==="endlessall")startEndless("Endlos: alle Themen",ITEMS.slice());
+  else if(a==="endlesstopic")startEndless("Endlos: "+T(b.dataset.t).short,itemsOf(b.dataset.t));
+  else if(a==="mixall"||a==="mixnone"){document.querySelectorAll("input[name=mixt]").forEach(x=>{const t=T(x.value);if(a==="mixnone")x.checked=false;else if((t.year==="now")===(b.dataset.y==="now"))x.checked=true});mixSave()}
+  else if(a==="mixgo"||a==="mixendless"){const x=mixItems();if(!x.sel.length){$("#mixmsg").textContent="Wähle zuerst mindestens ein Thema aus.";return}
+    if(!x.its.length){$("#mixmsg").textContent="Zu diesem Aufgabentyp gibt es in der Auswahl keine Aufgaben.";return}
+    const pre={cards:"Begriffe: ",quiz:"Lücken & Auswahl: ",open:"Erklären: "}[x.m]||"";
+    if(a==="mixgo")startSession("Auswahl: "+pre+x.label,shuf(x.its).slice(0,25),"practice");else startEndless("Endlos: "+pre+x.label,x.its)}
+  else if(a==="import")doImport();
+  else if(a==="backupfile")doBackup();
   else if(a==="gptyes"||a==="gptskip"){P.gpt=a==="gptyes"?"ja":"nein";save();if(location.hash==="#fragen")vFragen();else location.hash="#start"}
   else if(a==="gptcopy"){const txt=gptPrompt(),m=$("#gptmsg"),ta=$("#gptcopytxt");
     (async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
