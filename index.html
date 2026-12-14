@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
 <meta name="description" content="BuS-Trainer für Notfallsanitäter: Recht und Gesetze im Rettungsdienst, 1. bis 3. Lehrjahr – Lernen, Wiederholen, Tests und Lernzeit.">
 <title>BuS-Trainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -304,6 +306,38 @@ details.panel>summary:focus-visible{outline:2px solid var(--blue);outline-offset
 .lvlbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.lvlbtn:hover{box-shadow:0 0 0 1px var(--ink)}details.panel>summary:hover>span b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}}
 #exdur{margin-top:4px;max-width:420px}
+.topbar{justify-content:flex-end;margin-left:auto}
+.who{margin-top:0;gap:8px 12px;font-size:13.5px}
+.acct{position:relative}
+.acct>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;min-height:34px;border-radius:999px;cursor:pointer;background:var(--card);box-shadow:var(--shadow);font:500 13.5px/1 "Geist",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;transition:transform 160ms var(--ease-out),background-color 150ms ease}
+.acct>summary::-webkit-details-marker{display:none}
+.acct>summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 0;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform 200ms var(--ease-out)}
+.acct[open]>summary::after{transform:translateY(3px) rotate(-135deg)}
+.acct>summary:active{transform:scale(.97)}
+.acct>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.av{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn);color:#fff;font:600 11.5px/1 "Geist",sans-serif;letter-spacing:.02em}
+.an{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu{position:absolute;right:0;top:calc(100% + 8px);z-index:45;width:min(290px,calc(100vw - 32px));padding:6px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-lg);transform-origin:top right;transition:opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
+@starting-style{.acct[open] .menu{opacity:0;transform:scale(.96) translateY(-4px)}}
+.mhead{display:flex;flex-direction:column;gap:2px;padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);line-height:1.35}
+.mhead b{font-weight:600;overflow-wrap:anywhere}
+.mi{display:block;width:100%;text-align:left;font:500 14.5px/1.2 "Geist",sans-serif;color:var(--ink);background:transparent;border:0;border-radius:8px;padding:11px 10px;cursor:pointer;transition:background-color 120ms ease}
+.mi.danger{color:var(--red)}
+.mi:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media (max-width:560px){.tl2{display:none}.an{display:none}.acct>summary{padding-right:8px}}
+#newsov{position:fixed;inset:0;z-index:58;background:rgb(6 8 12/.5);display:grid;place-items:center;padding:16px;overflow-y:auto;overscroll-behavior:contain;transition:opacity 200ms var(--ease-out)}
+#newsov .panel{position:relative;background:var(--card);width:min(540px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:16px;box-shadow:var(--shadow-lg);transition:opacity 250ms var(--ease-out),transform 250ms var(--ease-out)}
+@starting-style{#newsov{opacity:0}#newsov .panel{opacity:0;transform:scale(.96) translateY(6px)}}
+#newsov h2{font-size:24px;margin:2px 40px 4px 0}
+#newsov .ns{margin-top:14px}
+#newsov .ns h3{font-size:14px;color:var(--mute);margin:0 0 4px}
+#newsov ul{margin:0;padding-left:18px}
+#newsov li{margin:5px 0}
+#newsov .nx{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 150ms ease}
+#newsov .nx:active{transform:scale(.94)}
+#newsov .nx:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fixn{font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){.acct>summary:hover{background:var(--sunk)}.mi:hover{background:var(--sunk)}.mi.danger:hover{background:var(--redbg)}#newsov .nx:hover{background:var(--sunk)}}
 /* Hover nur mit Maus, damit am Handy nichts hängen bleibt */
 @media (hover:hover) and (pointer:fine){
 .btn:not(:disabled):hover{background:var(--btnh)}
@@ -346,9 +380,8 @@ nav a:not(.on):hover{color:var(--ink)}
     <button type=button data-theme-set=light aria-label="Tag (hell)" aria-pressed=false title="Immer hell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class=tl>Tag</span></button>
     <button type=button data-theme-set=dark aria-label="Nacht (dunkel)" aria-pressed=false title="Immer dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class=tl>Nacht</span></button>
     <button type=button data-theme-set=auto aria-label="Automatisch nach Uhrzeit" aria-pressed=false title="Automatisch: 7 bis 20 Uhr hell, sonst dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class=tl>Auto</span></button>
-  </div><button class=savest id=savest data-act=savenow hidden></button></div>
+  </div><button class=savest id=savest data-act=savenow hidden></button><div class=who id=who></div></div>
   </div>
-  <div class=who id=who></div>
   <nav id="nav">
     <a href="#start">Start</a><a href="#lernen">Lernen</a><a href="#wiederholen">Wiederholen</a><a href="#test">Test</a><a href="#pruefung">Prüfung</a><a href="#fragen">KI fragen</a><a href="#klasse">Klasse</a>
   </nav>
@@ -1071,11 +1104,13 @@ async function login(name){
   if(!known){lp.push(me);ls.set("bus-profiles",lp)}
   P=ls.get("bus-p-"+key)||blankP();dbOK=false;syncErr=false;pushedUpd=0;lastSaved=0;S=null;pend=0;lastAct=0;loginPending=true;exShow=null;exLoad();location.hash="#start";route();syncFromDb();
 }
-function logout(){clearTimeout(saveTimer);clearTimeout(retryT);syncErr=false;pushedUpd=0;lastSaved=0;loginPending=false;if(me&&P.updated)ls.set("bus-p-"+me.key,P);pend=0;lastAct=0;me=null;P=blankP();S=null;EX=null;exShow=null;document.getElementById("rsov")?.remove();ls.set("bus-current",null);if(location.hash==="#start")route();else location.hash="#start"}
+function logout(){clearTimeout(saveTimer);clearTimeout(retryT);syncErr=false;pushedUpd=0;lastSaved=0;loginPending=false;if(me&&P.updated)ls.set("bus-p-"+me.key,P);pend=0;lastAct=0;me=null;P=blankP();S=null;EX=null;document.getElementById("newsov")?.remove();exShow=null;document.getElementById("rsov")?.remove();ls.set("bus-current",null);if(location.hash==="#start")route();else location.hash="#start"}
 /* Letzter Login: P.login = Zeitpunkt des letzten Logins (geräteübergreifend). Beim Öffnen wird der alte Wert als prevLogin angezeigt
    und erst nach dem Abgleich mit der Datenbank durch „jetzt“ ersetzt. */
 let loginPending=false,prevLogin=0;
-function markLogin(){if(!loginPending||!me)return;loginPending=false;prevLogin=num(P.login);P.login=Date.now();save();renderWho()}
+function markLogin(){if(!loginPending||!me)return;loginPending=false;const now=Date.now(),cur=num(P.login);
+  if(cur&&now-Math.max(cur,num(P.updated))<30*6e4){prevLogin=num(P.loginPrev);renderWho();newsCheck();return}
+  P.loginPrev=cur;prevLogin=cur;P.login=now;save();renderWho();newsCheck()}
 function fmtLogin(ts){if(!ts)return "erster Login";const d=new Date(ts),t=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}),k=dayKey(ts);
   return k===dayKey(Date.now())?"heute, "+t:k===dayKey(Date.now()-DAY)?"gestern, "+t:d.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric",year:d.getFullYear()===new Date().getFullYear()?undefined:"2-digit"})+", "+t}
 async function syncFromDb(){
@@ -1085,7 +1120,7 @@ async function syncFromDb(){
     else if(snap.exists){const r=snap.data();
       if(typeof r.name==="string"&&r.name.trim()){me.name=r.name.slice(0,40);ls.set("bus-current",me)}
       if(num(r.updated)>=P.updated){pushedUpd=num(r.updated);lastSaved=lastSaved||Date.now()}
-      if(num(r.updated)>P.updated){P={v:1,items:JSON.parse(JSON.stringify(r.items||{})),tests:JSON.parse(JSON.stringify(r.tests||[])),exams:JSON.parse(JSON.stringify(Array.isArray(r.exams)?r.exams:[])),time:mergeTime(r.time,P.time),gpt:typeof r.gpt==="string"&&r.gpt?r.gpt:P.gpt,login:Math.max(num(r.login),num(P.login)),updated:num(r.updated)};ls.set("bus-p-"+k,P);if(!(S&&!S.done))route()}
+      if(num(r.updated)>P.updated){P={v:1,items:JSON.parse(JSON.stringify(r.items||{})),tests:JSON.parse(JSON.stringify(r.tests||[])),exams:JSON.parse(JSON.stringify(Array.isArray(r.exams)?r.exams:[])),time:mergeTime(r.time,P.time),gpt:typeof r.gpt==="string"&&r.gpt?r.gpt:P.gpt,login:Math.max(num(r.login),num(P.login)),loginPrev:Math.max(num(r.loginPrev),num(P.loginPrev)),news:[r.news,P.news].filter(x=>typeof x==="string").sort().pop()||"",updated:num(r.updated)};ls.set("bus-p-"+k,P);if(!(S&&!S.done))route()}
       else if(P.updated>num(r.updated)){P.time=mergeTime(P.time,r.time);pushDb()}}
     else pushDb();
     dbOK=true;syncErr=false;
@@ -1093,7 +1128,7 @@ async function syncFromDb(){
 async function pushDb(){
   if(!db||!me||dbWritable===false)return;if(writing){dirty=true;return}writing=true;
   const u=P.updated,k=me.key;saveUI();
-  try{await db.doc("profiles/"+me.key).set({name:me.name,items:P.items,tests:P.tests,exams:P.exams||[],time:P.time||{total:0,days:{}},gpt:P.gpt||"",login:num(P.login),updated:P.updated});dbWritable=true;if(me&&me.key===k){pushedUpd=Math.max(pushedUpd,u);lastSaved=Date.now();syncErr=false;dbOK=true}}
+  try{await db.doc("profiles/"+me.key).set({name:me.name,items:P.items,tests:P.tests,exams:P.exams||[],time:P.time||{total:0,days:{}},gpt:P.gpt||"",login:num(P.login),loginPrev:num(P.loginPrev),news:P.news||"",updated:P.updated});dbWritable=true;if(me&&me.key===k){pushedUpd=Math.max(pushedUpd,u);lastSaved=Date.now();syncErr=false;dbOK=true}}
   catch(e){if(e&&e.code==="invalid_argument"&&dbWritable!==true)dbWritable=false;else{syncErr=true;retry()}}
   writing=false;foot();saveUI();if(dirty){dirty=false;pushDb()}}
 function retry(){clearTimeout(retryT);retryT=setTimeout(()=>{if(me&&syncErr){if(dbOK)pushDb();else syncFromDb()}},15e3)}
@@ -1123,7 +1158,16 @@ function saveNow(){if(!me)return;commit();clearTimeout(saveTimer);
 function save(){if(!me)return;P.updated=Date.now();ls.set("bus-p-"+me.key,P);clearTimeout(saveTimer);saveTimer=setTimeout(pushDb,1500);saveUI()}
 function foot(){const src=` Inhalte: deine BuS-Unterlagen aus dem 1. bis 3. Lehrjahr (${TOPICS.length} Themen in ${CH.length} Themengebieten).`;
   $("#foot").textContent=(!me?"":db&&dbOK&&dbWritable!==false?`Fortschritt von ${me.name} wird online gespeichert und ist auf jedem Gerät abrufbar.`:`Fortschritt von ${me.name} wird in diesem Browser gespeichert.`)+src}
-function renderWho(){{const r=$("#rsbtn");if(r)r.hidden=!me}$("#who").innerHTML=me?`<span class=tmr title="Gezählt wird nur aktive Lernzeit"><i class=dot id=tdot></i><span id=tmr></span></span><span title="Letzter Login vor diesem">Zuletzt eingeloggt: <b>${esc(loginPending?"…":fmtLogin(prevLogin))}</b></span><span>Angemeldet als <b>${esc(me.name)}</b></span><button class=wbtn data-act=logout>Konto wechseln</button>`:"";if(me)drawTimer();saveUI()}
+const initials=n=>String(n).trim().split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join("").toUpperCase()||"?";
+const firstName=n=>String(n).trim().split(/\s+/)[0]||n;
+/* Kopf rechts: Lernzeit heute und Konto-Menü (Login-Infos, Klasse, Konto wechseln) */
+function renderWho(){{const r=$("#rsbtn");if(r)r.hidden=!me}const ac=$("#acct"),wasOpen=!!(ac&&ac.open);
+  $("#who").innerHTML=me?`<span class=tmr title="Lernzeit heute. Gezählt wird nur aktive Lernzeit."><i class=dot id=tdot></i><span id=tmr></span></span>
+  <details class=acct id=acct${wasOpen?" open":""}><summary aria-label="Konto-Menü von ${esc(me.name)}"><span class=av aria-hidden=true>${esc(initials(me.name))}</span><span class=an>${esc(firstName(me.name))}</span></summary>
+  <div class=menu><div class=mhead><span class="muted small">Angemeldet als</span><b>${esc(me.name)}</b><span class="muted small">Zuletzt eingeloggt: ${esc(loginPending?"…":fmtLogin(prevLogin))}</span></div>
+  <button class=mi data-go="#klasse">Klasse und Sicherung</button><button class="mi danger" data-act=logout>Konto wechseln</button></div></details>`:"";if(me)drawTimer();saveUI()}
+document.addEventListener("click",e=>{const ac=$("#acct");if(ac&&ac.open&&(!ac.contains(e.target)||e.target.closest(".mi")))ac.open=false});
+document.addEventListener("keydown",e=>{const ac=$("#acct");if(e.key==="Escape"&&ac&&ac.open){ac.open=false;ac.querySelector("summary")?.focus()}});
 function vLogin(){
   setNav("");
   view(`<div class=q style="max-width:600px"><div class=panel><h2>Wer lernt?</h2><p>Gib deinen Namen ein. Unter diesem Namen werden deine Fortschritte, Wiederholungen und Testergebnisse gespeichert. Ein Passwort brauchst du nicht.</p>
@@ -1146,7 +1190,7 @@ function mergeTime(a,b){const ca=num(a&&a.clr),cb=num(b&&b.clr);
 async function mergeLocal(){for(const p of localProfiles()){
   if(me&&p.key===me.key)continue;const l=ls.get("bus-p-"+p.key);if(!l||!l.updated)continue;const r=classDocs.get(p.key);
   if(r&&num(r.updated)>=l.updated)continue;
-  try{await db.doc("profiles/"+p.key).set({name:p.name,items:l.items||{},tests:l.tests||[],exams:l.exams||[],time:mergeTime(l.time,r&&!r.deleted?r.time:null),gpt:l.gpt||"",login:num(l.login),updated:l.updated})}catch(e){}}}
+  try{await db.doc("profiles/"+p.key).set({name:p.name,items:l.items||{},tests:l.tests||[],exams:l.exams||[],time:mergeTime(l.time,r&&!r.deleted?r.time:null),gpt:l.gpt||"",login:num(l.login),loginPrev:num(l.loginPrev),news:l.news||"",updated:l.updated})}catch(e){}}}
 /* Ein Konto, das woanders gelöscht wurde, verschwindet auch hier – außer hier wurde seitdem weitergelernt. */
 function dropDeletedLocal(){if(!classDocs)return;let ch=false;
   const lp=localProfiles().filter(p=>{const r=classDocs.get(p.key);if(!r||!r.deleted)return true;
@@ -1189,7 +1233,7 @@ function doBackup(){const a=document.createElement("a");a.href=URL.createObjectU
 function mergeProg(a,b){a=a||{};b=b||{};const items={...(a.items&&typeof a.items==="object"?a.items:{})},when=r=>num(r&&r.at)||num(r&&r.due);
   Object.entries(b.items&&typeof b.items==="object"?b.items:{}).forEach(([id,r])=>{if(r&&typeof r==="object"&&(!items[id]||when(r)>when(items[id])))items[id]=r});
   const uni=(x,y,n)=>{const m=new Map();[...(Array.isArray(x)?x:[]),...(Array.isArray(y)?y:[])].forEach(e=>{if(e&&num(e.d)){const k=e.d+"|"+(e.title||e.label||"");if(!m.has(k))m.set(k,e)}});return [...m.values()].sort((p,q)=>q.d-p.d).slice(0,n)};
-  return {v:1,items,tests:uni(a.tests,b.tests,30),exams:uni(a.exams,b.exams,30),time:mergeTime(a.time,b.time),gpt:typeof a.gpt==="string"&&a.gpt?a.gpt:typeof b.gpt==="string"?b.gpt:"",login:Math.max(num(a.login),num(b.login)),updated:Date.now()}}
+  return {v:1,items,tests:uni(a.tests,b.tests,30),exams:uni(a.exams,b.exams,30),time:mergeTime(a.time,b.time),gpt:typeof a.gpt==="string"&&a.gpt?a.gpt:typeof b.gpt==="string"?b.gpt:"",login:Math.max(num(a.login),num(b.login)),loginPrev:Math.max(num(a.loginPrev),num(b.loginPrev)),news:[a.news,b.news].filter(x=>typeof x==="string").sort().pop()||"",updated:Date.now()}}
 async function doImport(){const msg=$("#impmsg"),f=$("#impfile")?.files?.[0];let txt="";
   const say=(ok,t)=>{if(msg)msg.innerHTML=`<div class="fb ${ok?"ok":"bad"}" style="margin-top:10px">${esc(t)}</div>`};
   try{txt=f?await f.text():$("#imptxt").value}catch(e){}
@@ -1319,7 +1363,29 @@ function finish(){
 function view(html){$("#view").innerHTML=html}
 function setNav(h){document.querySelectorAll("#nav a").forEach(a=>{const on=a.getAttribute("href")===h;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   const n=$("#nav"),o=n&&n.querySelector(".on");if(o&&n.scrollWidth>n.clientWidth&&(o.offsetLeft<n.scrollLeft||o.offsetLeft+o.offsetWidth>n.scrollLeft+n.clientWidth))n.scrollLeft=Math.max(0,o.offsetLeft-24)}
-function lageRows(list){let sec="";return list.map(t=>{const m=mastery(t.id),h=t.sec!==sec?`<div class=sec>${esc(t.sec)}</div>`:"";sec=t.sec;return `${h}<div class="t ${t.year==="old"?"old":""}" data-topic="${t.id}"><span class=name>${esc(t.title)} <span class=lj>${esc(t.lj)}</span></span><span class=pct>${m} %</span><div class=bar><i style="width:${Math.max(m,2)}%"></i></div></div>`}).join("")}
+/* „neu“: neue Themen, bis man sie zum ersten Mal übt */
+const NEW_T=new Set(["manv"]);
+const isNewT=t=>NEW_T.has(t.id)&&!itemsOf(t.id).some(i=>rec(i.id));
+const newTag=t=>isNewT(t)?` <span class=tag>neu</span>`:"";
+/* „Was ist neu?“: erscheint einmal pro Konto (gespeichert in P.news, gilt auf allen Geräten). Für ein neues Update id und Inhalt ändern. */
+const NEWS={id:"2026-12-14",date:"14. Dezember 2026",sections:[
+  ["Neues Thema",[{t:"manv",x:"Ersteinschätzung, Vorsichtung, Sichtungskategorien und lebensbedrohliche Einsatzlagen"}]],
+  ["Neu auf der Seite",[{h:"#pruefung",l:"Prüfung",x:"Probe-Schulaufgaben in drei Stufen mit Erwartungshorizont, Note, Verlauf und Fehler-Check"},{h:"#lernen",l:"Eigene Auswahl",x:"Themen ankreuzen und gemischt lernen, als Runde oder endlos"},{x:"Endlos lernen auf der Startseite, unter „Wiederholen“ und auf jeder Themenseite"},{x:"Tests mit Schwierigkeitsgrad: leicht, mittel oder schwer"},{x:"Zurücksetzen-Knopf unten rechts; Sicherung als Datei und Übernehmen unter „Klasse“"},{x:"Neues Design mit Tag-, Nacht- und Automatik-Modus; Konto-Menü oben rechts"}]]]};
+const newsSeen=()=>typeof P.news==="string"&&P.news>=NEWS.id;
+function newsItem(i){const l=i.t&&T(i.t)?`<button class=linkbtn data-act=newsgo data-h="#thema-${i.t}">${esc(T(i.t).title)}</button>`:i.h?`<button class=linkbtn data-act=newsgo data-h="${i.h}">${esc(i.l)}</button>`:"";
+  return `<li>${l}${l&&i.x?": ":""}${i.x?esc(i.x):""}</li>`}
+function newsCheck(){if(!me||loginPending||newsSeen()||$("#newsov")||$("#expov")||$("#rsov"))return;
+  const h=location.hash;if(h==="#session"||(h==="#pruefung"&&EX&&EX.phase==="run"))return;
+  if(!Object.keys(P.items||{}).length&&!(P.tests||[]).length&&!(P.exams||[]).length){P.news=NEWS.id;save();return}
+  const ov=document.createElement("div");ov.id="newsov";
+  ov.innerHTML=`<div class=panel role=dialog aria-modal=true aria-labelledby=newsh><button class=nx data-act=newsok aria-label="Schließen">×</button>
+  <span class="muted small">Update · ${esc(NEWS.date)}</span><h2 id=newsh>Was ist neu?</h2>
+  ${NEWS.sections.map(([hd,l])=>`<div class=ns><h3>${esc(hd)}</h3><ul>${l.map(newsItem).join("")}</ul></div>`).join("")}
+  <div class=row style="margin-top:18px"><button class=btn data-act=newsok>Verstanden</button></div></div>`;
+  ov.addEventListener("click",e=>{if(e.target===ov)newsDone()});ov.addEventListener("keydown",e=>{if(e.key==="Escape")newsDone()});
+  document.body.appendChild(ov);ov.querySelector(".btn").focus({preventScroll:true})}
+function newsDone(go){if(me&&!newsSeen()){P.news=NEWS.id;save()}$("#newsov")?.remove();if(go)location.hash=go}
+function lageRows(list){let sec="";return list.map(t=>{const m=mastery(t.id),h=t.sec!==sec?`<div class=sec>${esc(t.sec)}</div>`:"";sec=t.sec;return `${h}<div class="t ${t.year==="old"?"old":""}" data-topic="${t.id}"><span class=name>${esc(t.title)} <span class=lj>${esc(t.lj)}</span>${newTag(t)}</span><span class=pct>${m} %</span><div class=bar><i style="width:${Math.max(m,2)}%"></i></div></div>`}).join("")}
 function vStart(){
   const due=dueItems(),dn=due.filter(isNow).length,seen=Object.keys(P.items).length,last=P.tests[0];
   view(`<div class=grid2>
@@ -1370,7 +1436,7 @@ document.addEventListener("change",e=>{const el=e.target;
   if(el.dataset&&el.dataset.mixch){TOPICS.filter(t=>t.ch===el.dataset.mixch).forEach(t=>{const c=document.querySelector(`input[name=mixt][value="${t.id}"]`);if(c)c.checked=el.checked});mixSave();return}
   if(el.name==="mixt"||el.id==="mixmode")mixSave()});
 function vLernen(){
-  const card=t=>`<button class="tc ${t.year==="now"?"now":""}" data-topic="${t.id}"><b>${esc(t.title)}</b><span class="muted small"><span class=lj style="margin:0 6px 0 0">${esc(t.lj)}</span>${itemsOf(t.id).length} Aufgaben · ${mastery(t.id)} % sicher</span></button>`;
+  const card=t=>`<button class="tc ${t.year==="now"?"now":""}" data-topic="${t.id}"><b>${esc(t.title)}${newTag(t)}</b><span class="muted small"><span class=lj style="margin:0 6px 0 0">${esc(t.lj)}</span>${itemsOf(t.id).length} Aufgaben · ${mastery(t.id)} % sicher</span></button>`;
   const show=t=>ljf==="all"||t.lj.includes(ljf+".");
   const chips=[["all","Alle"],["3","3. LJ (aktuell)"],["2","2. LJ"],["1","1. LJ"]].map(([v,l])=>`<button class="chip ${ljf===v?"on":""}" data-act=ljf data-v="${v}" aria-pressed="${ljf===v}">${l}</button>`).join("");
   const groups=[...CH.map(c=>[c[0],c[1]]),["rest","Weitere Themen"]].map(([cid,name])=>{const ts=TOPICS.filter(t=>t.ch===cid&&show(t));if(!ts.length)return "";
@@ -1381,7 +1447,7 @@ function vTopic(id){
   const t=T(id);if(!t)return vLernen();
   const v=t.terms.map(x=>x.split("|"));
   view(`<p><a href="#lernen" style="color:var(--blue)">← Alle Themen</a></p>
-  <div class=row style="justify-content:space-between;align-items:flex-end"><div><span class="tag ${t.year==="now"?"":"g"}">${esc(t.lj)} · ${t.year==="now"?"aktuell":"Wiederholung"}</span> <span class="muted small">${esc(t.sec)}</span><h2 style="margin-top:8px">${esc(t.title)}</h2></div>
+  <div class=row style="justify-content:space-between;align-items:flex-end"><div><span class="tag ${t.year==="now"?"":"g"}">${esc(t.lj)} · ${t.year==="now"?"aktuell":"Wiederholung"}</span> <span class="muted small">${esc(t.sec)}</span><h2 style="margin-top:8px">${esc(t.title)}${newTag(t)}</h2></div>
   <div class=row><button class=btn data-act=practice data-t="${id}" data-m=all>Alles üben</button><button class="btn alt" data-act=practice data-t="${id}" data-m=cards>Nur Begriffe</button>${t.open.length?`<button class="btn alt" data-act=practice data-t="${id}" data-m=open>Erklären</button>`:""}<button class="btn y" data-act=topictest data-t="${id}">Thementest</button><button class="btn alt" data-act=endlesstopic data-t="${id}">Endlos üben</button><button class="btn alt" data-act=asktopic data-t="${id}">KI fragen</button></div></div>
   <div class=grid2 style="margin-top:18px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
    <div class=notes>${t.notes.map(([h,l])=>`<section><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></section>`).join("")}</div>
@@ -1494,30 +1560,50 @@ function vPruefung(){
   </div>
   <div>${exStats(ex)}</div></div>
   <h3 style="margin-top:28px">Letzte Prüfungen</h3>
-  ${ex.length?`<div class=scroll><table class="hist stack"><thead><tr><th>Datum</th><th>Stufe</th><th>Themen</th><th>Punkte</th><th>Note</th><th>Zeit</th><th></th></tr></thead><tbody>${ex.map((x,i)=>`<tr><td data-l="Datum">${new Date(x.d).toLocaleDateString("de-DE")}</td><td data-l="Stufe">${esc(LV[x.lvl]?.name||"")}</td><td data-l="Themen">${esc(x.label||"")}</td><td data-l="Punkte">${fmtP(x.got)} / ${fmtP(x.max)}</td><td data-l="Note"><b style="color:${noteCol(x.note)}">${x.note}</b></td><td data-l="Zeit">${Math.max(1,Math.round((x.secs||0)/60))} min</td><td data-l=""><button class="btn alt" style="min-height:36px;padding:8px 12px" data-act=exview data-i=${i}>Ansehen</button></td></tr>`).join("")}</tbody></table></div>`:`<p class=muted>Noch keine Prüfung abgelegt.</p>`}`);
+  ${ex.length?`<div class=scroll><table class="hist stack"><thead><tr><th>Datum</th><th>Stufe</th><th>Themen</th><th>Punkte</th><th>Note</th><th>Zeit</th><th></th></tr></thead><tbody>${ex.map((x,i)=>`<tr><td data-l="Datum">${new Date(x.d).toLocaleDateString("de-DE")}</td><td data-l="Stufe">${x.fix?"Fehler-Check":esc(LV[x.lvl]?.name||"")}</td><td data-l="Themen">${esc(x.label||"")}</td><td data-l="Punkte">${fmtP(x.got)} / ${fmtP(x.max)}</td><td data-l="Note"><b style="color:${noteCol(x.note)}">${x.note}</b></td><td data-l="Zeit">${Math.max(1,Math.round((x.secs||0)/60))} min</td><td data-l=""><button class="btn alt" style="min-height:36px;padding:8px 12px" data-act=exview data-i=${i}>Ansehen</button></td></tr>`).join("")}</tbody></table></div>`:`<p class=muted>Noch keine Prüfung abgelegt.</p>`}`);
   if(EX&&EX.phase==="run")$("#view").insertAdjacentHTML("afterbegin",`<div class="fb info" style="margin:0 0 16px">Du hast eine Prüfung begonnen.<div class=row style="margin-top:8px"><button class=btn data-act=excont>Weiter schreiben</button><button class="btn alt" data-act=exabort>Verwerfen</button></div></div>`);
 }
+/* Fehler-Check: Aufgaben, bei denen in einer Prüfung Punkte fehlten. Behoben, sobald sie später voll richtig sind
+   (in einer späteren Prüfung; Ankreuz- und Lückenaufgaben auch beim normalen Lernen). */
+function exMistakes(){const m=new Map();
+  (P.exams||[]).slice().reverse().forEach(x=>(x.qs||[]).forEach(r=>{if(!r||!r.id)return;
+    if(num(r.g)<num(r.p)){if(!m.has(r.id)||m.get(r.id).fixed)m.set(r.id,{id:r.id,t:r.t,d:num(x.d),fixed:false})}
+    else if(m.has(r.id))m.get(r.id).fixed=true}));
+  return [...m.values()].filter(v=>qById(v.id)).map(v=>{if(!v.fixed&&!/^(x\d|d:)/.test(v.id)){const r=rec(v.id);if(r&&r.last===1&&num(r.at)>v.d)v.fixed=true}return v})}
+function exQ(id){if(/^(x\d|d:)/.test(id)){const q=qById(id);return q?{...q,k:"open"}:null}
+  const i=ITEMS.find(z=>z.id===id);if(!i)return null;
+  if(i.k==="mc")return {id:i.id,t:i.t,k:"mc",l:1,op:"Ankreuzen",q:i.q,opts:shuf(i.opts),right:i.opts[0],ex:i.ex,p:1};
+  if(i.k==="gap")return {id:i.id,t:i.t,k:"gap",l:1,op:"Ergänzen",q:i.q,a:i.a,hint:i.hint,p:1};return null}
+function exFixStart(){const open=exMistakes().filter(m=>!m.fixed);if(!open.length){exShow=null;vPruefung();return}
+  const qs=shuf(open).slice(0,12).map(m=>exQ(m.id)).filter(Boolean).sort((a,b)=>a.l-b.l);
+  EX={v:1,lvl:2,tids:[...new Set(qs.map(q=>q.t))],start:Date.now(),dur:0,nolim:true,qs,ans:{},marks:{},phase:"run",max:qs.reduce((s,q)=>s+q.p,0),scope:"fix",label:`Fehler-Check: ${qs.length} ${qs.length===1?"Aufgabe":"Aufgaben"} aus früheren Prüfungen`};
+  exShow=null;exNote="";exSave();vExam();window.scrollTo(0,0)}
+function exFixHtml(){const ms=exMistakes();if(!ms.length)return "";const nf=ms.filter(m=>m.fixed).length,open=ms.length-nf;
+  return `<div class=kind style="margin-top:18px">Fehler-Check</div><p class=small style="margin:2px 0 10px">Aufgaben, bei denen du in einer Prüfung Punkte verloren hast. Behoben ist eine Aufgabe, sobald du sie später voll richtig hast.</p>
+  <div class=row style="justify-content:space-between"><b class=fixn>${nf} von ${ms.length} behoben</b>${open?`<button class="btn alt sm" data-act=exfix>Offene Fehler üben (${Math.min(open,12)})</button>`:`<span class=tag>Alles behoben</span>`}</div>
+  <div class=prog style="margin:10px 0 0"><i style="width:${Math.round(100*nf/ms.length)}%;background:var(--grn)"></i></div>`}
 function exStats(ex){
   if(!ex.length)return `<div class=panel><h3>Lernerfolgskontrolle</h3><p class=muted>Nach deiner ersten Prüfung siehst du hier deine Noten, deinen Verlauf und welche Themen du noch üben solltest.</p></div>`;
-  const last=ex.slice(0,5),avg=last.reduce((s,x)=>s+x.note,0)/last.length,best=Math.min(...ex.map(x=>x.note));
+  const eg=ex.some(x=>!x.fix)?ex.filter(x=>!x.fix):ex,last=eg.slice(0,5),avg=last.reduce((s,x)=>s+x.note,0)/last.length,best=Math.min(...eg.map(x=>x.note));
   const by={};ex.slice(0,10).forEach(x=>Object.entries(x.by||{}).forEach(([t,[g,m]])=>{if(!T(t))return;by[t]=by[t]||[0,0];by[t][0]+=g;by[t][1]+=m}));
   const rows=Object.entries(by).filter(([,v])=>v[1]>0).map(([t,v])=>[t,Math.round(100*v[0]/v[1])]).sort((a,b)=>a[1]-b[1]);
   const weak=rows.filter(r=>r[1]<60),strong=rows.filter(r=>r[1]>=80).reverse();
-  const trend=ex.slice(0,10).reverse();
+  const trend=eg.slice(0,10).reverse();
   return `<div class=panel><h3>Lernerfolgskontrolle</h3>
-   <div class=exst><div><span class=small>Prüfungen</span><b>${ex.length}</b></div><div><span class=small>Ø Note (letzte ${last.length})</span><b>${avg.toFixed(1).replace(".",",")}</b></div><div><span class=small>Beste Note</span><b style="color:${noteCol(best)}">${best}</b></div><div><span class=small>Letzte Note</span><b style="color:${noteCol(ex[0].note)}">${ex[0].note}</b></div></div>
+   <div class=exst><div><span class=small>Prüfungen</span><b>${ex.length}</b></div><div><span class=small>Ø Note (letzte ${last.length})</span><b>${avg.toFixed(1).replace(".",",")}</b></div><div><span class=small>Beste Note</span><b style="color:${noteCol(best)}">${best}</b></div><div><span class=small>Letzte Note</span><b style="color:${noteCol(eg[0].note)}">${eg[0].note}</b></div></div>
    <div class=kind style="margin-top:16px">Verlauf (Prozent der Punkte, Note darunter)</div>
    <div class=trend>${trend.map(x=>{const p=Math.round(100*x.got/x.max);return `<div title="${new Date(x.d).toLocaleDateString("de-DE")}: ${p} %, Note ${x.note}"><i style="height:${Math.max(p,3)}%;background:${noteCol(x.note)}"></i><span>${x.note}</span></div>`}).join("")}</div>
    ${weak.length?`<div class=kind style="margin-top:16px">Noch üben (unter 60 %)</div><div class=chips>${weak.slice(0,8).map(([t,p])=>`<button class=chip data-topic="${t}">${esc(T(t).short)} · ${p} %</button>`).join("")}</div><button class="btn alt" style="margin-top:10px" data-act=exweak>Prüfung nur zu diesen Themen</button>`:""}
+   ${exFixHtml()}
    ${strong.length?`<div class=kind style="margin-top:16px">Sicher (ab 80 %)</div><div class=chips>${strong.slice(0,8).map(([t,p])=>`<button class=chip data-topic="${t}">${esc(T(t).short)} · ${p} %</button>`).join("")}</div>`:""}
   </div>`}
 const opHtml=(q,op)=>{const e=esc(q);if(!op||!OPS[op])return e;const re=new RegExp("(^|[\\s.])("+op+")(\\s+Sie)","");return re.test(e)?e.replace(re,(m,a,b,c)=>`${a}<b class=op>${b}</b>${c}`):e};
 function nkTable(max,note){const k=noteKey(max);return `<div class=scroll><table class=nk><tr><th>Note</th>${[1,2,3,4,5,6].map(n=>`<td class="${n===note?"hit":""}">${n}</td>`).join("")}</tr><tr><th>ab Punkte</th>${[...k,0].map((v,i)=>`<td class="${i+1===note?"hit":""}">${fmtP(v)}</td>`).join("")}</tr></table></div>`}
-function exCover(){const L=LV[EX.lvl];return `<div class="panel excover"><div class=row style="justify-content:space-between"><h2 style="margin:0">Prüfung</h2><span class=tag>${esc(L.name)}</span></div>
+function exCover(){const L=LV[EX.lvl];return `<div class="panel excover"><div class=row style="justify-content:space-between"><h2 style="margin:0">Prüfung</h2><span class=tag>${EX.scope==="fix"?"Fehler-Check":esc(L.name)}</span></div>
   <table class=excov><tr><th>Fach</th><td>BuS – Recht und Gesetze im Rettungsdienst</td></tr><tr><th>Thema</th><td>${esc(EX.label||exLabel(EX))}</td></tr><tr><th>Bearbeitungszeit</th><td>${EX.nolim?"ohne Zeitlimit":Math.round(EX.dur/60)+" Minuten"+(exHard()?" – danach wird automatisch abgegeben":" (Richtwert, kein Abbruch)")}</td></tr><tr><th>Hilfsmittel</th><td>keine</td></tr><tr><th>Punkte</th><td>${fmtP(EX.max)}</td></tr></table>
   <p class=small style="margin:0 0 10px">Beachten Sie: Antworten Sie entsprechend der <button class=linkbtn data-act=exops>Operatorenliste</button> und in ganzen Sätzen mit Fachbegriffen.</p>${nkTable(EX.max)}</div>`}
 function vExam(){setNav("#pruefung");
-  view(`<div class=exam><div class=exbar><div><b>Prüfung · ${esc(LV[EX.lvl].name)}</b> <span class="muted small">${EX.qs.length} Aufgaben · ${fmtP(EX.max)} Punkte</span></div><div class=row><span class=extime id=extime></span><button class=btn data-act=exsubmit>Abgeben</button></div></div>
+  view(`<div class=exam><div class=exbar><div><b>${EX.scope==="fix"?"Fehler-Check":"Prüfung · "+esc(LV[EX.lvl].name)}</b> <span class="muted small">${EX.qs.length} Aufgaben · ${fmtP(EX.max)} Punkte</span></div><div class=row><span class=extime id=extime></span><button class=btn data-act=exsubmit>Abgeben</button></div></div>
   ${exCover()}
   ${EX.qs.map((q,i)=>{const a=EX.ans[i];let body="";
     if(q.k==="mc")body=`<div class=exopts>${q.opts.map((o,j)=>`<label class=exopt><input type=radio name="exq${i}" value="${j}" data-exa=${i} ${a===String(j)?"checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
@@ -1567,16 +1653,16 @@ async function exAI(i){const q=EX.qs[i],a=(EX.ans[i]||"").trim(),box=$("#exfb"+i
     const panel=box&&box.closest(".exq");if(panel)panel.outerHTML=exCheckQ(q,i);exUpdTot()}
   catch(e){const b=$("#exfb"+i);if(b)b.innerHTML=`<div class="fb info">${esc(e&&e.code?errText(e.code):"Die Korrektur hat nicht geklappt. Bitte selbst abhaken.")}</div>`}}
 function exFinish(){const by={};EX.qs.forEach((q,i)=>{by[q.t]=by[q.t]||[0,0];by[q.t][0]+=+(EX.marks[i]||{}).pts||0;by[q.t][1]+=q.p});
-  const got=exGot(),rec={d:EX.start,lvl:EX.lvl,label:EX.label||exLabel(EX),tids:EX.tids,max:EX.max,got,note:noteOf(got,EX.max),secs:Math.round(((EX.end||Date.now())-EX.start)/1000),by,
+  const got=exGot(),rec={d:EX.start,lvl:EX.lvl,fix:EX.scope==="fix"?1:0,label:EX.label||exLabel(EX),tids:EX.tids,max:EX.max,got,note:noteOf(got,EX.max),secs:Math.round(((EX.end||Date.now())-EX.start)/1000),by,
     qs:EX.qs.map((q,i)=>({id:q.id,t:q.t,k:q.k,p:q.p,g:+(EX.marks[i]||{}).pts||0,a:String(EX.ans[i]==null?"":q.k==="mc"?(q.opts[+EX.ans[i]]||""):EX.ans[i]).slice(0,800)}))};
   P.exams=[rec,...(P.exams||[])].slice(0,30);P.exams.forEach((x,k)=>{if(k>=5&&x.qs)x.qs=x.qs.map(({a,...r})=>r)});
   save();exDrop();exNote="";exShow=0;vPruefung();window.scrollTo(0,0)}
 function vExResult(x){setNav("#pruefung");const pct=Math.round(100*x.got/x.max);
   view(`<div class=exam><button class="btn alt" data-act=exback style="margin-bottom:14px">← Zur Übersicht</button>
   <div class="grid2 g11">
-   <div class=panel><div class=kind>${new Date(x.d).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})} · ${esc(LV[x.lvl]?.name||"")}</div><div class=row style="align-items:flex-end;gap:18px;margin-top:6px"><div><span class=small>Note</span><div class=res style="color:${noteCol(x.note)}">${x.note}</div></div><div><b style="font-size:24px">${fmtP(x.got)} / ${fmtP(x.max)}</b> Punkte<br><span class=muted>${pct} % · ${Math.max(1,Math.round(x.secs/60))} min</span></div></div>
+   <div class=panel><div class=kind>${new Date(x.d).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})} · ${x.fix?"Fehler-Check":esc(LV[x.lvl]?.name||"")}</div><div class=row style="align-items:flex-end;gap:18px;margin-top:6px"><div><span class=small>Note</span><div class=res style="color:${noteCol(x.note)}">${x.note}</div></div><div><b style="font-size:24px">${fmtP(x.got)} / ${fmtP(x.max)}</b> Punkte<br><span class=muted>${pct} % · ${Math.max(1,Math.round(x.secs/60))} min</span></div></div>
     <p class=small style="margin:10px 0">${esc(x.label)}</p>${nkTable(x.max,x.note)}
-    <div class=row style="margin-top:14px"><button class=btn data-act=exagain>Neue Prüfung, gleiche Einstellungen</button></div></div>
+    <div class=row style="margin-top:14px">${x.fix?`<button class=btn data-act=exfix>Offene Fehler üben</button>`:`<button class=btn data-act=exagain>Neue Prüfung, gleiche Einstellungen</button>`}</div></div>
    <div class=panel><h3>Nach Thema</h3>${Object.entries(x.by||{}).filter(([t])=>T(t)).map(([t,[g,m]])=>{const p=m?Math.round(100*g/m):0;return `<div class=exbyt><button class=linkbtn data-topic="${t}">${esc(T(t).short)}</button><span>${fmtP(g)} / ${fmtP(m)}</span><div class=bar><i style="width:${Math.max(p,2)}%;background:${p>=80?"var(--grn)":p>=50?"var(--blue)":"var(--red)"}"></i></div></div>`}).join("")}</div></div>
   <h3 style="margin-top:24px">Aufgaben</h3>
   ${(x.qs||[]).map((r,i)=>{const q=qById(r.id);if(!q)return "";const ok=r.g>=r.p;return `<details class="panel exq"><summary><span class=exn>${i+1}.</span> <span>${esc(q.q)}</span> <b style="color:${ok?"var(--grn)":r.g>0?"var(--blue)":"var(--red)"};white-space:nowrap">${fmtP(r.g)} / ${fmtP(r.p)} P</b></summary>
@@ -1610,6 +1696,7 @@ document.addEventListener("change",e=>{const el=e.target;
   if(el.dataset.ehq!=null&&EX&&EX.phase==="check"){const i=+el.dataset.ehq,q=EX.qs[i],m=EX.marks[i];m.ticks[+el.dataset.ehj]=el.checked;m.ov=false;m.pts=exTickSum(q,m);exSave();const inp=document.querySelector(`[data-exp="${i}"]`);if(inp)inp.value=m.pts;exUpdTot()}});
 function exClick(a,b){
   if(a==="exstart"){exStart(exLvl);return true}
+  if(a==="exfix"){exFixStart();return true}
   if(a==="excont"){vExam();return true}
   if(a==="exabort"){document.getElementById("expov")?.remove();const ov=document.createElement("div");ov.id="expov";
     ov.innerHTML=`<div class=panel role=dialog aria-label="Prüfung verwerfen"><h3>Prüfung verwerfen?</h3><p>Deine Antworten werden gelöscht und die Prüfung zählt nicht.</p><div class=row><button class=btn id=exyes>Verwerfen</button><button class="btn alt" id=exno>Abbrechen</button></div></div>`;
@@ -1757,8 +1844,8 @@ async function checkOpen(it,mine,box){
 
 /* ---------- Sicherung: Export ---------- */
 function exportAll(){const out=[];
-  localProfiles().forEach(p=>{const l=me&&me.key===p.key?P:ls.get("bus-p-"+p.key);if(l)out.push({key:p.key,name:p.name,items:l.items||{},tests:l.tests||[],exams:l.exams||[],time:l.time||{total:0,days:{}},gpt:l.gpt||"",login:num(l.login),updated:num(l.updated)})});
-  if(classDocs)classDocs.forEach((d,k)=>{if(d&&!d.deleted)out.push({key:k,name:d.name||k,items:d.items||{},tests:d.tests||[],exams:d.exams||[],time:d.time||{total:0,days:{}},gpt:d.gpt||"",login:num(d.login),updated:num(d.updated)})});
+  localProfiles().forEach(p=>{const l=me&&me.key===p.key?P:ls.get("bus-p-"+p.key);if(l)out.push({key:p.key,name:p.name,items:l.items||{},tests:l.tests||[],exams:l.exams||[],time:l.time||{total:0,days:{}},gpt:l.gpt||"",login:num(l.login),loginPrev:num(l.loginPrev),news:l.news||"",updated:num(l.updated)})});
+  if(classDocs)classDocs.forEach((d,k)=>{if(d&&!d.deleted)out.push({key:k,name:d.name||k,items:d.items||{},tests:d.tests||[],exams:d.exams||[],time:d.time||{total:0,days:{}},gpt:d.gpt||"",login:num(d.login),loginPrev:num(d.loginPrev),news:d.news||"",updated:num(d.updated)})});
   return {format:"bus-trainer",v:1,exported:Date.now(),profiles:out}}
 function showExport(){const data=exportAll(),txt=JSON.stringify(data),n=new Set(data.profiles.map(p=>p.key)).size;
   document.getElementById("expov")?.remove();const ov=document.createElement("div");ov.id="expov";
@@ -1782,7 +1869,7 @@ function route(){
   if(h.startsWith("#thema-")){setNav("#lernen");vTopic(h.slice(7));return}
   setNav(h);
   ({"#lernen":vLernen,"#wiederholen":vWiederholen,"#test":vTest,"#fragen":vFragen,"#klasse":vKlasse,"#pruefung":vPruefung}[h]||vStart)();
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);newsCheck();
 }
 addEventListener("hashchange",route);
 document.addEventListener("submit",e=>{
@@ -1847,6 +1934,8 @@ document.addEventListener("click",e=>{
   else if(a==="delyes"){if(delAsk)deleteProfile(delAsk.key,delAsk.name)}
   else if(a==="logout"){chat=[];logout()}
   else if(a==="savenow")saveNow();
+  else if(a==="newsok")newsDone();
+  else if(a==="newsgo")newsDone(b.dataset.h);
   else if(a==="reset")rsOpen()
 });
 
@@ -1861,7 +1950,7 @@ function learningView(){const h=location.hash;return !!me&&((h==="#session"&&!!S
 function commit(){if(!me||pend<1){pend=0;return}const t=tdata(),k=dayKey(Date.now());t.total+=pend;t.days[k]=(t.days[k]||0)+pend;pend=0;
   const ks=Object.keys(t.days).sort();while(ks.length>120)delete t.days[ks.shift()];save()}
 function act(){if(!learningView())return;const now=Date.now();if(lastAct&&now-lastAct<=IDLE*1e3)commit();else pend=0;lastAct=now}
-function drawTimer(){const el=$("#tmr");if(!el)return;el.textContent="Lernzeit heute "+fmtDur((tdata().days[dayKey(Date.now())]||0)+pend);
+function drawTimer(){const el=$("#tmr");if(!el)return;el.innerHTML="<span class=tl2>Lernzeit heute </span>"+fmtDur((tdata().days[dayKey(Date.now())]||0)+pend);
   $("#tdot").classList.toggle("on",timing);$("#tdot").title=timing?"Zählt gerade":"Pausiert"}
 setInterval(()=>{
   const lv=learningView(),idle=!lastAct||Date.now()-lastAct>IDLE*1e3;
